@@ -1,0 +1,296 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "narrow": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "rich-text-0": {
+      "type": "rich-text",
+      "blocks": {
+        "rich-text-0-0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Frequently asked questions",
+            "heading_size": "h1",
+            "heading_tag": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "rich-text-0-0"
+      ],
+      "settings": {
+        "text_alignment": "left",
+        "mobile_text_alignment": "left",
+        "horizontal_content": false,
+        "narrow": true,
+        "show_divider": false,
+        "use_custom_colors": false,
+        "colors_button_label": "#ffffff",
+        "colors_button_background": "#1a1b18",
+        "colors_text": "#212326",
+        "colors_background": "#ffffff",
+        "colors_highlight": "#bbff00",
+        "gradient_background": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "faq_hmpLFr": {
+      "type": "faq",
+      "blocks": {
+        "question_74jcac": {
+          "type": "question",
+          "settings": {
+            "title": "Customs & Import Fees",
+            "text": "<p>EU – All orders up to the value of 149EUR are sent DDP (Delivered Duty Paid)  <br/> <br/><br/>USA – All orders up to the value of US$800 are sent DDP (Delivered Duty Paid)  <br/><br/> <br/>AUSTRALIA – All orders up to the value of AUS$1000 are sent DDP (Delivered Duty Paid)  <br/><br/> <br/>NEW ZEALAND - All orders up to the value of NZD$1000 are sent DDP (Delivered Duty Paid)   <br/><br/>REST OF WORLD - The customer will always be responsible for paying any import bills they may receive.   <br/><br/>CUSTOMS - The correct paperwork is always provided with your order. However, customs authorities may apply import duties, VAT, or other charges, which are beyond our control. We cannot guarantee how long customs clearance will take, as this varies by country. Please note that you are responsible for paying any applicable import charges imposed by your local customs authorities.   <br/><br/> <br/>REFUSING TO PAY CUSTOMS – Your parcel will be returned to us and  a shipping & a handling fee will be deducted from your refund. </p>"
+          }
+        },
+        "question_8kFrQR": {
+          "type": "question",
+          "settings": {
+            "title": "Shipping Information",
+            "text": "<p>UK <br/><br/>UK Standard Delivery Royal Mail (48) Tracked (2-3 Working Days) - £3.99 <br/><br/>UK Express Delivery Royal Mail (24) Tracked (1-2 Working Days) - £5.99 <br/><br/>UK Express Next Day Delivery DPD (If Ordered by 1:30pm) - £6.99 <br/><br/>UK Saturday Delivery DPD (If ordered on a Friday by 1:30pm) - £8.99 <br/><br/>Please note - All delivery times are based on working days Monday to Friday with the exception of premium deliveries by DPD for Saturday delivery. <br/><br/>EU Countries <br/><br/>Standard Delivery (2-5 Working Days) - from £4.99 <br/><br/>Express Delivery (1-3 Working Days) - from £9.99 (NOT AVAILABLE FOR ALL EU COUNTRIES)  <br/><br/>INTERNATIONAL – USA <br/><br/>Express Delivery (2-3 Working days) - £34.99 <br/><br/>Standard Delivery (3-5 Working days) - from £8.00 <br/><br/>INTERNATIONAL - CANADA <br/><br/>Express Delivery (2-3 Working Days) - £34.99  <br/><br/>Standard Delivery (3-5 Working Days) - from £11.99 <br/><br/>INTERNATIONAL - AUSTRALIA <br/><br/>Express Shipping (2-5 Working Days) - £39.99  <br/><br/>Standard Shipping (5-9 Days) from - £19.99 <br/><br/>INTERNATIONAL - WORLDWIDE <br/><br/>Worldwide Standard Delivery (3-10 Days Aim) - £20.00 up to 2kg / £40.00 2kg+ </p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_74jcac",
+        "question_8kFrQR"
+      ],
+      "settings": {
+        "narrow": true,
+        "secondary_background": false,
+        "show_divider": false,
+        "heading": "Shipping",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "heading_tag": "h2",
+        "padding_top": 16,
+        "padding_bottom": 0
+      }
+    },
+    "faq_UXRqnm": {
+      "type": "faq",
+      "blocks": {
+        "question_NmKYwW": {
+          "type": "question",
+          "settings": {
+            "title": "What is your Returns/Exchange Policy?",
+            "text": "<p>We hope you are satisfied with your Legend London purchase, however if you change your mind, you have 14 days from receipt of your order to return it. </p><p>Our Returns Portal allows you to return any unwanted items seamlessly. Go to <a href=\"https://returnsportal.co/version-live/r/legendlondon?s=1&lang=\" target=\"_blank\"><span style=\"text-decoration:underline\">Returns | Legend London</span></a> to start your return. Once the process is complete, you will be emailed a returns label. We will happily exchange your item or issue you a refund for all or part of your order. </p><p>You will need the email address associated with your order and your order number to make a return with us. </p><p>Please do not send your return outside of SWAP, it will not be processed.</p><p>Please allow up to 15 business days for the refund to be processed following receipt of returned goods. </p><p>Items in our outlet and last chance are non refundable only eligible for shop credit or exchange. </p><p>If you choose to return only a portion of an order as part of the promotional offer, including the 3FOR2 offer, the value of the free item(s) or discount will be deducted proportionally from the refund amount</p><p>Online Store Credit  </p><p>Online Store credit is the quickest option if you want to order another product in exchange without waiting for a refund; select the Store Credit option when registering your return online. You will receive an extra 5% credit bonus. Once your return is received and processed at the warehouse, you will instantly receive an email with your store credit code and be able to use it on our website. Please be aware Online Store Credit can only be used on our website.  </p><p>Exchanges </p><p>Currently, we only offer exchanges to UK customers. Exchanges can be made for a different size or colour. Otherwise, we recommend opting for the Store Credit for a faster exchange option as refunds can take up to 15 business days to credit. </p><p>Refund </p><p>All successfully returned items in resalable condition will be credited to the original payment method used to purchase the items. The original shipping charges will not be refunded. Please note refunds can take up to 15 business days to show on your account. Store credit is the quickest option if you would like to order another product in exchange without having to wait for a refund.   </p><p>Product Condition  </p><p>Please be aware that we cannot process returned clothing which has been worn. All returned products must be in resalable condition, unworn, with original tags and clothes bag intact; otherwise, no refund will be issued. Additionally, if the product is missing its tags and bag, a deduction of £5 will be applied to the refund amount.. It will be at our discretion as to whether the item is in a resalable condition. </p><p></p>"
+          }
+        },
+        "question_J36nbH": {
+          "type": "question",
+          "settings": {
+            "title": "3 for 2 Returns policy",
+            "text": "<p>Items Purchased with the \"3 for 2\" Promotion</p><ul><li>Items purchased as part of the \"3 for 2\" promotion can be returned individually. However, refunds will be based on the promotional price paid.</li><li>If you return one t-shirt, you will receive a refund of £0.</li><li>If you return two t-shirts, you will receive a refund of the value of one t-shirt.</li><li>If you return all three t-shirts, you will receive a refund of the value of two t-shirts</li></ul><p>Exchanges</p><ul><li>You can exchange your item for a different size or colour and receive Shop Credit. Please include a note in the comments section for customer service when making an exchange request.</li></ul>"
+          }
+        },
+        "question_EGraJA": {
+          "type": "question",
+          "settings": {
+            "title": "How to Return an Item?",
+            "text": "<p>For full instructions on how to Return an item, <a href=\"https://www.legendlondon.co/pages/returns\" target=\"_blank\"><strong>Click Here</strong></a><strong>. </strong></p>"
+          }
+        },
+        "question_3HEPnW": {
+          "type": "question",
+          "settings": {
+            "title": "CAN I RETURN FINAL SALE ITEMS?",
+            "text": "<h2>Final Sale – Terms & Conditions</h2><p>Are Final Sale items returnable?</p><p>No. All items marked <strong>Final Sale</strong> are non-returnable and non-refundable. Please check your size and product details carefully before purchasing.</p><p>Can I exchange a Final Sale item?</p><p>No. Exchanges are not available for Final Sale products due to extremely limited inventory.</p><p>Are Final Sale items new and unused?</p><p>Yes. All Final Sale products are brand new, quality-checked, and discounted only because they are end-of-line or limited remaining stock.</p><p>Can I use discount codes on Final Sale items?</p><p>In most cases, discount codes cannot be applied to Final Sale products. If a code is eligible, it will apply automatically at checkout.</p><p>What if my Final Sale item arrives damaged or defective?</p><p>If your item arrives damaged or defective, contact customer support within 48–72 hours with photos. This is the only exception to the Final Sale no-return policy.</p><p>How long are Final Sale items available?</p><p>Only while stock lasts. Once a product sells out, it will not be restocked.</p><p>Do Final Sale orders ship normally?</p><p>Yes. Orders ship using our standard shipping schedule, though high demand during sale periods may cause small delays.</p><p>Can I cancel or modify my Final Sale order?</p><p>Orders containing Final Sale items cannot be cancelled or modified once placed due to fast processing and limited inventory.</p><p>Why are items placed in Final Sale?</p><p>Final Sale typically includes discontinued styles, end-of-line pieces, limited sizes/units, or seasonal clearance items.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_NmKYwW",
+        "question_J36nbH",
+        "question_EGraJA",
+        "question_3HEPnW"
+      ],
+      "settings": {
+        "narrow": true,
+        "secondary_background": false,
+        "show_divider": false,
+        "heading": "Returns",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "heading_tag": "h2",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "faq_a7epfx": {
+      "type": "faq",
+      "blocks": {
+        "question_VYnxC3": {
+          "type": "question",
+          "settings": {
+            "title": "How do Legend jeans fit?",
+            "text": "<p><strong>Skinny Fit</strong></p><p>Is our tightest fitting jean and especially popular amongst athletes with bigger & muscular thighs. Made in our four-way soft stretch denim blend,<br/>providing ultimate comfort, with a skin tight silhouette and a taper just above the ankle.<br/><br/><strong>Slim Fit</strong></p><p>Slightly more relaxed than the skinny fit. These jeans provide a skinny fit silhouette which tapers down the ankle forming a clean stacked finish.<br/>This style also adopts our soft stretch denim blend for everyday comfort.<br/><br/>Regular</p><p>This is our most relaxed silhouette with no part strongly hugging your body. This style has a slight taper toward the leg opening to where it sits just<br/>right and with a slight stacking. Our denim is highly prominent in this fit with less stretch and more structure</p>"
+          }
+        },
+        "question_jbyNjy": {
+          "type": "question",
+          "settings": {
+            "title": "What size jeans should I order?",
+            "text": "<p>All of our products have a size guide in the description. Please refer to this for accurate sizing recommendation. Usually we recommend that our customers go with their usual waist size for our jeans as they fit true to size. But some styles differ. Our jeans sizing is calculated depending on waist size and your height.</p><p><strong>Waist options:</strong> 28\" - 38\"</p><p><strong>Skinny Fit Length options:</strong></p><p>Short (28\") – fits people up to 1.78m in height</p><p>Regular (30\") – fits people between 1.79m – 1.84m</p><p>Long (32\") – fits people who are 1.85m+</p><p><strong>Slim 2.0 Fit Length options:</strong></p><p>30\" – fits people up to 1.78m in height</p><p>32\" – fits people between 1.79m – 1.84m</p><p>34\" – fits people who are 1.85m+</p><p><strong>Regular Fit Length options:</strong></p><p>32\" - fits people up to 1.84cm</p><p>34\" - fits people who are 1.85cm+</p>"
+          }
+        },
+        "question_DzjKjC": {
+          "type": "question",
+          "settings": {
+            "title": "How do I wash my jeans?",
+            "text": "<p>Legend jeans are built to last and we recommend to wash denim as little as possible in order to prevent shrinking and fading. However, When the jeans are in need of a wash, turn the jeans inside out, wash separately using cold water followed by a line dry. Always refer to the wash care label.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_VYnxC3",
+        "question_jbyNjy",
+        "question_DzjKjC"
+      ],
+      "settings": {
+        "narrow": true,
+        "secondary_background": false,
+        "show_divider": false,
+        "heading": "Sizing",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "heading_tag": "h2",
+        "padding_top": 0,
+        "padding_bottom": 36
+      }
+    },
+    "rich_text_CE8wRj": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_eQYjEP": {
+          "type": "heading",
+          "settings": {
+            "heading": "Can't find what you're looking for?",
+            "heading_size": "h2",
+            "heading_tag": "h2"
+          }
+        },
+        "text_4L7976": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Send us an email to tell us what's up and someone from our Customer Service team will get back to you as soon as possible. Be sure to include your order number (if you have one).<br/><br/>Please email us at support@legendlondon.co</p>",
+            "text_size": "typeset",
+            "secondary_color": false,
+            "highlight_phrases": "",
+            "highlight_style": "marker"
+          }
+        }
+      },
+      "block_order": [
+        "heading_eQYjEP",
+        "text_4L7976"
+      ],
+      "settings": {
+        "text_alignment": "left",
+        "mobile_text_alignment": "left",
+        "horizontal_content": false,
+        "narrow": true,
+        "show_divider": false,
+        "use_custom_colors": false,
+        "colors_button_label": "#ffffff",
+        "colors_button_background": "#1a1b18",
+        "colors_text": "#212326",
+        "colors_background": "#ffffff",
+        "colors_highlight": "#bbff00",
+        "gradient_background": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "rich-text-1": {
+      "type": "rich-text",
+      "blocks": {
+        "rich-text-1-0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Other inquiries? Let's chat.",
+            "heading_size": "h2",
+            "heading_tag": "h2"
+          }
+        },
+        "rich-text-1-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Please email us at support@legendlondon.co</p>",
+            "text_size": "typeset",
+            "secondary_color": false,
+            "highlight_phrases": "",
+            "highlight_style": "marker"
+          }
+        }
+      },
+      "block_order": [
+        "rich-text-1-0",
+        "rich-text-1-1"
+      ],
+      "settings": {
+        "text_alignment": "left",
+        "mobile_text_alignment": "left",
+        "horizontal_content": false,
+        "narrow": true,
+        "show_divider": false,
+        "use_custom_colors": false,
+        "colors_button_label": "#ffffff",
+        "colors_button_background": "#1a1b18",
+        "colors_text": "#212326",
+        "colors_background": "#ffffff",
+        "colors_highlight": "#bbff00",
+        "gradient_background": "",
+        "padding_top": 36,
+        "padding_bottom": 72
+      }
+    },
+    "1741269338309d4485": {
+      "type": "apps",
+      "blocks": {
+        "kudosi_ali_reviews_widget_box_NdtjgG": {
+          "type": "shopify://apps/ali-reviews/blocks/widget-box/bf2eea72-0400-4db1-8908-44b7418f9a88",
+          "settings": {
+            "product": ""
+          }
+        }
+      },
+      "block_order": [
+        "kudosi_ali_reviews_widget_box_NdtjgG"
+      ],
+      "settings": {
+        "include_margins": true,
+        "show_divider": false,
+        "padding_top": 0,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich-text-0",
+    "faq_hmpLFr",
+    "faq_UXRqnm",
+    "faq_a7epfx",
+    "rich_text_CE8wRj",
+    "rich-text-1",
+    "1741269338309d4485"
+  ]
+}

@@ -1,0 +1,69 @@
+{% if template contains "collection" %}
+<style>
+  breadcrumbs a {
+    text-decoration: none!important;
+  }
+</style>
+
+{% if template contains "bundle" or template contains "bundles" or collection.title contains "bundle" or collection.title contains "BUNDLE" %}
+{% else %}
+<breadcrumbs>
+  <div class="page-width">
+  <ul>
+    <li><a style="color: #8a8a83!important;" href="/">{{ section.settings.title }}</a></li>
+    <divider style="color: #8a8a83!important;">/</divider>
+    <li><a style="color: #8a8a83!important;" href="/collections">{% if section.settings.url1text != blank %}{{ section.settings.url1text }}{% else  %}Collections{% endif %}</a></li>
+    <divider style="color: #8a8a83!important;">/</divider>
+    <li><a style="    color: black;" href="/collections">{% if section.settings.url2text != blank %}{{ section.settings.url2text }}{% else %}{{ collection.title }}{% endif %}</a></li>
+  </ul>
+  </div>
+</breadcrumbs>
+{% endif %}
+{% endif %}
+{% schema %}
+{
+"name": "Breadcrumbs [Collection]",
+"class": "breadcrumbs--stylesheet",
+"settings": [
+  {
+  "type": "text",
+  "id": "title",
+  "label": "Index link",
+  "default": "All"
+},
+  {
+    "type": "header",
+    "content": "Link 1"
+  },
+  {
+  "type": "url",
+  "id": "url1",
+  "label": "Link 1 [url]"
+},
+  {
+  "type": "text",
+  "id": "url1text",
+  "label": "Link 1 [text]"
+},
+  {
+    "type": "header",
+    "content": "Link 2"
+  },
+    {
+  "type": "url",
+  "id": "url2",
+  "label": "Link 2 [url]"
+},
+    {
+  "type": "text",
+  "id": "url2text",
+  "label": "Link 2 [text]"
+}
+],
+"presets": [
+{
+"name": "Breadcrumbs [Collection]"
+}
+]
+}
+{% endschema %}

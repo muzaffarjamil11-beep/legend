@@ -1,0 +1,762 @@
+<link rel="stylesheet" href="{{ 'section-main-product.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ 'component-deferred-media.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ 'component-slider.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" media="print" onload="this.media='all'">
+
+{%- if section.settings.pagination == 'infinite' or section.settings.pagination == 'click' -%}
+  <link rel="stylesheet" href="{{ 'component-infinite-scroll.css' | asset_url }}" media="print" onload="this.media='all'">
+  <script src="{{ 'infinite-scroll.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+<noscript>{{ 'component-slider.css' | asset_url | stylesheet_tag }}</noscript>
+<noscript>{{ 'component-price.css' | asset_url | stylesheet_tag }}</noscript>
+
+{{ 'component-product-grid.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+
+{% style %}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.desktop-padding-top }}px;
+    padding-bottom: {{ section.settings.desktop-padding-bottom }}px;
+    background: {{ section.settings.back_color }};
+  }
+  .cs_coll_tab_main_parent * {
+    letter-spacing: 0;
+  }
+  .buttons-descriptios.buttons-descriptios-parent {
+    margin: 36px 0 28px 0;
+    display: flex;
+    justify-content: start;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cs-tabs-heading p {
+    margin: 0;
+    color: var(--Black, #422B22);
+    text-align: left;
+    font-family: "Editor's Note";
+    font-size: 40px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 56px;
+    text-transform: capitalize;
+  }
+  .cs-tabs-heading p strong {
+    margin: 0;
+    color: var(--Black, #422B22);
+    font-family: "Editor's Note";
+    font-size: 40px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 56px;
+    text-transform: capitalize;
+  }
+  .button-description-filter {
+    border: none;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    padding: 0;
+  }
+  .collection-btn-title {
+    font-weight: 400;
+    color: rgb(var(--color-link));
+    font-family: LegendHeading, Helvetica, sans-serif !important;
+    font-size: 14px;
+    padding-top: 8px;
+  }
+  img.collection-btn-img {
+    max-width: 200px;
+    max-height: 290px;
+    min-width: 200px;
+    min-height: 225px;
+    display: block;
+    object-fit: cover;
+  }
+  .cs_tab_coll_view_all_button a {
+    color: var(--Black, #422B22);
+    text-align: center;
+    font-family: "General Sans";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 22.4px;
+    text-decoration-line: underline;
+    text-decoration-style: solid;
+    text-decoration-skip-ink: auto;
+    text-decoration-thickness: auto;
+    text-underline-offset: auto;
+    text-underline-position: from-font;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cs_tab_coll_view_all_button:hover svg {
+    transform: translateX(10px);
+  }
+  .cs_tab_coll_view_all_button svg {
+    transition: transform 0.4s ease;
+  }
+  .cs_tab_coll_buttons_main {
+    display: flex;
+    align-items: start;
+    justify-content: start;
+    gap: 8px;
+    overflow: auto;
+    width: 100%;
+  }
+  .buttons-descriptios {
+    padding-right: 40px;
+  }
+  .cs_tab_coll_view_all_button_mbl {
+    display: none;
+  }
+  .cs_tab_coll_ul {
+    margin: 0;
+    padding: 0;
+  }
+  .cs_tab_mySwiper.swiper {
+    max-height: 100% !important;
+  }
+  .button-description-filter .collection-btn-img {
+    border: 2px solid #fff;
+  }
+  .button-description-filter.active-button .collection-btn-img {
+    border: 2px solid #000;
+  }
+  .button-description-filter .ncg-acc__icon svg {
+    transition: transform 0.3s ease-in-out;
+  }
+  .button-description-filter.active-button .ncg-acc__icon svg {
+    transform: rotate(180deg);
+  }
+  .cs_tab_swiper-pagination {
+    position: absolute;
+    bottom: 0px !important;
+    top: unset !important;
+  }
+  .cs_tab_swiper-pagination.swiper-pagination-progressbar .swiper-pagination-progressbar-fill {
+    background: #000;
+  }
+  .cs_tab_mySwiper {
+    position: relative;
+  }
+  .cs_tab_mySwiper .swiper-wrapper {
+    margin-bottom: 20px;
+  }
+  .custom-tabs-parent .title.h1 p {
+    margin: 0;
+  }
+  .cs_tab_heading_view_all_butt_main {
+    text-align: center;
+  }
+  .my_custom_coll_tab_cart {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 10px;
+    row-gap: 25px;
+  }
+  .cs_tab_coll_ul {
+    padding: 0;
+    list-style-type: none;
+  }
+  .cs_coll_tab_arrow {
+    position: relative;
+  }
+  .ncg-acc__icon {
+    position: absolute;
+    bottom: 0px;
+    right: 10px;
+  }
+  .ncg-acc__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: #fff;
+    border: 1px solid #dbdbdb;
+    border-radius: 50%;
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    transition: transform .25s linear;
+  }
+  
+  .hidden {
+    display: none !important;
+  }
+  
+  .loading-overlay {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.7);
+    z-index: 10;
+  }
+  
+  .loading-overlay.active {
+    display: block;
+  }
+  
+  [id^="ProductGridContainer"] {
+    position: relative;
+  }
+  
+  .pagination-wrapper {
+    margin-top: 20px;
+  }
+  
+  .view-all-btn {
+    padding: 8px 16px;
+    min-width: auto;
+    height: auto;
+    line-height: 1;
+    min-height: auto;
+    font-size: 12px;
+    cursor: pointer;
+    width: max-content;
+    font-weight: 600;
+    border-radius: 5px;
+    font-family: var(--font-button-family);
+    text-transform: uppercase;
+    border: none;
+    background: #000;
+    border-radius: 0;
+    color: #fff;
+    letter-spacing: 2px;
+  }
+  
+  .view-all-slide {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  @media screen and (max-width: 768px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding-top-mbl }}px;
+      padding-bottom: {{ section.settings.padding-bottom-mbl }}px;
+    }
+    .buttons-descriptios.buttons-descriptios-parent {
+      margin: 14px 0 20px 0;
+      padding: 0;
+    }
+    .cs_tab_mySwiper .swiper-wrapper {
+      margin-bottom: 15px;
+    }
+    .cs_tab_coll_buttons_main {
+      gap: 5px;
+      justify-content: start;
+    }
+    .collection-btn-title {
+      font-size: 12px;
+    }
+    img.collection-btn-img {
+      max-width: 150px;
+      max-height: 220px;
+      min-width: 150px;
+      min-height: 220px;
+    }
+    .my_custom_coll_tab_cart {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      row-gap: 25px;
+    }
+  }
+{% endstyle %}
+
+{%- assign active_collection_handle = section.blocks.first.settings.collection -%}
+{%- assign products_per_page = section.settings.products_per_page -%}
+
+<section class="section-{{ section.id }}-padding cs_coll_tab_main_parent">
+  <div class="page-width">
+    <div class="custom-tabs-parent">
+      <div class="cs_tab_heading_view_all_butt_main">
+        <div class="title h1">{{ section.settings.heading }}</div>
+      </div>
+      
+      <div class="buttons-descriptios buttons-descriptios-parent buttons-descriptios-{{section.id}}">
+        <div class="cs_tab_coll_buttons_main">
+          {% for block in section.blocks %}
+            {% if block.type == 'best-sellers' %}
+              {% assign collection = collections[block.settings.collection] %}
+              {% if collection %}
+                <button 
+                  class="button-description-filter buttons-descriptios-parent-chaild {% if forloop.first %}active-button{% endif %}"
+                  data-collection="{{ collection.handle }}"
+                >
+                  <div class="cs_coll_tab_arrow">
+                    {% if block.settings.image != blank %}
+                        {{ block.settings.image | image_url: width: 800 | image_tag:
+                            widths: '50, 100, 150, 200, 250, 300, 400, 500,600,1440',
+                            class:'collection-btn-img',
+                            alt: "image",
+                            loading: "lazy"
+                        }}
+                    {% else %}
+                        {{ collection.image | image_url: width: 800 | image_tag:
+                            widths: '50, 100, 150, 200, 250, 300, 400, 500,600,1440',
+                            class:'collection-btn-img',
+                            alt: "image",
+                            loading: "lazy"
+                        }}
+                    {% endif %}
+                    <div class="ncg-acc__icon">
+                      <svg height="48" viewBox="0 0 48 48" width="48" xmlns="http://www.w3.org/2000/svg" class="svg-icon svg-icon--chevron-down">
+                        <path d="M24 32a2 2 0 0 1-1.41-.59l-12-12a2 2 0 0 1 2.82-2.82L24 27.17l10.59-10.58a2 2 0 0 1 2.82 2.82l-12 12A2 2 0 0 1 24 32z"></path>
+                      </svg>
+                    </div>
+                  </div>
+                  <span class="collection-btn-title">{{ block.settings.title }}</span>
+                </button>
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="tabs-parent tabs-parent-{{section.id}}">
+        {%- if template.name == 'index' -%}
+          {%- comment -%} HOMEPAGE: Show all collections with instant tab switching {%- endcomment -%}
+          {% for block in section.blocks %}
+            {% if block.type == 'best-sellers' %}
+              {% assign tab_collection = collections[block.settings.collection] %}
+              {% if tab_collection %}
+                <div class="product-filter-description {% if forloop.first %}active{% else %}hidden{% endif %}" data-collection="{{ tab_collection.handle }}">
+                  <div class="product-filter-description-data">
+                    <div class="slider-mobile-gutter">
+                      <ul class="cs_tab_coll_ul">
+                        <div class="swipers cs_tab_mySwipers">
+                          <div class="swiper-wrappers my_custom_coll_tab_cart">
+                            {%- for product in tab_collection.products limit: products_per_page -%}
+                              <div class="swiper-slides limited-item">
+                                <li>
+                                  {% render 'card-product',
+                                    card_product: product,
+                                    card_collection: tab_collection,
+                                    media_size: block.settings.image_ratio,
+                                    show_secondary_image: block.settings.show_secondary_image,
+                                    show_quick_buy: block.settings.show_quick_buy,
+                                    show_vendor: block.settings.show_vendor,
+                                    show_rating: block.settings.show_rating,
+                                    enable_quick_view: block.settings.enable_quick_view,
+                                    enable_color_swatches: block.settings.enable_color_swatches,
+                                    enable_countdown: block.settings.enable_countdown,
+                                    enable_image_fill: block.settings.enable_image_fill
+                                  %}
+                                </li>
+                              </div>
+                            {%- endfor -%}
+                          </div>
+
+                          <div class="swiper-slides view-all-slide">
+                            <button class="view-all-btn" data-collection="{{ tab_collection.handle }}">
+                              View All
+                            </button>
+                          </div>
+
+                          <div class="all-products my_custom_coll_tab_cart hidden">
+                            {%- for product in tab_collection.products -%}
+                              <div class="swiper-slides">
+                                <li>
+                                  {% render 'card-product',
+                                    card_product: product,
+                                    card_collection: tab_collection,
+                                    media_size: block.settings.image_ratio,
+                                    show_secondary_image: block.settings.show_secondary_image,
+                                    show_quick_buy: block.settings.show_quick_buy,
+                                    show_vendor: block.settings.show_vendor,
+                                    show_rating: block.settings.show_rating,
+                                    enable_quick_view: block.settings.enable_quick_view,
+                                    enable_color_swatches: block.settings.enable_color_swatches,
+                                    enable_countdown: block.settings.enable_countdown,
+                                    enable_image_fill: block.settings.enable_image_fill
+                                  %}
+                                </li>
+                              </div>
+                            {%- endfor -%}
+                          </div>
+                          <div class="cs_tab_swiper-pagination"></div>
+                        </div>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+
+        {%- else -%}
+          {%- comment -%} NON-HOMEPAGE: Load ALL collections in hidden tabs with infinite scroll {%- endcomment -%}
+          
+          {% for block in section.blocks %}
+            {% if block.type == 'best-sellers' %}
+              {% assign tab_collection = collections[block.settings.collection] %}
+              {% if tab_collection %}
+                {%- paginate tab_collection.products by products_per_page -%}
+                  <div class="product-filter-description {% if forloop.first %}active{% else %}hidden{% endif %}" data-collection="{{ tab_collection.handle }}">
+                    <div class="product-filter-description-data">
+                      <div {% if forloop.first %}id="ProductGridContainer"{% endif %}>
+                        <div class="loading-overlay"></div>
+                        <ul {% if forloop.first %}id="product-grid"{% endif %} data-id="{{ section.id }}" class="cs_tab_coll_ul my_custom_coll_tab_cart product-grid-item" data-collection="{{ tab_collection.handle }}">
+                          {%- for product in tab_collection.products -%}
+                            <li class="swiper-slides grid__item">
+                              {% render 'card-product',
+                                card_product: product,
+                                card_collection: tab_collection,
+                                media_size: block.settings.image_ratio,
+                                show_secondary_image: block.settings.show_secondary_image,
+                                show_quick_buy: block.settings.show_quick_buy,
+                                show_vendor: block.settings.show_vendor,
+                                show_rating: block.settings.show_rating,
+                                enable_quick_view: block.settings.enable_quick_view,
+                                enable_color_swatches: block.settings.enable_color_swatches,
+                                enable_countdown: block.settings.enable_countdown,
+                                enable_image_fill: block.settings.enable_image_fill
+                              %}
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+
+                        {%- if paginate.pages > 1 -%}
+                          <div class="pagination-wrapper">
+                            {% render 'pagination', paginate: paginate, pagination: section.settings.pagination %}
+                          </div>
+                        {%- endif -%}
+                      </div>
+                    </div>
+                  </div>
+                {%- endpaginate -%}
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+          
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Custom Collection Tabs",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Select Collection"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "color",
+      "id": "back_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 4,
+      "max": 50,
+      "step": 2,
+      "label": "Products per page",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "desktop-padding-top",
+      "label": "Desktop Padding Top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "desktop-padding-bottom",
+      "label": "Desktop Padding Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding-top-mbl",
+      "label": "Mobile Padding Top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding-bottom-mbl",
+      "label": "Mobile Padding Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "pagination",
+      "options": [
+        {
+          "value": "infinite",
+          "label": "t:sections.main-collection-product-grid.settings.pagination.options__1.label"
+        },
+        {
+          "value": "click",
+          "label": "t:sections.main-collection-product-grid.settings.pagination.options__2.label"
+        },
+        {
+          "value": "paginated",
+          "label": "t:sections.main-collection-product-grid.settings.pagination.options__3.label"
+        }
+      ],
+      "default": "paginated",
+      "label": "t:sections.main-collection-product-grid.settings.pagination.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "best-sellers",
+      "name": "Add Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "button-tab",
+          "label": "title"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.featured-collection.settings.collection.label"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "select",
+          "id": "image_ratio",
+          "options": [
+            {
+              "value": "adapt",
+              "label": "t:sections.all.card_image_ratio.options__1.label"
+            },
+            {
+              "value": "square",
+              "label": "t:sections.all.card_image_ratio.options__2.label"
+            },
+            {
+              "value": "portrait",
+              "label": "t:sections.all.card_image_ratio.options__3.label"
+            },
+            {
+              "value": "landscape",
+              "label": "t:sections.all.card_image_ratio.options__4.label"
+            },
+            {
+              "value": "wide",
+              "label": "t:sections.all.card_image_ratio.options__5.label"
+            }
+          ],
+          "default": "adapt",
+          "label": "t:sections.all.card_image_ratio.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_image_fill",
+          "default": true,
+          "label": "t:sections.all.product_card.enable_image_fill.label",
+          "info": "t:sections.all.product_card.enable_image_fill.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_secondary_image",
+          "default": false,
+          "label": "t:sections.all.product_card.show_secondary_image.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_vendor",
+          "default": false,
+          "label": "t:sections.all.product_card.show_vendor.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "horizontal_scroll",
+          "default": false,
+          "label": "t:sections.all.horizontal_scroll_on_desktop.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_rating",
+          "default": false,
+          "label": "t:sections.all.product_card.show_rating.label",
+          "info": "t:sections.all.product_card.show_rating.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_quick_buy",
+          "default": true,
+          "label": "t:sections.all.product_card.show_quick_buy.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_quick_view",
+          "default": true,
+          "label": "t:sections.all.product_card.enable_quick_view.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_color_swatches",
+          "default": true,
+          "label": "t:sections.all.product_card.enable_color_swatches.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_countdown",
+          "default": true,
+          "label": "t:sections.all.product_card.enable_countdown.label"
+        }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Custom Collection Tabs" }]
+}
+{% endschema %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const isHomepage = {% if template.name == 'index' %}true{% else %}false{% endif %};
+  const buttons = document.querySelectorAll('.button-description-filter');
+  const tabs = document.querySelectorAll('.product-filter-description');
+  
+  if (isHomepage) {
+    // HOMEPAGE: Instant tab switching + View All button
+    buttons.forEach((button) => {
+      button.addEventListener('click', function () {
+        const collectionHandle = this.dataset.collection;
+        
+        // Update button states
+        buttons.forEach(btn => btn.classList.remove('active-button'));
+        this.classList.add('active-button');
+        
+        // Show/hide tabs
+        tabs.forEach(tab => {
+          if (tab.dataset.collection === collectionHandle) {
+            tab.classList.remove('hidden');
+            tab.classList.add('active');
+          } else {
+            tab.classList.add('hidden');
+            tab.classList.remove('active');
+          }
+        });
+      });
+    });
+    
+    // View All button functionality
+    document.addEventListener('click', function (e) {
+      if (e.target.classList.contains('view-all-btn')) {
+        const section = e.target.closest('.product-filter-description');
+        const limitedItems = section.querySelectorAll('.limited-item');
+        const viewAllSlide = section.querySelector('.view-all-slide');
+        const fullProducts = section.querySelector('.all-products');
+
+        limitedItems.forEach((item) => item.classList.add('hidden'));
+        if (viewAllSlide) viewAllSlide.classList.add('hidden');
+        fullProducts.classList.remove('hidden');
+      }
+    });
+  } else {
+    // NON-HOMEPAGE: Instant tab switching with dynamic ID swapping for infinite scroll
+    
+    buttons.forEach((button) => {
+      button.addEventListener('click', function () {
+        const collectionHandle = this.dataset.collection;
+        
+        // Update button states
+        buttons.forEach(btn => btn.classList.remove('active-button'));
+        this.classList.add('active-button');
+        
+        // Remove id="product-grid" from all grids and their containers
+        const allContainers = document.querySelectorAll('[id^="ProductGridContainer"]');
+        allContainers.forEach(container => {
+          container.removeAttribute('id');
+          const grid = container.querySelector('.product-grid-item');
+          if (grid) {
+            grid.removeAttribute('id');
+          }
+        });
+        
+        // Show/hide tabs and assign IDs to active elements
+        tabs.forEach(tab => {
+          if (tab.dataset.collection === collectionHandle) {
+            tab.classList.remove('hidden');
+            tab.classList.add('active');
+            
+            // Add IDs to the active tab's container and grid
+            const activeContainer = tab.querySelector('[id^="ProductGridContainer"], .product-filter-description-data > div:first-child');
+            const activeGrid = tab.querySelector('.product-grid-item');
+            
+            if (activeContainer) {
+              activeContainer.setAttribute('id', 'ProductGridContainer');
+            }
+            
+            if (activeGrid) {
+              activeGrid.setAttribute('id', 'product-grid');
+              activeGrid.setAttribute('data-id', '{{ section.id }}');
+            }
+            
+            // Force re-initialization of infinite scroll
+            setTimeout(() => {
+              // Trigger Shopify section reload event
+              if (window.Shopify && window.Shopify.theme) {
+                const event = new CustomEvent('shopify:section:load', {
+                  detail: { sectionId: '{{ section.id }}' }
+                });
+                document.dispatchEvent(event);
+              }
+              
+              // Reset loading overlay if stuck
+              const loadingOverlay = activeContainer?.querySelector('.loading-overlay');
+              if (loadingOverlay) {
+                loadingOverlay.classList.remove('active');
+              }
+            }, 200);
+          } else {
+            tab.classList.add('hidden');
+            tab.classList.remove('active');
+          }
+        });
+        
+        // Scroll to top of products when switching tabs
+        setTimeout(() => {
+          const productGrid = document.getElementById('product-grid');
+          if (productGrid) {
+            productGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 100);
+      });
+    });
+  }
+});
+</script>

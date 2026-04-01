@@ -1,0 +1,370 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "stylesheet_collection_tabs_zeJj7C": {
+      "type": "stylesheet_collection-tabs",
+      "blocks": {
+        "collection_wkJdPx": {
+          "type": "collection",
+          "settings": {
+            "collection": "spring-sale-2025",
+            "product": "",
+            "collectiontext": "Easter Sale",
+            "tag": true,
+            "special": false
+          }
+        },
+        "collection_7cwCR3": {
+          "type": "collection",
+          "settings": {
+            "collection": "mens-best-sellers",
+            "product": "",
+            "collectiontext": "Best-sellers",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_fYq3Kg": {
+          "type": "collection",
+          "settings": {
+            "collection": "mens-jeans",
+            "product": "",
+            "collectiontext": "Men's Jeans",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_TfPR9W": {
+          "type": "collection",
+          "settings": {
+            "collection": "trousers",
+            "product": "",
+            "collectiontext": "Trousers",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_MpWE3q": {
+          "type": "collection",
+          "settings": {
+            "collection": "tshirt",
+            "product": "bundle-builder-t-shirts",
+            "collectiontext": "T-Shirts",
+            "tag": true,
+            "special": false
+          }
+        },
+        "collection_g49meR": {
+          "type": "collection",
+          "settings": {
+            "collection": "mega-sale-all-products-20-or-less",
+            "product": "",
+            "collectiontext": "80% Off",
+            "tag": true,
+            "special": false
+          }
+        },
+        "collection_8w4TCM": {
+          "type": "collection",
+          "settings": {
+            "collection": "mens-new-in",
+            "product": "",
+            "collectiontext": "New In",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_HPr33V": {
+          "type": "collection",
+          "settings": {
+            "collection": "48-bottoms",
+            "product": "",
+            "collectiontext": "Bottoms",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_LjQ8HV": {
+          "type": "collection",
+          "settings": {
+            "collection": "tshirt",
+            "product": "",
+            "collectiontext": "T-Shirts",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_jJJNFe": {
+          "type": "collection",
+          "settings": {
+            "collection": "polos-and-knits",
+            "product": "",
+            "collectiontext": "Polos and Knits",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_XP4Gta": {
+          "type": "collection",
+          "settings": {
+            "collection": "shop-by-fit-spray-on-fit",
+            "product": "",
+            "collectiontext": "Skinny Jeans",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_EfgXQt": {
+          "type": "collection",
+          "settings": {
+            "collection": "slim-fit-jeans-1",
+            "product": "",
+            "collectiontext": "Slim Jeans",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_CtjGtk": {
+          "type": "collection",
+          "settings": {
+            "collection": "regular-fit-jeans",
+            "product": "",
+            "collectiontext": "Regular Jeans",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_bmjKDB": {
+          "type": "collection",
+          "settings": {
+            "collection": "carpenter-jeans",
+            "product": "",
+            "collectiontext": "Carpenter Jeans",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_6Gp4dJ": {
+          "type": "collection",
+          "settings": {
+            "collection": "cargo-pants",
+            "product": "",
+            "collectiontext": "Cargos",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_PRdJ3V": {
+          "type": "collection",
+          "settings": {
+            "collection": "activewear",
+            "product": "",
+            "collectiontext": "",
+            "tag": false,
+            "special": false
+          }
+        }
+      },
+      "block_order": [
+        "collection_wkJdPx",
+        "collection_7cwCR3",
+        "collection_fYq3Kg",
+        "collection_TfPR9W",
+        "collection_MpWE3q",
+        "collection_g49meR",
+        "collection_8w4TCM",
+        "collection_HPr33V",
+        "collection_LjQ8HV",
+        "collection_jJJNFe",
+        "collection_XP4Gta",
+        "collection_EfgXQt",
+        "collection_CtjGtk",
+        "collection_bmjKDB",
+        "collection_6Gp4dJ",
+        "collection_PRdJ3V"
+      ],
+      "disabled": true,
+      "settings": {
+        "desktop_hide": false,
+        "mobile_hide": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "sub_collections_BDFM9i": {
+      "type": "sub-collections",
+      "blocks": {
+        "card_mtTEwK": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/legend-london-jeans-spray-on-skinny-fit-jeans-navy-72358678462843.jpg",
+            "image_alt": "",
+            "heading": "Skinny fit",
+            "description": "Our tightest fit, sculpted to hug the legs from hip to ankle for a sharp, streamlined look.",
+            "link": "shopify://collections/shop-by-fit-spray-on-fit"
+          }
+        },
+        "card_h3jMrb": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/legend-london-jeans-slim-2-0-slim-fit-jeans-2-0-charcoal-grey-1155820973.jpg",
+            "image_alt": "",
+            "heading": "Slim Fit",
+            "description": "A modern cut that sits close to the body without being too tight—sleek, versatile, and easy to style.",
+            "link": "shopify://collections/shop-by-fit-slim-fit-jeans-2-0"
+          }
+        },
+        "card_BDgB3e": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/legend-london-jeans-regular-fit-jeans-washed-black-72589104775547.jpg",
+            "image_alt": "",
+            "heading": "Regular fit",
+            "description": "A timeless straight-leg fit with more room through the thigh and calf for everyday comfort and classic style.",
+            "link": "shopify://collections/regular-jeans"
+          }
+        },
+        "card_3YPmVQ": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/legend-london-jeans-carpenter-jeans-washed-grey-35750992150725.jpg",
+            "image_alt": "",
+            "heading": "Carpenter Fit",
+            "description": "A relaxed, workwear-inspired fit with added room and utility details, built for comfort with a bold streetwear edge.",
+            "link": "shopify://collections/carpenter-jeans"
+          }
+        }
+      },
+      "block_order": [
+        "card_mtTEwK",
+        "card_h3jMrb",
+        "card_BDgB3e",
+        "card_3YPmVQ"
+      ],
+      "disabled": true,
+      "settings": {
+        "center": false,
+        "heading": "SHOP BY FIT",
+        "padding-top": 0,
+        "padding-bottom": 30,
+        "padding-top-mobile": 0,
+        "padding-bottom-mobile": 30
+      }
+    },
+    "banner": {
+      "type": "main-collection-banner",
+      "settings": {
+        "heading_size": "h1",
+        "show_description": false,
+        "show_image": false,
+        "apply_overlay": false,
+        "image_position": "center center",
+        "image_ratio": "550px",
+        "text_alignment": "left",
+        "mobile_text_alignment": "left",
+        "mobile_image_ratio": "250px",
+        "show_text_below": false,
+        "padding_top": 0,
+        "padding_bottom": 24
+      }
+    },
+    "subs": {
+      "type": "main-collection-subs",
+      "disabled": true,
+      "settings": {
+        "menu": "sub-collections",
+        "per_row": 5,
+        "columns_mobile": "1",
+        "horizontal_on_mobile": true,
+        "grid_image": "product",
+        "image_ratio": "adapt",
+        "image_position": "center center",
+        "apply_overlay": true,
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "stylesheet_multibuy_dDrpac": {
+      "type": "stylesheet_multibuy",
+      "blocks": {
+        "row_467wzN": {
+          "type": "row",
+          "settings": {
+            "text": "<p><strong>newprice </strong>each when you buy 2+ Bottoms</p>"
+          }
+        }
+      },
+      "block_order": [
+        "row_467wzN"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "Buy 1 Get 1 50% OFF ALL bottoms",
+        "color": "#ffffff",
+        "bg": "#b9504c",
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "margin_top": 0,
+        "margin_bottom": 0
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "custom_filter": true,
+        "tshirt_show": false,
+        "Regular_image": "shopify://shop_images/legend-london-jeans-regular-legend-london-regular-fit-jeans-tik-tok-master-listing-1203250771.jpg",
+        "Regular-Fit": "Regular Fit",
+        "Skinny_image": "shopify://shop_images/skinny.jpg",
+        "Skinny-Fit": "Skinny Fit",
+        "Slim_image": "shopify://shop_images/slim.jpg",
+        "Slim-Fit": "Slim Fit",
+        "Carpenter_image": "shopify://shop_images/Legend_London_ecom_wo_43_of_926.jpg",
+        "Carpenter-Jeans": "Carpenter Jeans",
+        "basics-text": "",
+        "merc-text": "",
+        "knit-text": "",
+        "products_per_row": 4,
+        "rows_per_page": 20,
+        "columns_mobile": "2",
+        "pagination": "infinite",
+        "enable_sticky_facet": false,
+        "enable_sorting": true,
+        "enable_viewing": false,
+        "enable_filtering": true,
+        "filter_type": "horizontal",
+        "enable_filtering_color_swatches": true,
+        "filtering_color_swatches_add_label": false,
+        "filtering_max_items": 20,
+        "image_ratio": "adapt",
+        "image_position": "center center",
+        "enable_image_fill": true,
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": true,
+        "show_quick_buy": true,
+        "enable_quick_view": true,
+        "enable_color_swatches": true,
+        "enable_countdown": true,
+        "padding_top": 0,
+        "padding_bottom": 72
+      }
+    }
+  },
+  "order": [
+    "stylesheet_collection_tabs_zeJj7C",
+    "sub_collections_BDFM9i",
+    "banner",
+    "subs",
+    "stylesheet_multibuy_dDrpac",
+    "product-grid"
+  ]
+}

@@ -1,0 +1,104 @@
+<div class="countdown-container">
+    <!-- Background overlay -->
+    <div class="countdown-overlay"></div>
+    
+    <!-- Hand silhouette effect -->
+    <div class="countdown-hand">
+        <div class="countdown-hand-gradient"></div>
+    </div>
+    
+    <!-- Timer content -->
+    <div class="countdown-content">
+        <div class="countdown-timer">
+            <!-- Days -->
+            <div class="countdown-unit">
+                <div class="countdown-number" id="days">00</div>
+                <div class="countdown-label">DAYS</div>
+            </div>
+            
+            <!-- Separator -->
+            <div class="countdown-separator">:</div>
+            
+            <!-- Hours -->
+            <div class="countdown-unit">
+                <div class="countdown-number" id="hours">00</div>
+                <div class="countdown-label">HOURS</div>
+            </div>
+            
+            <!-- Separator -->
+            <div class="countdown-separator">:</div>
+            
+            <!-- Minutes -->
+            <div class="countdown-unit">
+                <div class="countdown-number" id="minutes">00</div>
+                <div class="countdown-label">MINS</div>
+            </div>
+            
+            <!-- Separator -->
+            <div class="countdown-separator">:</div>
+            
+            <!-- Seconds -->
+            <div class="countdown-unit">
+                <div class="countdown-number" id="seconds">00</div>
+                <div class="countdown-label">SECS</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function initCountdown() {
+        // Get DOM elements
+        const daysElement = document.getElementById('days');
+        const hoursElement = document.getElementById('hours');
+        const minutesElement = document.getElementById('minutes');
+        const secondsElement = document.getElementById('seconds');
+        
+        function formatNumber(num) {
+            return num.toString().padStart(2, '0');
+        }
+        
+        function getNextMidnight() {
+            const now = new Date();
+            const tomorrow = new Date(now);
+            tomorrow.setDate(now.getDate() + 1);
+            tomorrow.setHours(0, 0, 0, 0); // Set to midnight
+            return tomorrow;
+        }
+        
+        function updateTimer() {
+            const now = new Date();
+            const targetDate = getNextMidnight();
+            const difference = targetDate.getTime() - now.getTime();
+            
+            if (difference > 0) {
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+                
+                // Update DOM elements
+                daysElement.textContent = formatNumber(days);
+                hoursElement.textContent = formatNumber(hours);
+                minutesElement.textContent = formatNumber(minutes);
+                secondsElement.textContent = formatNumber(seconds);
+            } else {
+                // Timer has reached zero - this shouldn't happen with daily reset
+                // but keeping as fallback
+                daysElement.textContent = '00';
+                hoursElement.textContent = '00';
+                minutesElement.textContent = '00';
+                secondsElement.textContent = '00';
+            }
+        }
+        
+        // Update immediately
+        updateTimer();
+        
+        // Update every second
+        setInterval(updateTimer, 1000);
+    }
+    
+    // Initialize countdown when page loads
+    document.addEventListener('DOMContentLoaded', initCountdown);
+</script>

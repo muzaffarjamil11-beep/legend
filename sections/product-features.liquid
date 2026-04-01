@@ -1,0 +1,147 @@
+{%- liquid
+  assign show_section = false
+
+  if section.settings.image != blank
+    assign show_section = true
+  endif
+
+  if section.settings.heading != blank
+    assign show_section = true
+  endif
+   
+  for block in section.blocks
+    if block.settings.image != blank or block.settings.text != blank
+      assign show_section = true
+    endif
+  endfor
+-%}
+
+{%- if show_section -%}
+  <style>
+    #shopify-section-{{ section.id }} {
+      --section-padding-top: {{ section.settings.padding_top | times: 0.6 }}px;
+      --section-padding-bottom: {{ section.settings.padding_bottom | times: 0.6 }}px;
+  
+      --image-background: url('{{ section.settings.background_image | image_url: width: 1920 }}');
+    }
+  
+    @media (min-width: 750px) {
+      #shopify-section-{{ section.id }} {
+        --section-padding-top: {{ section.settings.padding_top }}px;
+        --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+  </style>
+  
+  {{ 'section-product-features.css' | asset_url | stylesheet_tag }}
+  
+  <div class="product-features">
+    <div class="page-width">
+      {%- if section.settings.heading != blank -%}
+        <div class="title-wrapper center">
+          <h2 class="title">{{ section.settings.heading }}</h2>
+        </div>
+      {%- endif -%}
+      <div class="product-features__list">
+        {% for block in section.blocks %}
+          <div class="product-features__item item-{{ forloop.index }}">
+            {%- if block.settings.image != blank -%}
+              <img src="{{ block.settings.image | image_url: width: 128 }}" width="64" height="64">
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <p>{{ block.settings.text }}</p>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+        <div class="product-features__image">
+          {%- if section.settings.image != blank -%}
+            {%- assign widths = '165, 360, 535, 750, 1100, 1500' -%}
+            {%- capture sizes -%}
+              (min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px,
+              (min-width: 750px) calc((100vw - 10rem) / 2), {% if section.settings.full_width %} 50vw{% else %} calc((100vw - 3rem) / 2){% endif %}
+            {%- endcapture -%}
+            {%- liquid
+                echo section.settings.image | image_url: width: 1500 | image_tag: loading: 'lazy', class: 'image-fit', sizes: sizes, widths: widths, is: 'lazy-image'
+            -%}
+          {%- else -%}
+            {{ 'image' | placeholder_svg_tag: 'placeholder' }}
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product features",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Science Behind LEGEND Tees"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "t:sections.all.padding.padding_top.unit",
+      "label": "t:sections.all.padding.padding_top.label",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "t:sections.all.padding.padding_bottom.unit",
+      "label": "t:sections.all.padding.padding_bottom.label",
+      "default": 80
+    }
+  ],
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "block",
+      "name": "Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product features"
+    }
+  ]
+}
+{% endschema %}

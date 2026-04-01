@@ -1,0 +1,1243 @@
+{{ 'section-social-proof-videos.css' | asset_url | stylesheet_tag }}
+
+<!-- Swiper CSS for mobile only -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+<section class="social-proof-videos section-{{ section.id }}" data-section-id="{{ section.id }}">
+  <div class="page-width">
+    <div class="social-proof-grid">
+      <!-- Content Side -->
+      <div class="social-content">
+        {% if section.settings.label != blank %}
+          <p class="social-label">{{ section.settings.label }}</p>
+        {% endif %}
+        
+        {% if section.settings.title != blank %}
+          <h2 class="social-title h1">{{ section.settings.title }}</h2>
+        {% endif %}
+        
+        {% if section.settings.description != blank %}
+          <div class="social-description rte">{{ section.settings.description }}</div>
+        {% endif %}
+        
+        {% if section.settings.show_stats %}
+          <div class="social-stats">
+            {% if section.settings.stat_1_number != blank %}
+              <div class="stat-item">
+                <div class="stat-number">{{ section.settings.stat_1_number }}</div>
+                <div class="stat-label">{{ section.settings.stat_1_label }}</div>
+              </div>
+            {% endif %}
+            
+            {% if section.settings.stat_2_number != blank %}
+              <div class="stat-item">
+                <div class="stat-number">{{ section.settings.stat_2_number }}</div>
+                <div class="stat-label">{{ section.settings.stat_2_label }}</div>
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+        
+        <!-- Desktop button (hidden on mobile) -->
+        <div class="button-desktop">
+          {% if section.settings.button_text != blank and section.settings.button_link != blank %}
+            <a href="{{ section.settings.button_link }}" class="button">
+              {{ section.settings.button_text }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+      
+      <!-- Video Grid - Desktop version stays untouched -->
+      {% if section.blocks.size > 0 %}
+        <div class="video-grid video-grid--{{ section.blocks.size }} video-grid-desktop">
+          {% for block in section.blocks %}
+            <div class="video-card" {{ block.shopify_attributes }}>
+              <div class="video-wrapper">
+                {% if block.settings.video != blank %}
+                  <!-- Shopify Hosted Video -->
+                  <div class="video-thumbnail" data-video-id="{{ block.id }}">
+                    {% if block.settings.video.preview_image %}
+                      {{ block.settings.video.preview_image | image_url: width: 800 | image_tag:
+                        loading: 'lazy',
+                        widths: '375, 550, 750, 1100',
+                        class: 'video-thumbnail-image'
+                      }}
+                    {% else %}
+                      <div class="video-placeholder">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 700">
+                          <rect fill="#222"/>
+                          <text x="50%" y="50%" font-family="Inter" font-size="16" fill="#666" text-anchor="middle">Video Thumbnail</text>
+                        </svg>
+                      </div>
+                    {% endif %}
+                  </div>
+                  
+                  <!-- Hidden video element for modal -->
+                  <template class="video-template">
+                    <video controls playsinline controlsList="nodownload">
+                      {% for source in block.settings.video.sources %}
+                        <source src="{{ source.url }}" type="video/{{ source.format }}">
+                      {% endfor %}
+                    </video>
+                  </template>
+                {% elsif block.settings.video_url != blank %}
+                  <!-- External Video (YouTube/Vimeo) -->
+                  <div class="video-thumbnail external-video" data-video-url="{{ block.settings.video_url }}" data-video-id="{{ block.id }}">
+                    {% if block.settings.thumbnail_image != blank %}
+                      {{ block.settings.thumbnail_image | image_url: width: 1500 | image_tag:
+                        loading: 'lazy',
+                        widths: '375, 550, 750, 1100',
+                        class: 'video-thumbnail-image'
+                      }}
+                    {% else %}
+                      <div class="video-placeholder">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 700">
+                          <rect fill="#222"/>
+                          <text x="50%" y="50%" font-family="Inter" font-size="16" fill="#666" text-anchor="middle">Video Thumbnail</text>
+                        </svg>
+                      </div>
+                    {% endif %}
+                  </div>
+                {% else %}
+                  <!-- Placeholder if no video -->
+                  <div class="video-thumbnail video-placeholder">
+                    {% if block.settings.thumbnail_image != blank %}
+                      {{ block.settings.thumbnail_image | image_url: width: 1500 | image_tag:
+                        loading: 'lazy',
+                        widths: '375, 550, 750, 1100',
+                        class: 'video-thumbnail-image'
+                      }}
+                    {% else %}
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 700">
+                        <rect fill="#222"/>
+                        <text x="50%" y="50%" font-family="Inter" font-size="16" fill="#666" text-anchor="middle">Add Video</text>
+                      </svg>
+                    {% endif %}
+                  </div>
+                {% endif %}
+                
+                <!-- Play Button Overlay -->
+                <div class="video-overlay">
+                  <button class="play-button" aria-label="Play video">
+                    <svg class="play-icon" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M8 4L24 14L8 24V4Z" fill="currentColor"/>
+                    </svg>
+                  </button>
+                </div>
+                
+                <!-- Video Meta -->
+                {% if block.settings.username != blank or block.settings.caption != blank %}
+                  <div class="video-meta">
+                    {% if block.settings.username != blank %}
+                      <div class="video-user">
+                        <span>{{ block.settings.username }}</span>
+                        {% if block.settings.verified %}
+                          <span class="verified-badge">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M4.5 6L5.5 7L7.5 5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                          </span>
+                        {% endif %}
+                      </div>
+                    {% endif %}
+                    
+                    {% if block.settings.caption != blank %}
+                      <p class="video-caption">{{ block.settings.caption }}</p>
+                    {% endif %}
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+        
+        <!-- Mobile Swiper (hidden on desktop) -->
+        <div class="swiper swiper-{{ section.id }} video-grid-mobile">
+          <div class="swiper-wrapper">
+            {% for block in section.blocks %}
+              <div class="swiper-slide">
+                <div class="video-card" {{ block.shopify_attributes }}>
+                  <div class="video-wrapper">
+                    {% if block.settings.video != blank %}
+                      <!-- Shopify Hosted Video -->
+                      <div class="video-thumbnail" data-video-id="{{ block.id }}-mobile">
+                        {% if block.settings.video.preview_image %}
+                          {{ block.settings.video.preview_image | image_url: width: 800 | image_tag:
+                            loading: 'lazy',
+                            widths: '375, 550, 750, 1100',
+                            class: 'video-thumbnail-image'
+                          }}
+                        {% else %}
+                          <div class="video-placeholder">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 700">
+                              <rect fill="#222"/>
+                              <text x="50%" y="50%" font-family="Inter" font-size="16" fill="#666" text-anchor="middle">Video Thumbnail</text>
+                            </svg>
+                          </div>
+                        {% endif %}
+                      </div>
+                      
+                      <!-- Hidden video element for modal -->
+                      <template class="video-template">
+                        <video controls playsinline controlsList="nodownload">
+                          {% for source in block.settings.video.sources %}
+                            <source src="{{ source.url }}" type="video/{{ source.format }}">
+                          {% endfor %}
+                        </video>
+                      </template>
+                    {% elsif block.settings.video_url != blank %}
+                      <!-- External Video (YouTube/Vimeo) -->
+                      <div class="video-thumbnail external-video" data-video-url="{{ block.settings.video_url }}" data-video-id="{{ block.id }}-mobile">
+                        {% if block.settings.thumbnail_image != blank %}
+                          {{ block.settings.thumbnail_image | image_url: width: 800 | image_tag:
+                            loading: 'lazy',
+                            widths: '375, 550, 750, 1100',
+                            class: 'video-thumbnail-image'
+                          }}
+                        {% else %}
+                          <div class="video-placeholder">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 700">
+                              <rect fill="#222"/>
+                              <text x="50%" y="50%" font-family="Inter" font-size="16" fill="#666" text-anchor="middle">Video Thumbnail</text>
+                            </svg>
+                          </div>
+                        {% endif %}
+                      </div>
+                    {% else %}
+                      <!-- Placeholder if no video -->
+                      <div class="video-thumbnail video-placeholder">
+                        {% if block.settings.thumbnail_image != blank %}
+                          {{ block.settings.thumbnail_image | image_url: width: 800 | image_tag:
+                            loading: 'lazy',
+                            widths: '375, 550, 750, 1100',
+                            class: 'video-thumbnail-image'
+                          }}
+                        {% else %}
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 700">
+                            <rect fill="#222"/>
+                            <text x="50%" y="50%" font-family="Inter" font-size="16" fill="#666" text-anchor="middle">Add Video</text>
+                          </svg>
+                        {% endif %}
+                      </div>
+                    {% endif %}
+                    
+                    <!-- Play Button Overlay -->
+                    <div class="video-overlay">
+                      <button class="play-button" aria-label="Play video">
+                        <svg class="play-icon" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M8 4L24 14L8 24V4Z" fill="currentColor"/>
+                        </svg>
+                      </button>
+                    </div>
+                    
+                    <!-- Video Meta -->
+                    {% if block.settings.username != blank or block.settings.caption != blank %}
+                      <div class="video-meta">
+                        {% if block.settings.username != blank %}
+                          <div class="video-user">
+                            <span>{{ block.settings.username }}</span>
+                            {% if block.settings.verified %}
+                              <span class="verified-badge">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M4.5 6L5.5 7L7.5 5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                              </span>
+                            {% endif %}
+                          </div>
+                        {% endif %}
+                        
+                        {% if block.settings.caption != blank %}
+                          <p class="video-caption">{{ block.settings.caption }}</p>
+                        {% endif %}
+                      </div>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+          <!-- Swiper Pagination -->
+          <div class="swiper-pagination swiper-pagination-{{ section.id }}"></div>
+        </div>
+      {% endif %}
+    </div>
+    
+    <!-- Mobile button (hidden on desktop) -->
+    <div class="button-mobile">
+      {% if section.settings.button_text != blank and section.settings.button_link != blank %}
+        <a href="{{ section.settings.button_link }}" class="button">
+          {{ section.settings.button_text }}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- Enhanced Video Modal -->
+<div class="video-modal video-modal-{{ section.id }}" id="video-modal-{{ section.id }}" aria-hidden="true">
+  <div class="video-modal-overlay"></div>
+  <div class="video-modal-content">
+    <button class="video-modal-close" aria-label="Close video">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 6L18 18M6 18L18 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <div class="video-modal-player"></div>
+    <div class="video-progress-container">
+      <div class="video-progress-bar">
+        <div class="video-progress-fill"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+/* Mobile Swiper Centering Fix */
+@media (max-width: 768px) {
+  /* Reset any page-width constraints on mobile */
+  .social-proof-videos .page-width {
+    max-width: 100%;
+    padding: 0;
+  }
+  
+  /* Ensure proper centering */
+  .video-grid-mobile.swiper {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    position: relative;
+    overflow: hidden;
+    list-style: none;
+    padding: 0;
+    z-index: 1;
+  }
+  
+  /* Center the wrapper content */
+  .swiper-{{ section.id }} .swiper-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    display: flex;
+    transition-property: transform;
+    box-sizing: content-box;
+  }
+  
+  /* Add padding to show partial slides */
+  .swiper-{{ section.id }} {
+    padding: 0 20px;
+  }
+  
+  .swiper-{{ section.id }} .swiper-slide {
+    flex-shrink: 0;
+    height: 100%;
+    position: relative;
+    transition-property: transform;
+  }
+}
+
+/* All your original styles remain unchanged */
+#shopify-section-{{ section.id }} .button {
+    min-width: auto;
+    height: auto;
+    line-height: 1;
+    min-height: auto;
+    font-size: 12px;
+    padding: 15px 40px;
+    font-size: 10px !important;
+}
+
+/* Social Proof Videos Section */
+.social-proof-videos {
+  padding: 100px 0;
+  background: #fafafa;
+}
+
+.social-proof-grid {
+  display: grid;
+  grid-template-columns: 450px 1fr;
+  gap: 40px;
+ align-items: center;    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Content Side */
+.social-content {
+ 
+}
+
+.social-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #666;
+  margin-bottom: 10px;
+  margin-top: 0px;
+}
+
+.social-title {
+  font-weight: 700;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+      margin-top: 0px;
+    margin-bottom: 10px;
+  font-size: 34px!important;
+}
+
+.social-description {
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.social-description p {
+  margin: 0;
+}
+
+.social-stats {
+  display: flex;
+  gap: 48px;
+  margin-bottom: 25px;
+}
+
+.stat-item {
+  text-align: left;
+}
+
+.stat-number {
+  font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;        font-family: LegendHeading, Helvetica, sans-serif !important;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #666;
+    text-transform: uppercase;
+}
+
+.social-cta {
+  padding: 18px 56px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Video Grid */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.video-grid--1 {
+  grid-template-columns: 1fr;
+  max-width: 400px;
+}
+
+.video-grid--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.video-card {
+  position: relative;
+  cursor: pointer;
+}
+
+.video-wrapper {
+  position: relative;
+  background: #000;
+  overflow: hidden;
+  aspect-ratio: 9/16;
+  transition: transform 0.3s ease;
+}
+
+.video-card:hover .video-wrapper {
+
+}
+
+.video-thumbnail {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.video-thumbnail-image,
+.video-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #222;
+  color: #666;
+}
+
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease;
+}
+
+.video-card:hover .video-overlay {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.play-button {
+     width: 40px;
+    height: 40px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.video-card:hover .play-button {
+  transform: scale(1.1);
+}
+
+.play-icon {
+width: 20px;
+    height: 20px;
+    color: #000;
+    margin-left: 0;
+}
+
+/* Video Meta */
+.video-meta {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 15px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  color: #fff;
+}
+
+.video-user {
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.verified-badge {
+  width: 18px;
+  height: 18px;
+  background: #1DA1F2;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.verified-badge svg {
+  width: 12px;
+  height: 12px;
+}
+
+.video-caption {
+  font-size: 13px;
+  opacity: 0.9;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Video Modal */
+.video-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-modal.is-active {
+  display: flex;
+}
+
+.video-modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  display: block!important;
+}
+
+.video-modal-content {
+  position: relative;
+  width: 90%;
+  max-width: 900px;
+  max-height: 90vh;
+  z-index: 1;
+}
+
+.video-modal-player {
+  position: relative;
+  width: 100%;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.video-modal-player video {
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+  display: block;
+}
+
+.video-modal-player iframe {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: none;
+}
+
+.video-modal-close {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  background: transparent;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  padding: 8px;
+  transition: opacity 0.2s ease;
+}
+
+.video-modal-close:hover {
+  opacity: 0.7;
+}
+
+.video-modal-close svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Button visibility for desktop/mobile */
+.button-desktop {
+  display: block;
+}
+
+.button-mobile {
+  display: none;
+}
+
+/* Hide mobile swiper on desktop */
+.video-grid-mobile {
+  display: none !important;
+}
+
+/* Enhanced video modal styles */
+.video-modal.is-active {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.video-modal-content {
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Video progress bar */
+.video-progress-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.video-modal-content:hover .video-progress-container {
+  opacity: 1;
+}
+
+.video-progress-bar {
+  height: 4px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 2px;
+  cursor: pointer;
+  position: relative;
+}
+
+.video-progress-fill {
+  height: 100%;
+  background: #fff;
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+.video-modal-close {
+  background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+}
+
+.video-modal-close:hover {
+  background: rgba(255,255,255,0.2);
+  transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .social-proof-grid {
+    grid-template-columns: 400px 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 1024px) {
+  #shopify-section-{{ section.id }} .swiper-slide {
+      max-width: 263px;
+}
+.social-title {
+  font-size: 24px!important;
+}
+
+  .social-proof-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .social-content {
+    position: static;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  
+  .social-stats {
+    justify-content: center;
+    margin-bottom: 0px;
+  }
+  
+  .video-grid {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+}
+
+.social-description {
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  #shopify-section-{{ section.id }} .swiper-slide {
+      max-width: 263px;
+}
+  .social-proof-videos {
+    padding: 60px 0;
+  }
+  
+  /* Hide desktop grid, show mobile swiper */
+  .video-grid-desktop {
+    display: none !important;
+  }
+  
+  .video-grid-mobile {
+    display: block !important;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+  }
+  
+  /* Center the swiper container */
+  .swiper-{{ section.id }} {
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+  }
+  
+  .swiper-{{ section.id }} .swiper-wrapper {
+    display: flex;
+    align-items: center;
+  }
+  
+  /* Button visibility swap */
+  .button-desktop {
+    display: none;
+  }
+  
+  .button-mobile {
+    display: block;
+    text-align: center;
+    margin-top: 30px;
+    padding: 0 20px;
+  }
+  
+  .button-mobile .button {
+    display: inline-block;
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  /* Swiper specific */
+  .swiper-{{ section.id }} {
+    overflow: visible !important;
+  }
+  
+  .swiper-{{ section.id }} .swiper-slide {
+
+  }
+  
+  /* Ensure proper centering for centered slides */
+  .swiper-{{ section.id }}.swiper-container-initialized .swiper-wrapper {
+    justify-content: center;
+  }
+  
+  /* Swiper pagination */
+  .swiper-pagination-{{ section.id }} {
+    position: relative !important;
+    bottom: auto !important;
+    margin-top: 20px;
+    text-align: center;
+  }
+  
+  .swiper-pagination-{{ section.id }} .swiper-pagination-bullet {
+    width: 6px;
+    height: 6px;
+    background: #ccc;
+    opacity: 1;
+    margin: 0 3px !important;
+  }
+  
+  .swiper-pagination-{{ section.id }} .swiper-pagination-bullet-active {
+    background: #000;
+    width: 20px;
+    border-radius: 3px;
+  }
+  
+  /* Force center alignment for the content */
+  .social-proof-grid {
+    grid-template-columns: 1fr !important;
+    gap: 40px;
+  }
+  
+  .social-content {
+    position: static !important;
+    max-width: 600px;
+    margin: 0 auto 0px;
+    text-align: center;
+    padding: 0 20px;
+  }
+  
+  .social-stats {
+    justify-content: center;
+  }
+  
+  /* Ensure section has proper padding */
+  .social-proof-videos {
+    overflow: hidden;
+  }
+  .social-description {
+    color: #666;
+    margin-bottom: 25px;
+    max-width: 300px;
+    line-height: 1.6;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .social-title {
+    font-size: 28px;
+  }
+  
+  .stat-item {
+    text-align: center;
+  }
+
+  .social-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 10px;
+  }
+  
+  .social-stats {
+    gap: 32px;
+  }
+  
+  .stat-number {
+    /* Keep original styles */
+  }
+  
+  .video-modal-content {
+    width: 95%;
+  }
+  
+  .video-modal-close {
+          top: -75px;
+        right: 0px;
+  }
+}
+
+@media (max-width: 640px) {
+  .social-title {
+
+  }
+  .stat-number {
+           text-align: center;
+        font-size: 24px;
+}
+  .play-button {
+ 
+  }
+  
+  .play-icon {
+   
+  }
+  
+  .social-cta {
+    padding: 16px 40px;
+ 
+  }
+  
+  .social-description {
+ 
+  }
+}
+</style>
+
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const section = document.querySelector('[data-section-id="{{ section.id }}"]');
+    const modal = document.getElementById('video-modal-{{ section.id }}');
+    const modalPlayer = modal.querySelector('.video-modal-player');
+    const modalClose = modal.querySelector('.video-modal-close');
+    const modalOverlay = modal.querySelector('.video-modal-overlay');
+    let currentVideo = null;
+    
+    // Initialize Swiper for mobile only
+    let swiper{{ section.id | remove: '-' }} = null;
+    
+    function initializeSwiper() {
+      if (window.innerWidth <= 768 && !swiper{{ section.id | remove: '-' }}) {
+        swiper{{ section.id | remove: '-' }} = new Swiper('.swiper-{{ section.id }}', {
+          slidesPerView: 'auto',
+          spaceBetween: 16,
+          centeredSlides: true,
+          initialSlide: 1,
+          slideToClickedSlide: true,
+          pagination: {
+            el: '.swiper-pagination-{{ section.id }}',
+            clickable: true,
+          },
+          breakpoints: {
+            320: {
+              spaceBetween: 12
+            },
+            480: {
+              spaceBetween: 16
+            }
+          }
+        });
+      } else if (window.innerWidth > 768 && swiper{{ section.id | remove: '-' }}) {
+        swiper{{ section.id | remove: '-' }}.destroy(true, true);
+        swiper{{ section.id | remove: '-' }} = null;
+      }
+    }
+    
+    // Initialize on load
+    initializeSwiper();
+    
+    // Reinitialize on resize
+    let resizeTimer;
+    window.addEventListener('resize', function() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(initializeSwiper, 250);
+    });
+    
+    // Handle video clicks
+    section.querySelectorAll('.video-card').forEach(card => {
+      card.addEventListener('click', function(e) {
+        e.preventDefault();
+        const videoTemplate = card.querySelector('.video-template');
+        const externalVideo = card.querySelector('.external-video');
+        
+        if (videoTemplate) {
+          // Shopify hosted video
+          const videoContent = videoTemplate.content.cloneNode(true);
+          modalPlayer.innerHTML = '';
+          modalPlayer.appendChild(videoContent);
+          currentVideo = modalPlayer.querySelector('video');
+          if (currentVideo) {
+            // Setup progress bar for hosted videos
+            setupVideoProgress(currentVideo);
+            currentVideo.play();
+          }
+        } else if (externalVideo) {
+          // External video (YouTube/Vimeo)
+          const videoUrl = externalVideo.dataset.videoUrl;
+          let embedUrl = '';
+          
+          if (videoUrl.includes('youtube.com') || videoUrl.includes('youtu.be')) {
+            const videoId = extractYouTubeId(videoUrl);
+            embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0`;
+          } else if (videoUrl.includes('vimeo.com')) {
+            const videoId = extractVimeoId(videoUrl);
+            embedUrl = `https://player.vimeo.com/video/${videoId}?autoplay=1&playsinline=1`;
+          }
+          
+          if (embedUrl) {
+            modalPlayer.innerHTML = `<iframe src="${embedUrl}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+            // Hide progress bar for external videos
+            modal.querySelector('.video-progress-container').style.display = 'none';
+          }
+        }
+        
+        // Show modal
+        modal.setAttribute('aria-hidden', 'false');
+        modal.classList.add('is-active');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    
+    // Setup video progress bar
+    function setupVideoProgress(video) {
+      const progressContainer = modal.querySelector('.video-progress-container');
+      const progressBar = modal.querySelector('.video-progress-bar');
+      const progressFill = modal.querySelector('.video-progress-fill');
+      
+      progressContainer.style.display = 'block';
+      
+      video.addEventListener('timeupdate', function() {
+        const percent = (video.currentTime / video.duration) * 100;
+        progressFill.style.width = percent + '%';
+      });
+      
+      progressBar.addEventListener('click', function(e) {
+        const rect = progressBar.getBoundingClientRect();
+        const percent = (e.clientX - rect.left) / rect.width;
+        video.currentTime = percent * video.duration;
+      });
+    }
+    
+    // Close modal
+    function closeModal() {
+      modal.setAttribute('aria-hidden', 'true');
+      modal.classList.remove('is-active');
+      modalPlayer.innerHTML = '';
+      document.body.style.overflow = '';
+      currentVideo = null;
+      modal.querySelector('.video-progress-container').style.display = 'none';
+    }
+    
+    modalClose.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', closeModal);
+    
+    // Close on escape
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.classList.contains('is-active')) {
+        closeModal();
+      }
+    });
+    
+    // Helper functions
+    function extractYouTubeId(url) {
+      const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\n?#]+)/);
+      return match ? match[1] : '';
+    }
+    
+    function extractVimeoId(url) {
+      const match = url.match(/vimeo\.com\/(\d+)/);
+      return match ? match[1] : '';
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Social Proof Videos",
+  "tag": "section",
+  "class": "section-social-proof",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Real Customers, Real Results"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "See It In Action"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>From gym sessions to nights out, our engineered fit has gone viral. See why thousands are doubling up with our BOGO offer.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Statistics"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stats",
+      "label": "Show statistics",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "stat_1_number",
+      "label": "Statistic 1 number",
+      "default": "2.4M"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_label",
+      "label": "Statistic 1 label",
+      "default": "Views"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_number",
+      "label": "Statistic 2 number",
+      "default": "47K"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_label",
+      "label": "Statistic 2 label",
+      "default": "Sold This Month"
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Shopify hosted video"
+        },
+        {
+          "type": "text",
+          "id": "video_url",
+          "label": "Video URL",
+          "info": "YouTube or Vimeo URL. Use this if not using Shopify hosted video."
+        },
+        {
+          "type": "image_picker",
+          "id": "thumbnail_image",
+          "label": "Custom thumbnail",
+          "info": "Required for external videos. Optional for Shopify hosted videos."
+        },
+        {
+          "type": "text",
+          "id": "username",
+          "label": "Username",
+          "default": "@username"
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Show verified badge",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption",
+          "default": "Amazing product! Highly recommend."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Social Proof Videos",
+      "blocks": [
+        {
+          "type": "video",
+          "settings": {
+            "username": "@james.fit",
+            "verified": true,
+            "caption": "Best fitting jeans I've ever owned. Had to get the BOGO deal! 🔥"
+          }
+        },
+        {
+          "type": "video",
+          "settings": {
+            "username": "@mikestyle_uk",
+            "verified": true,
+            "caption": "The stretch is unreal. Perfect for leg day and date night 💪"
+          }
+        },
+        {
+          "type": "video",
+          "settings": {
+            "username": "@danlifts",
+            "verified": true,
+            "caption": "Finally jeans that fit properly. Getting every color!"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

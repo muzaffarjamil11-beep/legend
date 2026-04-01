@@ -1,0 +1,57 @@
+.cs_collection_filter_button_main{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+    /* flex-wrap: wrap; */
+    gap: 10px;
+}
+.cs_collection_filter_button_text{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* padding: 8px 20px;
+    border: 1px solid #000; */
+    /* background: #fff; */
+    cursor: pointer;
+    font-family: var(--font-button-family);
+    font-size: 12px;
+    font-weight: 600;
+        text-transform: uppercase;
+        padding-top: 5px;
+        
+}
+.cs_collection_filter_button.active-button .cs_colle_filter_image{
+    border: 2px solid #000;
+}
+.cs_collection_filter_button{
+    cursor: pointer;
+}
+img.cs_colle_filter_image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    max-width: 149px;
+    max-height: 197px;
+    min-width: 149px;
+    min-height: 197px;
+    /* border-radius: 5px; */
+}
+@media (max-width: 768px){
+   /* .cs_collection_filter_button {
+    padding: 7px 24px;
+} */
+.cs_collection_filter_button_main{
+        justify-content: start;
+    padding: 0 12px;
+            overflow: auto;
+            align-items: start;
+}
+img.cs_colle_filter_image {
+    max-width: 130px;
+    max-height: 160px;
+    min-width: 130px;
+    min-height: 160px;
+}
+}

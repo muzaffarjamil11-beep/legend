@@ -1,0 +1,301 @@
+{%- liquid
+  assign show_section = true
+  assign section_blocks = section.blocks
+  assign section_blocks_size = section_blocks.size
+  
+  assign metaobject_section = product.metafields.community.video_posts.value
+  assign metaobject_section_blocks = metaobject_section.videos.value
+
+  if metaobject_section_blocks.count > 0
+    assign section_blocks_size = metaobject_section_blocks.count
+  endif
+
+  if metaobject_section == blank and section.blocks.size == 0
+    assign show_section = false
+  endif
+-%}
+
+{%- if show_section -%}
+  <style>
+    #shopify-section-{{ section.id }} {
+      --section-padding-top: {{ section.settings.padding_top | times: 0.6 }}px;
+      --section-padding-bottom: {{ section.settings.padding_bottom | times: 0.6 }}px;
+      
+      --color-background: {{ section.settings.color_background.red }}, {{ section.settings.color_background.green }}, {{ section.settings.color_background.blue }};
+      --color-foreground: {{ section.settings.color_text.red }}, {{ section.settings.color_text.green }}, {{ section.settings.color_text.blue }};
+      --color-heading: {{ section.settings.color_heading.red }}, {{ section.settings.color_heading.green }}, {{ section.settings.color_heading.blue }};
+      --color-tooltip-background: {{ section.settings.color_tooltip_background.red }}, {{ section.settings.color_tooltip_background.green }}, {{ section.settings.color_tooltip_background.blue }};
+      --color-button-background: {{ section.settings.color_button_background.red }}, {{ section.settings.color_button_background.green }}, {{ section.settings.color_button_background.blue }};
+      --color-button-border: var(--color-button-background);
+      --color-button-text: {{ section.settings.color_button_label.red }}, {{ section.settings.color_button_label.green }}, {{ section.settings.color_button_label.blue }};
+    }
+  
+    @media (min-width: 750px) {
+      #shopify-section-{{ section.id }} {
+        --section-padding-top: {{ section.settings.padding_top }}px;
+        --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+  
+    {%- if section_blocks_size > 1 -%}
+      @media (max-width: 479px) {
+        #video__slider-{{ section.id }}:after {
+          content: 'flickity';
+          display: none;
+        }
+      }
+    {%- endif -%}
+  
+    {%- if section_blocks_size > 2 -%}
+      @media (min-width: 480px) and (max-width: 749px) {
+        #video__slider-{{ section.id }}:after {
+          content: 'flickity';
+          display: none;
+        }
+      }
+    {%- endif -%}
+  
+    {%- if section_blocks_size > 3 -%}
+      @media (min-width: 750px) and (max-width: 989px) {
+        #video__slider-{{ section.id }}:after {
+          content: 'flickity';
+          display: none;
+        }
+      }
+    {%- endif -%}
+  
+    {%- if section_blocks_size > 4 -%}
+      @media (min-width: 990px) {
+        #video__slider-{{ section.id }}:after {
+          content: 'flickity';
+          display: none;
+        }
+      }
+    {%- endif -%}
+  </style>
+  
+  {{ 'section-video-slider.css' | asset_url | stylesheet_tag }}
+  
+  <div class="video__slider-wrapper">
+    <div class="page-width">
+      {%- if section.settings.heading != blank -%}
+        <div class="title-wrapper center">
+          <h2 class="title">{{ section.settings.heading | split: '|' | first }}</h2>
+        </div>
+      {%- endif -%}
+      {%- if section_blocks_size > 0 -%}
+        <video-slider class="video__slider flickity-v2" id="video__slider-{{ section.id }}">
+          {%- if metaobject_section_blocks.count > 0 -%}
+            {%- for video in metaobject_section_blocks -%}
+              <div class="video__slide">
+                <div class="video__item">
+                  {{ video | video_tag:
+                    image_size: '500x',
+                    autoplay: false,
+                    loop: true,
+                    controls: false,
+                    muted: false,
+                    playsinline: true
+                  }}
+                  <span class="video__item-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="64" height="65" viewBox="0 0 64 65" fill="none">
+                      <path d="M63.5 32.1963C63.5 49.5933 49.397 63.6963 32 63.6963C14.603 63.6963 0.5 49.5933 0.5 32.1963C0.5 14.7993 14.603 0.696289 32 0.696289C49.397 0.696289 63.5 14.7993 63.5 32.1963Z" fill="#1A1B18" fill-opacity="0.5" stroke="white"/>
+                      <path d="M26.1514 44.3409L44.8885 33.5235C45.9089 32.9341 45.9089 31.4613 44.8885 30.8719L26.1514 20.0544C25.131 19.465 23.8555 20.2014 23.8555 21.3802V43.0164C23.8555 44.1952 25.131 44.9316 26.1514 44.3422V44.3409Z" fill="white"/>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- elsif section_blocks_size > 0 -%}
+            {%- for block in section_blocks -%}
+              <div class="video__slide">
+                <div class="video__item">
+                  {%- if block.settings.video != blank -%}
+                    {{ block.settings.video | video_tag:
+                      image_size: '500x',
+                      autoplay: false,
+                      loop: true,
+                      controls: false,
+                      muted: false,
+                      playsinline: true
+                    }}
+                  {%- else -%}
+                    {%- capture index -%}{% cycle 1, 2, 3, 4 %}{%- endcapture -%}
+                    {{ 'collection-' | append: index | placeholder_svg_tag: 'placeholder' }}
+                  {%- endif -%}
+                  <span class="video__item-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="64" height="65" viewBox="0 0 64 65" fill="none">
+                      <path d="M63.5 32.1963C63.5 49.5933 49.397 63.6963 32 63.6963C14.603 63.6963 0.5 49.5933 0.5 32.1963C0.5 14.7993 14.603 0.696289 32 0.696289C49.397 0.696289 63.5 14.7993 63.5 32.1963Z" fill="#1A1B18" fill-opacity="0.5" stroke="white"/>
+                      <path d="M26.1514 44.3409L44.8885 33.5235C45.9089 32.9341 45.9089 31.4613 44.8885 30.8719L26.1514 20.0544C25.131 19.465 23.8555 20.2014 23.8555 21.3802V43.0164C23.8555 44.1952 25.131 44.9316 26.1514 44.3422V44.3409Z" fill="white"/>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- endif -%}
+        </video-slider>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank or section.settings.button_label != blank -%}
+        <div class="video__slider-button-wrapper">
+          {%- if section.settings.button_label != blank -%}
+            <a href="{{ section.settings.button_link }}" class="button{% if section.settings.button_link == blank %} disabled{% endif %}">
+              {{ section.settings.button_label }}
+            </a>
+          {%- endif -%}
+          {%- if section.settings.tooltip_label != blank -%}
+            <div class="tooltip">
+              <label class="tooltip-label">
+                {{ section.settings.tooltip_label }} 
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M7.41667 7.11759L7.44856 7.10204C7.54829 7.05221 7.66021 7.03201 7.77107 7.04383C7.88193 7.05564 7.98709 7.09898 8.07408 7.1687C8.16107 7.23843 8.22626 7.33162 8.26193 7.43725C8.2976 7.54288 8.30225 7.65652 8.27533 7.76471L7.72467 9.97048C7.69756 10.0787 7.70206 10.1925 7.73765 10.2982C7.77324 10.404 7.83841 10.4973 7.92544 10.5672C8.01247 10.637 8.11771 10.6804 8.22866 10.6922C8.33962 10.7041 8.45164 10.6838 8.55144 10.6339L8.58333 10.6176M15 7.70093C15 8.62018 14.8189 9.53043 14.4672 10.3797C14.1154 11.229 13.5998 12.0007 12.9497 12.6507C12.2997 13.3007 11.5281 13.8163 10.6788 14.1681C9.82951 14.5199 8.91925 14.7009 8 14.7009C7.08075 14.7009 6.1705 14.5199 5.32122 14.1681C4.47194 13.8163 3.70026 13.3007 3.05025 12.6507C2.40024 12.0007 1.88463 11.229 1.53284 10.3797C1.18106 9.53043 1 8.62018 1 7.70093C1 5.84441 1.7375 4.06393 3.05025 2.75118C4.36301 1.43843 6.14348 0.700928 8 0.700928C9.85652 0.700928 11.637 1.43843 12.9497 2.75118C14.2625 4.06393 15 5.84441 15 7.70093ZM8 4.78426H8.00622V4.79048H8V4.78426Z" stroke="#1A1B18" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </label>
+              {%- if section.settings.tooltip_content != blank -%}
+                <div class="tooltip-content">
+                  {{ section.settings.tooltip_content }}
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+                    
+{% schema %}
+{
+  "name": "Video slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Join Our Community"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Build your bundle"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Tooltip"
+    },
+    {
+      "type": "text",
+      "id": "tooltip_label",
+      "label": "Label",
+      "default": "Free Shipping"
+    },
+    {
+      "type": "richtext",
+      "id": "tooltip_content",
+      "label": "Content",
+      "default": "<p>UK: Next Day Shipping EU: Zero Tax on Orders up to 180 Euros USA: Free Shipping on Orders over $150</p>"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "color_background",
+      "label": "Background",
+      "default": "#F6F6F6"
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading",
+      "default": "#1A1B18"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text",
+      "default": "#1A1B18"
+    },
+    {
+      "type": "color",
+      "id": "color_tooltip_background",
+      "label": "Tooltip background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "color_button_background",
+      "label": "Button background",
+      "default": "#1A1B18"
+    },
+    {
+      "type": "color",
+      "id": "color_button_label",
+      "label": "Button label",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "t:sections.all.padding.padding_top.unit",
+      "label": "t:sections.all.padding.padding_top.label",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "t:sections.all.padding.padding_bottom.unit",
+      "label": "t:sections.all.padding.padding_bottom.label",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "block",
+      "name": "Block",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video slider",
+      "blocks": [
+        {
+          "type": "block"
+        },
+        {
+          "type": "block"
+        },
+        {
+          "type": "block"
+        },
+        {
+          "type": "block"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,129 @@
+/* Pack Selector Styles */
+.pack-selector {
+  margin-bottom: 1.5rem;
+}
+
+.form_label {
+    letter-spacing: 0;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+.pack-options {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.product__pack-options {
+        padding: 0;
+    border: none;
+    margin: 0;
+}
+
+.form__label {
+        display: flex;
+    align-items: center;
+    gap: 5px;
+    padding-bottom: var(--spacing-2);
+}
+
+.pack-option {
+  flex: 1;
+  min-width: 120px;
+}
+
+.pack-option__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pack-option__label {
+  display: block;
+  padding: 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #ffffff;
+  text-align: center;
+  position: relative;
+}
+
+.pack-option__input:checked + .pack-option__label {
+  border-color: #000000;
+  background: #f9fafb;
+}
+
+.pack-option__content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    line-height: 1;
+}
+
+.pack-option__title {
+  font-weight: 600;
+  display: flex;
+  align-items: center;    font-size: 13px;
+  justify-content: center;
+}
+
+.pack-option__price {
+  font-weight: 700;    font-size: 13px;
+}
+
+.pack-option__per-item {
+    font-size: 13px;
+}
+
+.pack-option__badge {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.pack-option__badge--best-deal {
+  background: #10b981;
+  color: #ffffff;
+}
+
+.pack-option__warning {
+  font-size: 0.75rem;
+  color: #f59e0b;
+  font-weight: 500;
+}
+
+.pack-option__input:disabled + .pack-option__label {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .pack-options {
+
+  }
+  
+  .pack-option {
+    min-width: auto;
+  }
+  
+  .pack-option__label {
+
+  }
+}
+
+/* Hover effects */
+@media (hover: hover) {
+  .pack-option__input:not(:disabled):not(:checked) + .pack-option__label:hover {
+    border-color: #9ca3af;
+    background: #f3f4f6;
+  }
+}

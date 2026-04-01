@@ -1,0 +1,843 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --section-padding-top: {{ section.settings.padding_top }}px;
+    --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --color-overlay-opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+    --color-overlay: {{ section.settings.overlay_color.red }}, {{ section.settings.overlay_color.green }}, {{ section.settings.overlay_color.blue }};
+    --color-text: {{ section.settings.text_color.red }}, {{ section.settings.text_color.green }}, {{ section.settings.text_color.blue }};
+    --color-badge-bg: {{ section.settings.badge_bg_color.red }}, {{ section.settings.badge_bg_color.green }}, {{ section.settings.badge_bg_color.blue }};
+    --color-badge-text: {{ section.settings.badge_text_color.red }}, {{ section.settings.badge_text_color.green }}, {{ section.settings.badge_text_color.blue }};
+    --color-button-bg: {{ section.settings.button_bg_color.red }}, {{ section.settings.button_bg_color.green }}, {{ section.settings.button_bg_color.blue }};
+    --color-button-text: {{ section.settings.button_text_color.red }}, {{ section.settings.button_text_color.green }}, {{ section.settings.button_text_color.blue }};
+  }
+
+  .story-title {
+    font-weight: 700!important;
+    font-size: 38px!important;
+    line-height: 1!important;
+    margin-top: 0px!important;
+    margin-bottom: 20px!important;
+    text-transform: capitalize!important;
+}
+
+  .black-friday-event {
+    position: relative;
+    overflow: hidden;
+    padding-top: var(--section-padding-top);
+    padding-bottom: var(--section-padding-bottom);
+  }
+
+  .black-friday-event__media {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .black-friday-event__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: {{ section.settings.image_position }};
+  }
+
+  .black-friday-event__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(var(--color-overlay), var(--color-overlay-opacity));
+    z-index: 2;
+  }
+
+  .black-friday-event__content {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: {{ section.settings.section_height }};
+    padding: 60px 20px;
+    text-align: {{ section.settings.text_alignment }};
+  }
+
+  .black-friday-event__inner {
+    max-width: {{ section.settings.content_max_width }}px;
+    width: 100%;
+    margin: 0 auto;
+  }
+img[src*="i.ctnsnet.com/int/integration"] {
+    display: none !important;
+    visibility: hidden !important;
+}
+  .black-friday-event__badge {
+    display: inline-block;
+    background-color: rgb(215 44 12);
+    color: rgb(var(--color-badge-text));
+    padding: 3px 16px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .black-friday-event__heading {
+    color: rgb(var(--color-text));
+    font-size: 46px;
+    line-height: 1;
+    max-width: 450px;
+    margin: 0 auto;
+    padding-bottom: 20px;
+    letter-spacing: -1px !important;
+  }
+
+
+  .black-friday-event__heading.h1 {
+    font-size: clamp(2rem, 6vw, 4rem);
+  }
+
+  .black-friday-event__heading.h2 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .black-friday-event__subheading {
+    color: rgb(var(--color-text));
+    margin: 0 0 16px;
+    font-size: 18px;
+    opacity: 0.95;
+    line-height: 1;
+  }
+
+  .black-friday-event__description {
+    color: rgb(var(--color-text));
+    font-size: 16px;
+    line-height: 1.3;
+    opacity: 0.85;
+    max-width: 485px;
+    margin: 0 auto;
+    padding-bottom: 32px;
+  }
+
+  .black-friday-event__button-wrapper {
+    margin-bottom: 16px;
+  }
+
+  .black-friday-event__button {
+    background-color: rgb(var(--color-button-bg));
+    color: rgb(var(--color-button-text));
+    padding: 16px 48px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+  }
+
+    .black-friday-event__button:hover {
+    background-color: rgb(var(--color-button-bg));
+    color: rgb(var(--color-button-text));
+  }
+
+
+  .black-friday-event__disclaimer {
+    color: rgb(var(--color-text));
+    font-size: 13px;
+    opacity: 0.7;
+  }
+
+  .black-friday-event__timer {
+    display: flex;
+    justify-content: {{ section.settings.text_alignment }};
+    gap: 24px;
+    margin: 24px 0;
+    color: rgb(var(--color-text));
+  }
+
+  .timer-unit {
+    text-align: center;
+  }
+
+  .timer-unit__value {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 700;
+    display: block;
+    line-height: 1;
+  }
+
+  .timer-unit__label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 8px;
+    opacity: 0.8;
+  }
+
+  @media (max-width: 640px) {
+    .story-title {
+      font-size: 24px!important;
+    }
+}
+
+  @media screen and (max-width: 749px) {
+.black-friday-event__badge {
+    display: inline-block;
+    background-color: rgb(215 44 12);
+    color: rgb(var(--color-badge-text));
+    padding: 2px 10px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}.black-friday-event__button {
+    background-color: rgb(var(--color-button-bg));
+    color: rgb(var(--color-button-text));
+    padding: 16px 48px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    transition: all 0.3s 
+ease;
+    border: none;
+    cursor: pointer;
+}
+.black-friday-event__heading {
+    color: rgb(var(--color-text));
+    font-size: 32px;
+    line-height: 1;
+    max-width: 317px;
+    margin: 0 auto;
+    padding-bottom: 20px;
+    letter-spacing: -1px !important;
+}
+.black-friday-event__subheading {
+    color: rgb(var(--color-text));
+    margin: 0 0 16px;
+    font-size: 15px!important;
+    opacity: 0.95;
+    line-height: 1;
+}
+.black-friday-event__description {
+    color: rgb(var(--color-text));
+    font-size: 13px!important;
+    line-height: 1.3;
+    opacity: 0.85;
+    max-width: 485px;
+    margin: 0 auto;
+    padding-bottom: 32px;
+}
+    .black-friday-event__content {
+      min-height: 420px;
+      text-align: {{ section.settings.mobile_text_alignment }};
+    }
+
+    .black-friday-event__timer {
+      justify-content: {{ section.settings.mobile_text_alignment }};
+    }
+
+    .black-friday-event__media img {
+      object-position: {{ section.settings.mobile_image_position }};
+    }
+  }
+{%- endstyle -%}
+
+{{ 'section-image-banner.css' | asset_url | stylesheet_tag }}
+
+<div class="black-friday-event section--padding{% if section.settings.show_divider %} section--divider{% endif %}">
+  {%- if section.settings.background_image != blank or section.settings.background_image_mobile != blank -%}
+    <div class="black-friday-event__media">
+      {% if section.settings.background_image != blank %}
+        <picture>
+          {% if section.settings.background_image_mobile != blank %}
+            <source media="(max-width: 749px)" srcset="{{ section.settings.background_image_mobile | img_url: 'master' }}">
+          {% endif %}
+          {{ section.settings.background_image | image_url: width: 3840 | image_tag: loading: 'eager', fetchpriority: 'high' }}
+        </picture>
+      {% elsif section.settings.background_image_mobile != blank %}
+        {{ section.settings.background_image_mobile | image_url: width: 1500 | image_tag: loading: 'eager', fetchpriority: 'high' }}
+      {% endif %}
+    </div>
+  {%- endif -%}
+  
+  <div class="black-friday-event__overlay"></div>
+  
+  <div class="black-friday-event__content page-width{% if section.settings.full_width %} page-width--full-width{% endif %}">
+    <div class="black-friday-event__inner">
+      {%- if section.settings.show_badge and section.settings.badge_text != blank -%}
+        <span class="black-friday-event__badge">{{ section.settings.badge_text }}</span>
+      {%- endif -%}
+      
+      {%- if section.settings.heading != blank -%}
+        <{{ section.settings.heading_tag }} class="black-friday-event__heading {{ section.settings.heading_size }}">
+          {{ section.settings.heading }}
+        </{{ section.settings.heading_tag }}>
+      {%- endif -%}
+      
+      {%- if section.settings.subheading != blank -%}
+        <p class="black-friday-event__subheading">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+      
+      {%- if section.settings.show_countdown -%}
+        <div class="black-friday-event__timer" data-countdown-timer data-end-date="{{ section.settings.countdown_end_date }}">
+          <div class="timer-unit">
+            <span class="timer-unit__value" data-days>00</span>
+            <span class="timer-unit__label">{{ section.settings.timer_days_label }}</span>
+          </div>
+          <div class="timer-unit">
+            <span class="timer-unit__value" data-hours>00</span>
+            <span class="timer-unit__label">{{ section.settings.timer_hours_label }}</span>
+          </div>
+          <div class="timer-unit">
+            <span class="timer-unit__value" data-minutes>00</span>
+            <span class="timer-unit__label">{{ section.settings.timer_minutes_label }}</span>
+          </div>
+          <div class="timer-unit">
+            <span class="timer-unit__value" data-seconds>00</span>
+            <span class="timer-unit__label">{{ section.settings.timer_seconds_label }}</span>
+          </div>
+        </div>
+      {%- endif -%}
+      
+      {%- if section.settings.description != blank -%}
+        <p class="black-friday-event__description">{{ section.settings.description }}</p>
+      {%- endif -%}
+      
+      {%- if section.settings.button_label != blank -%}
+        <div class="black-friday-event__button-wrapper">
+          <a href="{{ section.settings.button_link }}" class="button black-friday-event__button">
+            {{ section.settings.button_label }}
+          </a>
+        </div>
+      {%- endif -%}
+      
+      {%- if section.settings.disclaimer_text != blank -%}
+        <p class="black-friday-event__disclaimer">{{ section.settings.disclaimer_text }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% if section.settings.show_countdown %}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const timer = document.querySelector('[data-countdown-timer]');
+    if (!timer) return;
+    
+    const endDate = new Date(timer.dataset.endDate).getTime();
+    
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = endDate - now;
+      
+      if (distance < 0) {
+        timer.style.display = 'none';
+        return;
+      }
+      
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+      
+      timer.querySelector('[data-days]').textContent = String(days).padStart(2, '0');
+      timer.querySelector('[data-hours]').textContent = String(hours).padStart(2, '0');
+      timer.querySelector('[data-minutes]').textContent = String(minutes).padStart(2, '0');
+      timer.querySelector('[data-seconds]').textContent = String(seconds).padStart(2, '0');
+    }
+    
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  });
+</script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Black Friday Event",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badge",
+      "label": "Show badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge text",
+      "default": "VIP EXCLUSIVE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Legend Black Friday Event"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "Small"
+        },
+        {
+          "value": "h1",
+          "label": "Medium"
+        },
+        {
+          "value": "h0",
+          "label": "Large"
+        }
+      ],
+      "default": "h0",
+      "label": "Heading size"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "div",
+          "label": "div"
+        },
+        {
+          "value": "span",
+          "label": "span"
+        },
+        {
+          "value": "p",
+          "label": "p"
+        }
+      ],
+      "default": "h2",
+      "label": "Heading HTML tag",
+      "info": "For SEO purposes, use only one H1 per page"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "24-Hour Early Access Starts November 15"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "The biggest sale in Legend history. Exclusive collections and record-low prices—before the public launch on November 16."
+    },
+    {
+      "type": "text",
+      "id": "disclaimer_text",
+      "label": "Disclaimer text",
+      "default": "Members Only • Limited Spots • No Spam"
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "GET EARLY ACCESS"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Countdown Timer"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_countdown",
+      "label": "Show countdown timer",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "countdown_end_date",
+      "label": "Countdown end date",
+      "info": "Format: YYYY-MM-DD HH:MM:SS (24-hour format)",
+      "default": "2024-11-15 00:00:00"
+    },
+    {
+      "type": "text",
+      "id": "timer_days_label",
+      "label": "Days label",
+      "default": "Days"
+    },
+    {
+      "type": "text",
+      "id": "timer_hours_label",
+      "label": "Hours label",
+      "default": "Hours"
+    },
+    {
+      "type": "text",
+      "id": "timer_minutes_label",
+      "label": "Minutes label",
+      "default": "Minutes"
+    },
+    {
+      "type": "text",
+      "id": "timer_seconds_label",
+      "label": "Seconds label",
+      "default": "Seconds"
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_mobile",
+      "label": "Mobile background image",
+      "info": "Optional: Use a different image for mobile devices"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "options": [
+        {
+          "value": "left top",
+          "label": "Top left"
+        },
+        {
+          "value": "center top",
+          "label": "Top center"
+        },
+        {
+          "value": "right top",
+          "label": "Top right"
+        },
+        {
+          "value": "left center",
+          "label": "Middle left"
+        },
+        {
+          "value": "center center",
+          "label": "Middle center"
+        },
+        {
+          "value": "right center",
+          "label": "Middle right"
+        },
+        {
+          "value": "left bottom",
+          "label": "Bottom left"
+        },
+        {
+          "value": "center bottom",
+          "label": "Bottom center"
+        },
+        {
+          "value": "right bottom",
+          "label": "Bottom right"
+        }
+      ],
+      "default": "center center",
+      "label": "Desktop image position"
+    },
+    {
+      "type": "select",
+      "id": "mobile_image_position",
+      "options": [
+        {
+          "value": "left top",
+          "label": "Top left"
+        },
+        {
+          "value": "center top",
+          "label": "Top center"
+        },
+        {
+          "value": "right top",
+          "label": "Top right"
+        },
+        {
+          "value": "left center",
+          "label": "Middle left"
+        },
+        {
+          "value": "center center",
+          "label": "Middle center"
+        },
+        {
+          "value": "right center",
+          "label": "Middle right"
+        },
+        {
+          "value": "left bottom",
+          "label": "Bottom left"
+        },
+        {
+          "value": "center bottom",
+          "label": "Bottom center"
+        },
+        {
+          "value": "right bottom",
+          "label": "Bottom right"
+        }
+      ],
+      "default": "center center",
+      "label": "Mobile image position"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "section_height",
+      "options": [
+        {
+          "value": "400px",
+          "label": "Small"
+        },
+        {
+          "value": "500px",
+          "label": "Medium"
+        },
+        {
+          "value": "600px",
+          "label": "Large"
+        },
+        {
+          "value": "700px",
+          "label": "Extra large"
+        },
+        {
+          "value": "100vh",
+          "label": "Full screen"
+        }
+      ],
+      "default": "600px",
+      "label": "Section height"
+    },
+    {
+      "type": "select",
+      "id": "mobile_section_height",
+      "options": [
+        {
+          "value": "400px",
+          "label": "Small"
+        },
+        {
+          "value": "500px",
+          "label": "Medium"
+        },
+        {
+          "value": "600px",
+          "label": "Large"
+        },
+        {
+          "value": "100vh",
+          "label": "Full screen"
+        }
+      ],
+      "default": "500px",
+      "label": "Mobile section height"
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "min": 400,
+      "max": 1200,
+      "step": 50,
+      "unit": "px",
+      "label": "Content maximum width",
+      "default": 700
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center",
+      "label": "Text alignment"
+    },
+    {
+      "type": "select",
+      "id": "mobile_text_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center",
+      "label": "Mobile text alignment"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "default": true,
+      "label": "Make section full width"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_divider",
+      "default": false,
+      "label": "Show section divider"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "badge_bg_color",
+      "label": "Badge background color",
+      "default": "#ff4444"
+    },
+    {
+      "type": "color",
+      "id": "badge_text_color",
+      "label": "Badge text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Black Friday Event",
+      "settings": {
+        "badge_text": "VIP EXCLUSIVE",
+        "heading": "The Legend Black Friday Event",
+        "subheading": "24-Hour Early Access Starts November 15",
+        "description": "The biggest sale in Legend history. Exclusive collections and record-low prices—before the public launch on November 16.",
+        "button_label": "GET EARLY ACCESS",
+        "disclaimer_text": "Members Only • Limited Spots • No Spam"
+      }
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer", "custom.overlay"]
+  }
+}
+{% endschema %}

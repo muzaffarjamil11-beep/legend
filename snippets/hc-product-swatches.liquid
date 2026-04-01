@@ -1,0 +1,89 @@
+{% unless hc_color %}
+  {% assign related_products = product.metafields.accentuate.related_products | split: '|' %}
+
+  {% assign color_swatches_count = related_products.size | plus: 1 %}
+
+  <div class="color-swatches-wrap" data-product-handle="{{ product.handle }}">
+    {% if related_products.size > 0 %}
+      <div
+        {% if template contains 'collection' and color_swatches_count > 5 %}
+          data-flickity='{ "cellAlign": "left", "pageDots": false, "groupCells": "5", "watchCSS": true }'
+        {% endif %}
+        class="color-swatches"
+      >
+        {% assign color = '' %}
+        {% for tag in product.tags %}
+          {% if tag contains 'hex_' %}
+            {% assign color = tag | remove: 'hex_' %}
+          {% endif %}
+        {% endfor %}
+
+        {% capture variants_html %}
+    {% for variant in product.variants %}<input type="radio" name="id" value="{{ variant.id }}" id="option{{forloop.index}}-{{ variant.id }}" {% unless variant.available %}disabled="disabled"{% endunless %} /><label for="option{{forloop.index}}-{{ variant.id }}" class="{% unless variant.available %}hc-quick-add-label-soldout{% endunless %}">{{ variant.title | capitalize }} {% unless variant.available %}<span class="hc-quick-add-soldout">({{ 'products.product.sold_out'  | t }})</span>{% endunless %}</label>{% endfor %}
+    {% endcapture %}
+
+        <div class="hc-related hc-current">
+          <textarea data-variants-html class="hidden product-variants-{{ product.id }}">{{ variants_html }}</textarea>
+          <a
+            href="javascript:void(0)"
+            onClick="swatchData(this)"
+            data-product-id="{{ product.id }}"
+            data-product-title="{{ product.title }}"
+            data-product-url="{{ product.url }}"
+            data-product-bg="{{ product.featured_image | img_url: 'x1024' }}"
+            data-product-bg-under="{{ product.media[1] | img_url: 'x1024' }}"
+          >
+            {% if color != '' %}
+              <span class="hc-color" style="background-color: {{ color }};"></span>
+            {% else %}
+              <img loading="lazy" src="{{ product.featured_image | img_url: 'x60', crop: 'center' }}">
+            {% endif %}
+          </a>
+        </div>
+
+        {% for product_handle in related_products %}
+          {% assign hc_product = null %}
+          {% assign hc_product = all_products[product_handle] %}
+          {% assign hc_product_url = '/products/' | append: product_handle %}
+
+          {% assign color = '' %}
+          {% for tag in hc_product.tags %}
+            {% if tag contains 'hex_' %}
+              {% assign color = tag | remove: 'hex_' %}
+            {% endif %}
+          {% endfor %}
+
+          {% capture hc_variants_html %}
+    {% for variant in hc_product.variants %}<input type="radio" name="id" value="{{ variant.id }}" id="option{{forloop.index}}-{{ variant.id }}" {% unless variant.available %}disabled="disabled"{% endunless %} /><label for="option{{forloop.index}}-{{ variant.id }}" class="{% unless variant.available %}hc-quick-add-label-soldout{% endunless %}">{{ variant.title | capitalize }} {% unless variant.available %}<span class="hc-quick-add-soldout">({{ 'products.product.sold_out'  | t }})</span>{% endunless %}</label>{% endfor %}
+    {% endcapture %}
+
+          <div
+            class="hc-related"
+            data-related="{{ product_handle }}"
+            data-related-product-id="{% if hc_product %}{{ hc_product.id }}{% else %}null{% endif %}"
+          >
+            <textarea
+              data-variants-html
+              class="hidden product-variants-{{ hc_product.id }}"
+            >{{ hc_variants_html }}</textarea>
+            <a
+              onClick="swatchData(this)"
+              href="javascript:void(0)"
+              data-product-id="{{ hc_product.id }}"
+              data-product-title="{{ hc_product.title }}"
+              data-product-url="{{ hc_product_url }}"
+              data-product-bg="{{ hc_product.featured_image | img_url: 'x1024' }}"
+              data-product-bg-under="{{ hc_product.media[1] | img_url: 'x1024' }}"
+            >
+              {% if color != '' or true %}
+                <span class="hc-color" style="background-color: {{ color }};"></span>
+              {% else %}
+                <img loading="lazy" src="{{ hc_product.featured_image | img_url: 'x60', crop: 'center' }}">
+              {% endif %}
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+{% endunless %}

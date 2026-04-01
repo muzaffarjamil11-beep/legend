@@ -1,0 +1,47 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "product.json",
+  "context": {
+    "market": "europe"
+  },
+  "sections": {
+    "main": {
+      "settings": {},
+      "blocks": {
+        "text_DR6U9": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "icon": "none",
+            "text": "All Duties & Taxes Included in Your Price — Guaranteed.",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "kudosi_ali_reviews_widget_star_rating_aB9UrN",
+        "title",
+        "price",
+        "text_DR6U9",
+        "swatch_king_product_swatch_block_hMdHXa",
+        "multibuy_KtJ4kk",
+        "variant_picker",
+        "usps_n4DAwJ",
+        "buy_buttons",
+        "payment_icons_Qhamjr",
+        "collapsible_tab-0",
+        "collapsible_tab_hKE3xA",
+        "sticky_cart",
+        "complementary_BXgDTD"
+      ]
+    }
+  }
+}

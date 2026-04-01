@@ -1,0 +1,883 @@
+<section class="founder-story-{{ section.id }} section-{{ section.id }}" data-section-id="{{ section.id }}">
+  <div class="page-width">
+    <!-- Section Header -->
+    {% if section.settings.label != blank or section.settings.title != blank %}
+      <div class="story-header-{{ section.id }}">
+        {% if section.settings.label != blank %}
+          <p class="story-label-{{ section.id }}">{{ section.settings.label }}</p>
+        {% endif %}
+        {% if section.settings.title != blank %}
+          <h2 class="story-title-{{ section.id }} h1">{{ section.settings.title }}</h2>
+        {% endif %}
+      </div>
+    {% endif %}
+    
+    <!-- Story Grid -->
+    <div class="story-grid-{{ section.id }}">
+      <!-- Visual Side -->
+      <div class="story-visual-{{ section.id }}">
+        {% if section.settings.image != blank %}
+          {% assign image_class = 'story-image-' | append: section.id %}
+          {{ section.settings.image | image_url: width: 1200 | image_tag:
+            loading: 'lazy',
+            widths: '375, 550, 750, 1100, 1500',
+            class: image_class,
+            alt: section.settings.image.alt | default: section.settings.title
+          }}
+        {% else %}
+          <div class="story-placeholder-{{ section.id }}">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+              <rect fill="#111"/>
+              <text x="50%" y="50%" font-family="Inter" font-size="16" fill="#444" text-anchor="middle">Founder Image</text>
+            </svg>
+          </div>
+        {% endif %}
+      </div>
+      
+      <!-- Content Side -->
+      <div class="story-content-{{ section.id }}">
+        {% if section.settings.show_quote_mark %}
+          <div class="quote-mark-{{ section.id }}">"</div>
+        {% endif %}
+        
+        {% if section.settings.quote != blank %}
+          <h3 class="story-quote-{{ section.id }}">{{ section.settings.quote }}</h3>
+        {% endif %}
+        
+        {% if section.settings.story_text_1 != blank %}
+          <p class="story-text-{{ section.id }}">{{ section.settings.story_text_1 }}</p>
+        {% endif %}
+        
+        {% if section.settings.story_text_2 != blank %}
+          <p class="story-text-{{ section.id }}">{{ section.settings.story_text_2 }}</p>
+        {% endif %}
+        
+        {% if section.settings.founder_name != blank or section.settings.founder_title != blank %}
+          <div class="founder-info-{{ section.id }}">
+            {% if section.settings.founder_name != blank %}
+              <div class="founder-name-{{ section.id }}">{{ section.settings.founder_name }}</div>
+            {% endif %}
+            {% if section.settings.founder_title != blank %}
+              <div class="founder-title-{{ section.id }}">{{ section.settings.founder_title }}</div>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+    
+    <!-- Values Section -->
+    {% if section.blocks.size > 0 %}
+      <div class="values-section-{{ section.id }}">
+        <!-- Desktop Grid -->
+        <div class="values-grid-{{ section.id }} values-grid-{{ section.id }}--{{ section.blocks.size }} values-desktop-only-{{ section.id }}">
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'value' %}
+                <div class="value-item-{{ section.id }}" {{ block.shopify_attributes }}>
+                  {% if block.settings.number != blank %}
+                    <div class="value-number-{{ section.id }}">{{ block.settings.number }}</div>
+                  {% endif %}
+                  {% if block.settings.title != blank %}
+                    <h4 class="value-title-{{ section.id }}">{{ block.settings.title }}</h4>
+                  {% endif %}
+                  {% if block.settings.description != blank %}
+                    <p class="value-description-{{ section.id }}">{{ block.settings.description }}</p>
+                  {% endif %}
+                </div>
+            {% endcase %}
+          {% endfor %}
+        </div>
+        
+        <!-- Mobile Swiper -->
+        <div class="values-swiper-container-{{ section.id }} values-mobile-only-{{ section.id }}">
+          <div class="values-swiper-{{ section.id }}">
+            <div class="swiper-wrapper">
+              {% for block in section.blocks %}
+                {% case block.type %}
+                  {% when 'value' %}
+                    <div class="swiper-slide">
+                      <div class="value-item-{{ section.id }}" {{ block.shopify_attributes }}>
+                        {% if block.settings.number != blank %}
+                          <div class="value-number-{{ section.id }}">{{ block.settings.number }}</div>
+                        {% endif %}
+                        {% if block.settings.title != blank %}
+                          <h4 class="value-title-{{ section.id }}">{{ block.settings.title }}</h4>
+                        {% endif %}
+                        {% if block.settings.description != blank %}
+                          <p class="value-description-{{ section.id }}">{{ block.settings.description }}</p>
+                        {% endif %}
+                      </div>
+                    </div>
+                {% endcase %}
+              {% endfor %}
+            </div>
+          </div>
+          
+          <!-- Swiper Pagination -->
+          <div class="values-swiper-pagination-{{ section.id }}"></div>
+        </div>
+      </div>
+    {% endif %}
+    
+    <!-- Final CTA -->
+    {% if section.settings.show_cta %}
+      <div class="final-cta-{{ section.id }}">
+        {% if section.settings.cta_heading != blank %}
+          <h3 class="cta-heading-{{ section.id }}">{{ section.settings.cta_heading }}</h3>
+        {% endif %}
+        {% if section.settings.cta_subtitle != blank %}
+          <p class="cta-subtitle-{{ section.id }}">{{ section.settings.cta_subtitle }}</p>
+        {% endif %}
+        {% if section.settings.cta_button_text != blank and section.settings.cta_button_link != blank %}
+          <a href="{{ section.settings.cta_button_link }}" class="button">
+            {{ section.settings.cta_button_text }}
+          </a>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+#shopify-section-{{ section.id }} .button {
+    min-width: auto;
+    height: auto;
+    line-height: 1;
+    min-height: auto;
+    font-size: 12px;
+    padding: 15px 40px;
+    font-size: 10px !important;    background: white;
+    color: black;
+}
+  
+/* Founder Story Section - Unique Classes */
+.founder-story-{{ section.id }} {
+  padding: 100px 0;
+  background: {{ section.settings.background_color }};
+  color: {{ section.settings.text_color }};
+}
+
+/* Section Header */
+.story-header-{{ section.id }} {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.story-label-{{ section.id }} {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: {{ section.settings.label_color }};
+  
+  margin-bottom: 10px;
+}
+
+.story-title-{{ section.id }} {
+  font-size: 27px!important;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: {{ section.settings.text_color }};
+  margin-top: 10px;
+}
+
+/* Story Grid */
+.story-grid-{{ section.id }} {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: center;
+  margin-bottom: 100px;
+}
+
+/* Image Side */
+.story-visual-{{ section.id }} {
+  position: relative;
+  aspect-ratio: 4/5;
+  background: #111;
+  overflow: hidden;
+}
+
+.story-image-{{ section.id }},
+.story-placeholder-{{ section.id }} {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+}
+
+.story-placeholder-{{ section.id }} {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Content Side */
+.story-content-{{ section.id }} {
+  max-width: 560px;
+}
+
+.quote-mark-{{ section.id }} {
+  font-size: 80px;
+  line-height: 1;
+  opacity: 0.3;
+  margin-bottom: -20px;
+  font-family: Georgia, serif;
+}
+
+.story-quote-{{ section.id }} {
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 32px;
+  color: {{ section.settings.text_color }};
+}
+
+.story-text-{{ section.id }} {
+  color: {{ section.settings.body_text_color }};
+  margin-bottom: 24px;
+}
+
+.founder-info-{{ section.id }} {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid {{ section.settings.border_color }};
+}
+
+.founder-name-{{ section.id }} {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: {{ section.settings.text_color }};
+}
+
+.founder-title-{{ section.id }} {
+
+  color: {{ section.settings.label_color }};
+  text-transform: uppercase;
+
+}
+
+/* Values Section */
+.values-section-{{ section.id }} {
+  border-top: 1px solid {{ section.settings.border_color }};
+  padding-top: 40px;
+}
+
+/* Desktop Grid */
+.values-desktop-only-{{ section.id }} {
+  display: grid;
+}
+
+.values-mobile-only-{{ section.id }} {
+  display: none;
+}
+
+.values-grid-{{ section.id }} {
+  gap: 60px;
+}
+
+.values-grid-{{ section.id }}--1 {
+  grid-template-columns: 1fr;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.values-grid-{{ section.id }}--2 {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.values-grid-{{ section.id }}--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.values-grid-{{ section.id }}--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.value-item-{{ section.id }} {
+  text-align: center;
+}
+
+.value-number-{{ section.id }} {
+font-size: 38px;
+    font-weight: 700;
+    opacity: 0.3;
+    margin-bottom: 16px;
+    line-height: 1;
+    font-family: LegendHeading, Helvetica, sans-serif !important;
+}
+
+.value-title-{{ section.id }} {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: {{ section.settings.text_color }};
+  margin-top: 10px;
+}
+
+.value-description-{{ section.id }} {
+
+
+  color: {{ section.settings.label_color }};
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+/* Mobile Swiper Styles */
+.values-swiper-container-{{ section.id }} {
+  position: relative;
+  padding-bottom: 40px;
+  margin-bottom: 0;
+}
+
+.values-swiper-{{ section.id }} {
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  padding-bottom: 0 !important;
+}
+
+.values-swiper-{{ section.id }} .swiper-slide {
+  width: 280px;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+/* Custom pagination for this swiper only */
+.values-swiper-pagination-{{ section.id }} {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  gap: 12px !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: auto !important;
+  height: 40px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 10 !important;
+}
+
+.values-swiper-pagination-{{ section.id }} .swiper-pagination-bullet {
+  width: 10px !important;
+  height: 10px !important;
+  background: {{ section.settings.label_color }} !important;
+  opacity: 0.4 !important;
+  border-radius: 50% !important;
+  transition: all 0.3s ease !important;
+  cursor: pointer !important;
+  margin: 0 !important;
+  border: none !important;
+  outline: none !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+
+.values-swiper-pagination-{{ section.id }} .swiper-pagination-bullet-active {
+  opacity: 1 !important;
+  background: {{ section.settings.text_color }} !important;
+  transform: scale(1.2) !important;
+}
+
+/* Final CTA */
+.final-cta-{{ section.id }} {
+  text-align: center;
+  margin-top: 50px;
+  padding-top: 50px;
+  border-top: 1px solid {{ section.settings.border_color }};
+}
+
+.cta-heading-{{ section.id }} {
+  font-size: 24px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: {{ section.settings.text_color }};
+  max-width: 700px;
+  margin: 0px auto;
+    margin-bottom: 16px;
+}
+
+.cta-subtitle-{{ section.id }} {
+
+  color: {{ section.settings.label_color }};
+  margin-bottom: 32px;
+}
+
+.cta-button-{{ section.id }} {
+  display: inline-block;
+  padding: 18px 56px;
+  background: {{ section.settings.button_background }};
+  color: {{ section.settings.button_text_color }};
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 0.3s ease;
+}
+
+.cta-button-{{ section.id }}:hover {
+  background: {{ section.settings.button_hover_background }};
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .story-grid-{{ section.id }} {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+  
+  .story-visual-{{ section.id }} {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .values-grid-{{ section.id }}--3,
+  .values-grid-{{ section.id }}--4 {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .story-grid-{{ section.id }} {
+        display: grid
+;
+        grid-template-columns: 1fr;
+        gap: 40px;
+        align-items: center;
+        margin-bottom: 40px;
+}
+
+
+}
+
+@media (max-width: 768px) {
+  .founder-story-{{ section.id }} {
+    padding: 60px 0;
+  }
+  
+  .story-title-{{ section.id }} {
+    font-size: 40px;
+  }
+  
+  .story-quote-{{ section.id }} {
+    font-size: 20px;
+  }
+  
+  .cta-heading-{{ section.id }} {
+    font-size: 21px!important;
+  }
+  
+  /* Switch to swiper on mobile */
+  .values-desktop-only-{{ section.id }} {
+    display: none;
+  }
+  
+  .values-mobile-only-{{ section.id }} {
+    display: block;
+  }
+  .story-title-{{ section.id }} {
+  font-size: 28px!important;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: {{ section.settings.text_color }};
+  margin-top: 10px;
+}
+}
+
+@media (max-width: 640px) {
+  .story-title-{{ section.id }} {
+    font-size: 32px;
+  }
+  
+  .story-quote-{{ section.id }} {
+    font-size: 18px;
+  }
+  
+  .value-number-{{ section.id }} {
+    font-size: 36px;
+  }
+  
+  .value-title-{{ section.id }} {
+    font-size: 18px;
+  }
+  
+  .cta-heading-{{ section.id }} {
+    font-size: 24px;
+  }
+  
+  .story-header-{{ section.id }} {
+    margin-bottom: 30px;
+  }
+  
+  .values-section-{{ section.id }} {
+    padding-top: 30px;
+  }
+  
+  .final-cta-{{ section.id }} {
+    margin-top: 30px;
+    padding-top: 30px;
+  }
+}
+
+/* Box-sizing reset */
+.founder-story-{{ section.id }} * {
+  box-sizing: border-box;
+}
+
+/* Force heading colors to override theme defaults */
+.founder-story-{{ section.id }} h1,
+.founder-story-{{ section.id }} h2,
+.founder-story-{{ section.id }} h3,
+.founder-story-{{ section.id }} h4,
+.founder-story-{{ section.id }} h5,
+.founder-story-{{ section.id }} h6 {
+  color: {{ section.settings.text_color }};
+}
+</style>
+
+<!-- Swiper CSS (only loaded if values exist) -->
+{% if section.blocks.size > 0 %}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+{% endif %}
+
+<!-- Swiper JS Implementation -->
+{% if section.blocks.size > 0 %}
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Unique swiper instance for this section only
+      const valuesSwiper{{ section.id | replace: '-', '_' }} = new Swiper('.values-swiper-{{ section.id }}', {
+        // Swiper configuration specific to this section
+        slidesPerView: 'auto',
+        spaceBetween: 20,
+        centeredSlides: true,
+        loop: {% if section.blocks.size > 1 %}true{% else %}false{% endif %},
+        grabCursor: true,
+        
+        // Custom pagination using section-specific class
+        pagination: {
+          el: '.values-swiper-pagination-{{ section.id }}',
+          clickable: true,
+          bulletClass: 'swiper-pagination-bullet',
+          bulletActiveClass: 'swiper-pagination-bullet-active',
+          renderBullet: function (index, className) {
+            return '<span class="' + className + '"></span>';
+          },
+        },
+        
+        // Responsive breakpoints
+        breakpoints: {
+          // Only initialize swiper on mobile
+          0: {
+            enabled: true,
+            slidesPerView: 1.2,
+            spaceBetween: 20,
+            centeredSlides: true,
+          },
+          640: {
+            slidesPerView: 1.5,
+            spaceBetween: 24,
+            centeredSlides: true,
+          },
+          768: {
+            // Disable swiper on tablet and up
+            enabled: false,
+          }
+        },
+        
+        // Events specific to this swiper instance
+        on: {
+          init: function () {
+            // Custom initialization for this specific swiper
+            console.log('Values swiper {{ section.id }} initialized');
+          },
+          slideChange: function () {
+            // Custom slide change handling if needed
+          }
+        }
+      });
+      
+      // Handle window resize to ensure proper behavior
+      window.addEventListener('resize', function() {
+        if (window.innerWidth >= 768) {
+          if (valuesSwiper{{ section.id | replace: '-', '_' }}.enabled) {
+            valuesSwiper{{ section.id | replace: '-', '_' }}.disable();
+          }
+        } else {
+          if (!valuesSwiper{{ section.id | replace: '-', '_' }}.enabled) {
+            valuesSwiper{{ section.id | replace: '-', '_' }}.enable();
+          }
+        }
+      });
+    });
+    
+    // Section-specific event handling for Shopify theme editor
+    document.addEventListener('shopify:section:load', function(event) {
+      if (event.target.querySelector('.founder-story-{{ section.id }}')) {
+        // Reinitialize swiper when section is loaded in theme editor
+        setTimeout(function() {
+          if (window.Swiper) {
+            const existingSwiper = document.querySelector('.values-swiper-{{ section.id }}').swiper;
+            if (existingSwiper) {
+              existingSwiper.destroy(true, true);
+            }
+            
+            // Reinitialize
+            new Swiper('.values-swiper-{{ section.id }}', {
+              slidesPerView: 'auto',
+              spaceBetween: 20,
+              centeredSlides: true,
+              loop: {% if section.blocks.size > 1 %}true{% else %}false{% endif %},
+              grabCursor: true,
+              pagination: {
+                el: '.values-swiper-pagination-{{ section.id }}',
+                clickable: true,
+                bulletClass: 'swiper-pagination-bullet',
+                bulletActiveClass: 'swiper-pagination-bullet-active',
+              },
+              breakpoints: {
+                0: {
+                  enabled: true,
+                  slidesPerView: 1.2,
+                  spaceBetween: 20,
+                  centeredSlides: true,
+                },
+                640: {
+                  slidesPerView: 1.5,
+                  spaceBetween: 24,
+                  centeredSlides: true,
+                },
+                768: {
+                  enabled: false,
+                }
+              }
+            });
+          }
+        }, 100);
+      }
+    });
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Founder Story",
+  "tag": "section",
+  "class": "section-founder-story",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "The Legend London Story"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Why We Started"
+    },
+    {
+      "type": "header",
+      "content": "Story Content"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Founder image"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quote_mark",
+      "label": "Show quote mark",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "Main quote",
+      "default": "We got tired of jeans that didn't fit properly. Too tight in the thighs, too loose in the waist. So we engineered a better solution."
+    },
+    {
+      "type": "textarea",
+      "id": "story_text_1",
+      "label": "Story paragraph 1",
+      "default": "After years of settling for ill-fitting jeans, we decided enough was enough. We studied thousands of body types, worked with fabric engineers, and tested on real athletes."
+    },
+    {
+      "type": "textarea",
+      "id": "story_text_2",
+      "label": "Story paragraph 2",
+      "default": "The result? Jeans mathematically designed for the modern man's physique. Premium stretch that moves with you, a fit that enhances your silhouette, and quality that lasts."
+    },
+    {
+      "type": "text",
+      "id": "founder_name",
+      "label": "Founder name",
+      "default": "James & Michael Chen"
+    },
+    {
+      "type": "text",
+      "id": "founder_title",
+      "label": "Founder title",
+      "default": "Co-Founders, Legend London"
+    },
+    {
+      "type": "header",
+      "content": "Call to Action"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cta",
+      "label": "Show call to action",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cta_heading",
+      "label": "CTA heading",
+      "default": "Join 500,000+ Men"
+    },
+    {
+      "type": "text",
+      "id": "cta_subtitle",
+      "label": "CTA subtitle",
+      "default": "Who've upgraded their wardrobe with Legend London"
+    },
+    {
+      "type": "text",
+      "id": "cta_button_text",
+      "label": "Button text",
+      "default": "Get Your BOGO Deal"
+    },
+    {
+      "type": "url",
+      "id": "cta_button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "label_color",
+      "label": "Label color",
+      "default": "#999999"
+    },
+    {
+      "type": "color",
+      "id": "body_text_color",
+      "label": "Body text color",
+      "default": "#cccccc"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "button_background",
+      "label": "Button background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_background",
+      "label": "Button hover background",
+      "default": "#f0f0f0"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Value",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Value Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Brief description of this value"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Founder Story",
+      "blocks": [
+        {
+          "type": "value",
+          "settings": {
+            "number": "01",
+            "title": "Engineered Fit",
+            "description": "Every pair is designed using the Golden Ratio for the perfect masculine silhouette"
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "number": "02",
+            "title": "Premium Quality",
+            "description": "Only the finest fabrics with 4-way stretch that maintains shape wash after wash"
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "number": "03",
+            "title": "Customer First",
+            "description": "30-day returns, lifetime guarantee, and support that actually cares about your fit"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

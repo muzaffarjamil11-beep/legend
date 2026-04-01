@@ -1,0 +1,1232 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "stylesheet_collection_tabs_zeJj7C": {
+      "type": "stylesheet_collection-tabs",
+      "blocks": {
+        "collection_wkJdPx": {
+          "type": "collection",
+          "settings": {
+            "collection": "spring-sale-2025",
+            "product": "",
+            "collectiontext": "Spring Sale",
+            "tag": true,
+            "special": false
+          }
+        },
+        "collection_9fh3Yz": {
+          "type": "collection",
+          "settings": {
+            "collection": "mega-sale-all-products-20-or-less",
+            "product": "",
+            "collectiontext": "Clearance",
+            "tag": true,
+            "special": false
+          }
+        },
+        "collection_7cwCR3": {
+          "type": "collection",
+          "settings": {
+            "collection": "mens-best-sellers",
+            "product": "",
+            "collectiontext": "Best-sellers",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_fYq3Kg": {
+          "type": "collection",
+          "settings": {
+            "collection": "mens-jeans",
+            "product": "",
+            "collectiontext": "Men's Jeans",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_TfPR9W": {
+          "type": "collection",
+          "settings": {
+            "collection": "trousers",
+            "product": "",
+            "collectiontext": "Trousers",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_MpWE3q": {
+          "type": "collection",
+          "settings": {
+            "collection": "tshirt",
+            "product": "bundle-builder-t-shirts",
+            "collectiontext": "T-Shirts",
+            "tag": true,
+            "special": false
+          }
+        },
+        "collection_8w4TCM": {
+          "type": "collection",
+          "settings": {
+            "collection": "mens-new-in",
+            "product": "",
+            "collectiontext": "New In",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_HPr33V": {
+          "type": "collection",
+          "settings": {
+            "collection": "48-bottoms",
+            "product": "",
+            "collectiontext": "Bottoms",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_LjQ8HV": {
+          "type": "collection",
+          "settings": {
+            "collection": "tshirt",
+            "product": "",
+            "collectiontext": "T-Shirts",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_bqj7kb": {
+          "type": "collection",
+          "settings": {
+            "collection": "tracksuits",
+            "product": "",
+            "collectiontext": "Tracksuits",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_jJJNFe": {
+          "type": "collection",
+          "settings": {
+            "collection": "polos-and-knits",
+            "product": "",
+            "collectiontext": "Polos and Knits",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_XP4Gta": {
+          "type": "collection",
+          "settings": {
+            "collection": "shop-by-fit-spray-on-fit",
+            "product": "",
+            "collectiontext": "Skinny Jeans",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_EfgXQt": {
+          "type": "collection",
+          "settings": {
+            "collection": "slim-fit-jeans-1",
+            "product": "",
+            "collectiontext": "Slim Jeans",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_CtjGtk": {
+          "type": "collection",
+          "settings": {
+            "collection": "regular-fit-jeans",
+            "product": "",
+            "collectiontext": "Regular Jeans",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_bmjKDB": {
+          "type": "collection",
+          "settings": {
+            "collection": "carpenter-jeans",
+            "product": "",
+            "collectiontext": "Carpenter Jeans",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_6Gp4dJ": {
+          "type": "collection",
+          "settings": {
+            "collection": "cargo-pants",
+            "product": "",
+            "collectiontext": "Cargos",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_PRdJ3V": {
+          "type": "collection",
+          "settings": {
+            "collection": "activewear",
+            "product": "",
+            "collectiontext": "",
+            "tag": false,
+            "special": false
+          }
+        }
+      },
+      "block_order": [
+        "collection_wkJdPx",
+        "collection_9fh3Yz",
+        "collection_7cwCR3",
+        "collection_fYq3Kg",
+        "collection_TfPR9W",
+        "collection_MpWE3q",
+        "collection_8w4TCM",
+        "collection_HPr33V",
+        "collection_LjQ8HV",
+        "collection_bqj7kb",
+        "collection_jJJNFe",
+        "collection_XP4Gta",
+        "collection_EfgXQt",
+        "collection_CtjGtk",
+        "collection_bmjKDB",
+        "collection_6Gp4dJ",
+        "collection_PRdJ3V"
+      ],
+      "disabled": true,
+      "settings": {
+        "desktop_hide": true,
+        "mobile_hide": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "slideshow": {
+      "type": "slideshow",
+      "blocks": {
+        "slide-0": {
+          "type": "image",
+          "settings": {
+            "enablesale": false,
+            "bgcolor": "#a6a6a6",
+            "sale1": "LIMITED TIME REMAINING",
+            "sale2": "",
+            "image": "shopify://shop_images/Legend_Lookbook_V1-7825_1.jpg",
+            "image_mobile": "shopify://shop_images/Legend_Lookbook_V1-7797_2.jpg",
+            "image_position": "center center",
+            "text_box_position": "middle-center",
+            "subheading": "Up-to 30% oFF",
+            "subheading_size": "h5",
+            "heading": "BEST-SELLING DENIM",
+            "heading_size": "h0",
+            "heading_tag": "h2",
+            "text": "",
+            "text_size": "typeset2",
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://collections/mens-best-sellers",
+            "button_size": "medium",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "slide-0"
+      ],
+      "disabled": true,
+      "settings": {
+        "slideshow_type": "legacy",
+        "text_alignment": "left",
+        "image_ratio": "adapt_first",
+        "autorotate": false,
+        "autorotate_speed": 5,
+        "full_width": true,
+        "image_behavior": "none",
+        "mobile_text_alignment": "center",
+        "mobile_image_ratio": "adapt_first",
+        "show_text_below": false,
+        "colors_button_label": "#1a1b18",
+        "colors_button_background": "#ffffff",
+        "colors_text": "#ffffff",
+        "colors_background": "#ffffff",
+        "colors_overlay": "#1a1b18",
+        "colors_overlay_opacity": 24,
+        "colors_navigation_text": "#ffffff",
+        "colors_navigation_background": "#1a1b18",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "custom_banner_HrmJUw": {
+      "type": "custom_banner",
+      "name": "Custom Banner",
+      "settings": {
+        "friday_text": "",
+        "heading": "Enter 2026 in Style",
+        "sub_heading": "Up-to 60% OFF Sitewide",
+        "butt_text": "Shop the sale",
+        "butt_url": "https://www.legendlondon.co/pages/categories-selection",
+        "offer_text": "Limited time offer",
+        "image": "shopify://shop_images/WEB_HEADER_DESKTOP_e71a060e-8856-4dc3-9e45-b48023cf6c01_11zon_1.jpg",
+        "image_mbl": "shopify://shop_images/WEB_HEADER_mobile_11zon.jpg",
+        "back_color": "",
+        "desktop-padding-top": 0,
+        "desktop-padding-bottom": 30,
+        "padding-top-mbl": 0,
+        "padding-bottom-mbl": 20
+      }
+    },
+    "new_coll_catagares_XVcTzh": {
+      "type": "new-coll-catagares",
+      "blocks": {
+        "best_sellers_jwxLAC": {
+          "type": "best-sellers",
+          "settings": {
+            "coll_url": "https://www.legendlondon.co/pages/categories-selection",
+            "image": "shopify://shop_images/Untitled-2_0005_Generative_Fill_5_2000x2000_jpg_c399883c-4f29-48ed-a837-ca91c56184bf_11zon.jpg",
+            "cs_left": 24,
+            "cs_bottom": 64,
+            "mbl_cs_left": 16,
+            "mbl_cs_bottom": 46,
+            "side_text": "MOST IN DEMAND",
+            "friday_text": "",
+            "heading": "<p>OUR<br/>lowest<br/>Prices Ever</p>",
+            "sub_heading": "",
+            "only_text": "",
+            "bott_text": "",
+            "link": ""
+          }
+        },
+        "best_sellers_wYXbqr": {
+          "type": "best-sellers",
+          "settings": {
+            "coll_url": "shopify://collections/fw25",
+            "image": "shopify://shop_images/2_1_FREE_11zon.jpg",
+            "cs_left": 80,
+            "cs_bottom": 98,
+            "mbl_cs_left": 54,
+            "mbl_cs_bottom": 76,
+            "side_text": "",
+            "friday_text": "NEW ARRIVALS",
+            "heading": "<p>(FW25)</p>",
+            "sub_heading": "",
+            "only_text": "",
+            "bott_text": "",
+            "link": ""
+          }
+        },
+        "best_sellers_9mp3tK": {
+          "type": "best-sellers",
+          "settings": {
+            "coll_url": "shopify://collections/trousers",
+            "image": "shopify://shop_images/Untitled-2_0001_Generative_Fill_2000x2000_jpg_11zon.jpg",
+            "cs_left": 60,
+            "cs_bottom": 124,
+            "mbl_cs_left": 46,
+            "mbl_cs_bottom": 70,
+            "side_text": "trousers",
+            "friday_text": "",
+            "heading": "<p>back in  stock</p>",
+            "sub_heading": "",
+            "only_text": "tROUSERS",
+            "bott_text": "",
+            "link": ""
+          }
+        },
+        "best_sellers_TypxbW": {
+          "type": "best-sellers",
+          "settings": {
+            "coll_url": "shopify://collections/footwear-1",
+            "image": "shopify://shop_images/Legend_Shoes_Matador-9501_c99a0279-e35c-44df-a934-98a507791178_11zon.jpg",
+            "cs_left": 140,
+            "cs_bottom": 124,
+            "mbl_cs_left": 80,
+            "mbl_cs_bottom": 76,
+            "side_text": "",
+            "friday_text": "",
+            "heading": "<p>Footwear</p>",
+            "sub_heading": "<p><strong>just landed</strong></p>",
+            "only_text": "",
+            "bott_text": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "best_sellers_jwxLAC",
+        "best_sellers_wYXbqr",
+        "best_sellers_9mp3tK",
+        "best_sellers_TypxbW"
+      ],
+      "name": "Promo Black Friday Card",
+      "settings": {
+        "back_color": "",
+        "desktop-padding-top": 16,
+        "desktop-padding-bottom": 16,
+        "padding-top-mbl": 16,
+        "padding-bottom-mbl": 16
+      }
+    },
+    "featured_collection_Fr3ezF": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "customlink": "",
+        "collection": "jackets",
+        "products_to_show": 4,
+        "horizontal_scroll": false,
+        "show_view_all": true,
+        "show_divider": false,
+        "heading": "TRENDING NOW",
+        "heading_size": "h1",
+        "heading_alignment": "left",
+        "heading_tag": "h2",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "image_ratio": "adapt",
+        "image_position": "center center",
+        "enable_image_fill": true,
+        "show_secondary_image": false,
+        "secondary_image_max": 1,
+        "show_vendor": false,
+        "show_rating": false,
+        "show_quick_buy": true,
+        "enable_quick_view": true,
+        "enable_color_swatches": true,
+        "enable_countdown": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "custom_collection_tab_DaHcqV": {
+      "type": "custom_collection_tab",
+      "blocks": {
+        "best_sellers_Utr7FA": {
+          "type": "best-sellers",
+          "settings": {
+            "button-tab": "first",
+            "collection": "mens-best-sellers",
+            "title": "",
+            "image_ratio": "adapt",
+            "enable_image_fill": true,
+            "show_secondary_image": true,
+            "show_vendor": false,
+            "horizontal_scroll": false,
+            "show_rating": false,
+            "show_quick_buy": true,
+            "enable_quick_view": true,
+            "enable_color_swatches": true,
+            "enable_countdown": true
+          }
+        },
+        "best_sellers_mkAL9V": {
+          "type": "best-sellers",
+          "settings": {
+            "button-tab": "second",
+            "collection": "activewear",
+            "title": "",
+            "image_ratio": "adapt",
+            "enable_image_fill": true,
+            "show_secondary_image": false,
+            "show_vendor": false,
+            "horizontal_scroll": false,
+            "show_rating": false,
+            "show_quick_buy": true,
+            "enable_quick_view": true,
+            "enable_color_swatches": true,
+            "enable_countdown": true
+          }
+        },
+        "best_sellers_DMCyRA": {
+          "type": "best-sellers",
+          "settings": {
+            "button-tab": "",
+            "collection": "tshirt",
+            "title": "",
+            "image_ratio": "adapt",
+            "enable_image_fill": true,
+            "show_secondary_image": false,
+            "show_vendor": false,
+            "horizontal_scroll": false,
+            "show_rating": false,
+            "show_quick_buy": true,
+            "enable_quick_view": true,
+            "enable_color_swatches": true,
+            "enable_countdown": true
+          }
+        },
+        "best_sellers_C3Mfwg": {
+          "type": "best-sellers",
+          "settings": {
+            "button-tab": "",
+            "collection": "cargo-pants",
+            "title": "",
+            "image_ratio": "adapt",
+            "enable_image_fill": true,
+            "show_secondary_image": false,
+            "show_vendor": false,
+            "horizontal_scroll": false,
+            "show_rating": false,
+            "show_quick_buy": true,
+            "enable_quick_view": true,
+            "enable_color_swatches": true,
+            "enable_countdown": true
+          }
+        },
+        "best_sellers_F6UbLD": {
+          "type": "best-sellers",
+          "settings": {
+            "button-tab": "",
+            "collection": "carpenter-jeans",
+            "title": "",
+            "image_ratio": "adapt",
+            "enable_image_fill": true,
+            "show_secondary_image": false,
+            "show_vendor": false,
+            "horizontal_scroll": false,
+            "show_rating": false,
+            "show_quick_buy": true,
+            "enable_quick_view": true,
+            "enable_color_swatches": true,
+            "enable_countdown": true
+          }
+        },
+        "best_sellers_pBKkYL": {
+          "type": "best-sellers",
+          "settings": {
+            "button-tab": "",
+            "collection": "chinos",
+            "title": "",
+            "image_ratio": "adapt",
+            "enable_image_fill": true,
+            "show_secondary_image": false,
+            "show_vendor": false,
+            "horizontal_scroll": false,
+            "show_rating": false,
+            "show_quick_buy": true,
+            "enable_quick_view": true,
+            "enable_color_swatches": true,
+            "enable_countdown": true
+          }
+        },
+        "best_sellers_hwbKDi": {
+          "type": "best-sellers",
+          "settings": {
+            "button-tab": "",
+            "collection": "knitwear",
+            "title": "",
+            "image_ratio": "adapt",
+            "enable_image_fill": true,
+            "show_secondary_image": false,
+            "show_vendor": false,
+            "horizontal_scroll": false,
+            "show_rating": false,
+            "show_quick_buy": true,
+            "enable_quick_view": true,
+            "enable_color_swatches": true,
+            "enable_countdown": true
+          }
+        },
+        "best_sellers_zrmmyU": {
+          "type": "best-sellers",
+          "settings": {
+            "button-tab": "",
+            "collection": "mens-new-in",
+            "title": "",
+            "image_ratio": "adapt",
+            "enable_image_fill": true,
+            "show_secondary_image": false,
+            "show_vendor": false,
+            "horizontal_scroll": false,
+            "show_rating": false,
+            "show_quick_buy": true,
+            "enable_quick_view": true,
+            "enable_color_swatches": true,
+            "enable_countdown": true
+          }
+        }
+      },
+      "block_order": [
+        "best_sellers_Utr7FA",
+        "best_sellers_mkAL9V",
+        "best_sellers_DMCyRA",
+        "best_sellers_C3Mfwg",
+        "best_sellers_F6UbLD",
+        "best_sellers_pBKkYL",
+        "best_sellers_hwbKDi",
+        "best_sellers_zrmmyU"
+      ],
+      "disabled": true,
+      "name": "Custom Collection Tabs",
+      "settings": {
+        "collection": "",
+        "heading": "<ol><li>Shop Collections</li></ol>",
+        "back_color": "",
+        "products_per_page": 4,
+        "desktop-padding-top": 16,
+        "desktop-padding-bottom": 16,
+        "padding-top-mbl": 16,
+        "padding-bottom-mbl": 16,
+        "pagination": "paginated"
+      }
+    },
+    "custom_collection_tab_M4hJJj": {
+      "type": "custom_collection_tab",
+      "blocks": {
+        "best_sellers_YGLWJt": {
+          "type": "best-sellers",
+          "settings": {
+            "button-tab": "first",
+            "collection": "black-friday-2025",
+            "title": "Bestselling",
+            "image": "shopify://shop_images/Legend_London_ecom_wo_43_of_926_11zon.jpg",
+            "image_ratio": "adapt",
+            "enable_image_fill": true,
+            "show_secondary_image": true,
+            "show_vendor": false,
+            "horizontal_scroll": true,
+            "show_rating": false,
+            "show_quick_buy": true,
+            "enable_quick_view": true,
+            "enable_color_swatches": true,
+            "enable_countdown": true
+          }
+        },
+        "best_sellers_FTDxtT": {
+          "type": "best-sellers",
+          "settings": {
+            "button-tab": "",
+            "collection": "mens-jeans",
+            "title": "Jeans",
+            "image": "shopify://shop_images/legend-london-jeans-regular-legend-london-regular-fit-jeans-tik-tok-master-listing-1203250775_11zon.jpg",
+            "image_ratio": "adapt",
+            "enable_image_fill": true,
+            "show_secondary_image": false,
+            "show_vendor": false,
+            "horizontal_scroll": true,
+            "show_rating": false,
+            "show_quick_buy": true,
+            "enable_quick_view": true,
+            "enable_color_swatches": true,
+            "enable_countdown": true
+          }
+        },
+        "best_sellers_b3Tkf9": {
+          "type": "best-sellers",
+          "settings": {
+            "button-tab": "",
+            "collection": "fw25",
+            "title": "New Arrivals",
+            "image": "shopify://shop_images/Web_optimised_229_of_264_11zon.jpg",
+            "image_ratio": "adapt",
+            "enable_image_fill": true,
+            "show_secondary_image": false,
+            "show_vendor": false,
+            "horizontal_scroll": false,
+            "show_rating": false,
+            "show_quick_buy": true,
+            "enable_quick_view": true,
+            "enable_color_swatches": true,
+            "enable_countdown": true
+          }
+        },
+        "best_sellers_3CAwdp": {
+          "type": "best-sellers",
+          "settings": {
+            "button-tab": "second",
+            "collection": "trousers",
+            "title": "Trousers",
+            "image": "shopify://shop_images/Legend_London_ecom_wo_35_of_926.jpg",
+            "image_ratio": "adapt",
+            "enable_image_fill": true,
+            "show_secondary_image": false,
+            "show_vendor": false,
+            "horizontal_scroll": true,
+            "show_rating": false,
+            "show_quick_buy": true,
+            "enable_quick_view": true,
+            "enable_color_swatches": true,
+            "enable_countdown": true
+          }
+        },
+        "best_sellers_GHynkW": {
+          "type": "best-sellers",
+          "settings": {
+            "button-tab": "",
+            "collection": "jackets",
+            "title": "Overshirts",
+            "image": "shopify://shop_images/Legend_London_ecom_wo_272_of_926_11zon.jpg",
+            "image_ratio": "adapt",
+            "enable_image_fill": true,
+            "show_secondary_image": false,
+            "show_vendor": false,
+            "horizontal_scroll": true,
+            "show_rating": false,
+            "show_quick_buy": true,
+            "enable_quick_view": true,
+            "enable_color_swatches": true,
+            "enable_countdown": true
+          }
+        },
+        "best_sellers_jHfeej": {
+          "type": "best-sellers",
+          "settings": {
+            "button-tab": "",
+            "collection": "tshirt",
+            "title": "T-Shirts",
+            "image": "shopify://shop_images/Legend_London_ecom_wo_194_of_926_11zon.jpg",
+            "image_ratio": "adapt",
+            "enable_image_fill": true,
+            "show_secondary_image": false,
+            "show_vendor": false,
+            "horizontal_scroll": true,
+            "show_rating": false,
+            "show_quick_buy": true,
+            "enable_quick_view": true,
+            "enable_color_swatches": true,
+            "enable_countdown": true
+          }
+        },
+        "best_sellers_3NfyW3": {
+          "type": "best-sellers",
+          "settings": {
+            "button-tab": "",
+            "collection": "everyday",
+            "title": "Everyday Sets",
+            "image": "shopify://shop_images/Web_optimised_123_of_264_11zon.jpg",
+            "image_ratio": "adapt",
+            "enable_image_fill": true,
+            "show_secondary_image": false,
+            "show_vendor": false,
+            "horizontal_scroll": true,
+            "show_rating": false,
+            "show_quick_buy": true,
+            "enable_quick_view": true,
+            "enable_color_swatches": true,
+            "enable_countdown": true
+          }
+        },
+        "best_sellers_axUmNq": {
+          "type": "best-sellers",
+          "settings": {
+            "button-tab": "Knitwear",
+            "collection": "knitwear",
+            "title": "Knitwear",
+            "image": "shopify://shop_images/Legend_London_ecom_wo_125_of_926_11zon.jpg",
+            "image_ratio": "adapt",
+            "enable_image_fill": true,
+            "show_secondary_image": false,
+            "show_vendor": false,
+            "horizontal_scroll": true,
+            "show_rating": false,
+            "show_quick_buy": true,
+            "enable_quick_view": true,
+            "enable_color_swatches": true,
+            "enable_countdown": true
+          }
+        },
+        "best_sellers_DMWDzx": {
+          "type": "best-sellers",
+          "settings": {
+            "button-tab": "",
+            "collection": "footwear",
+            "title": "Footwear",
+            "image": "shopify://shop_images/Legend_Shoes_Matador-9501_c99a0279-e35c-44df-a934-98a507791178_11zon.jpg",
+            "image_ratio": "adapt",
+            "enable_image_fill": true,
+            "show_secondary_image": false,
+            "show_vendor": false,
+            "horizontal_scroll": true,
+            "show_rating": false,
+            "show_quick_buy": true,
+            "enable_quick_view": true,
+            "enable_color_swatches": true,
+            "enable_countdown": true
+          }
+        }
+      },
+      "block_order": [
+        "best_sellers_YGLWJt",
+        "best_sellers_FTDxtT",
+        "best_sellers_b3Tkf9",
+        "best_sellers_3CAwdp",
+        "best_sellers_GHynkW",
+        "best_sellers_jHfeej",
+        "best_sellers_3NfyW3",
+        "best_sellers_axUmNq",
+        "best_sellers_DMWDzx"
+      ],
+      "name": "Custom Collection Tabs",
+      "settings": {
+        "collection": "shop-by-fit-skinny-fit-jeans",
+        "heading": "<p>Shop Collections</p>",
+        "back_color": "",
+        "products_per_page": 4,
+        "desktop-padding-top": 16,
+        "desktop-padding-bottom": 16,
+        "padding-top-mbl": 16,
+        "padding-bottom-mbl": 16,
+        "pagination": "paginated"
+      }
+    },
+    "featured_collection_MjHqXE": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "customlink": "",
+        "collection": "mens-best-sellers",
+        "products_to_show": 4,
+        "horizontal_scroll": false,
+        "show_view_all": true,
+        "show_divider": false,
+        "heading": "TRENDING NOW",
+        "heading_size": "h1",
+        "heading_alignment": "left",
+        "heading_tag": "h2",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "image_ratio": "adapt",
+        "image_position": "center center",
+        "enable_image_fill": true,
+        "show_secondary_image": false,
+        "secondary_image_max": 1,
+        "show_vendor": false,
+        "show_rating": false,
+        "show_quick_buy": true,
+        "enable_quick_view": true,
+        "enable_color_swatches": true,
+        "enable_countdown": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "featured_collection_T4ANyM": {
+      "type": "featured-collection",
+      "settings": {
+        "customlink": "",
+        "collection": "trousers",
+        "products_to_show": 4,
+        "horizontal_scroll": false,
+        "show_view_all": true,
+        "show_divider": false,
+        "heading": "BACK IN STOCK TROUSERS",
+        "heading_size": "h1",
+        "heading_alignment": "left",
+        "heading_tag": "h2",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "image_ratio": "adapt",
+        "image_position": "center center",
+        "enable_image_fill": true,
+        "show_secondary_image": false,
+        "secondary_image_max": 1,
+        "show_vendor": false,
+        "show_rating": false,
+        "show_quick_buy": true,
+        "enable_quick_view": true,
+        "enable_color_swatches": true,
+        "enable_countdown": true,
+        "padding_top": 36,
+        "padding_bottom": 60
+      }
+    },
+    "stylesheet_category_7riErK": {
+      "type": "stylesheet-category",
+      "blocks": {
+        "card_d4b9dQ": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/shoe_categ_2.jpg",
+            "image_alt": "",
+            "heading": "FOOTWEAR SALE",
+            "link": "shopify://collections/footwear",
+            "button_text": "SHOP NOW"
+          }
+        },
+        "card_9jPmJK": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Untitled-2_0005_Generative_Fill_5.jpg",
+            "image_alt": "",
+            "heading": "JEANS",
+            "link": "https://www.legendlondon.co/collections/mens-jeans",
+            "button_text": "SHOP NOW"
+          }
+        },
+        "card_W3wi8t": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Untitled-2_0003_Generative_Fill_3.jpg",
+            "image_alt": "2+1 FREE",
+            "heading": "T-SHIRTS",
+            "link": "https://www.legendlondon.co/collections/tshirt",
+            "button_text": "SHOP NOW"
+          }
+        },
+        "card_ryPMTj": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Untitled-2_0001_Generative_Fill.jpg",
+            "image_alt": "",
+            "heading": "TROUSERS",
+            "link": "shopify://collections/trousers",
+            "button_text": "SHOP NOW"
+          }
+        }
+      },
+      "block_order": [
+        "card_d4b9dQ",
+        "card_9jPmJK",
+        "card_W3wi8t",
+        "card_ryPMTj"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "",
+        "padding-top": 50,
+        "padding-bottom": 30,
+        "padding-top-mobile": 35,
+        "padding-bottom-mobile": 20
+      }
+    },
+    "featured_collection_ejRDt8": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "customlink": "",
+        "collection": "carpenter-jeans-ads",
+        "products_to_show": 4,
+        "horizontal_scroll": false,
+        "show_view_all": true,
+        "show_divider": false,
+        "heading": "TRENDING NOW",
+        "heading_size": "h1",
+        "heading_alignment": "left",
+        "heading_tag": "h2",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "image_ratio": "adapt",
+        "image_position": "center center",
+        "enable_image_fill": true,
+        "show_secondary_image": false,
+        "secondary_image_max": 1,
+        "show_vendor": false,
+        "show_rating": false,
+        "show_quick_buy": true,
+        "enable_quick_view": true,
+        "enable_color_swatches": true,
+        "enable_countdown": true,
+        "padding_top": 36,
+        "padding_bottom": 60
+      }
+    },
+    "trustpilot_P8rRBU": {
+      "type": "trustpilot",
+      "blocks": {
+        "review_jfqRpw": {
+          "type": "review",
+          "settings": {
+            "star_rating": 5,
+            "review_title": "Fit perfectly",
+            "review_content": "First time buyer- I saw the jeans in an ad and honestly I was skeptical at first, so I just ordered one pair. Once those arrived, I immediately bought 2 more colors. They look great, fit perfectly and are just overall exactly what im looking for. The ones im specifically referring to is their carpenter jeans- they are nice and loose but not huge and saggy.",
+            "reviewer_name": "Michaels Smith",
+            "review_date": "5 days ago",
+            "show_verified": true,
+            "verified_text": "Verified"
+          }
+        },
+        "review_6HWRxm": {
+          "type": "review",
+          "settings": {
+            "star_rating": 5,
+            "review_title": "Great company!",
+            "review_content": "I’ve used Legend London for some time now, personally buying the plain basic T’s, the fit and quality on them are great, they are my go to brand now for them. Customer service is great, always respond promptly and are always happy to help with any changes. Great company! Thanks again Legend Team 👊🏼",
+            "reviewer_name": "Anthony Jenkins",
+            "review_date": "4 days ago",
+            "show_verified": true,
+            "verified_text": "Verified"
+          }
+        },
+        "review_3BM7gg": {
+          "type": "review",
+          "settings": {
+            "star_rating": 5,
+            "review_title": "Superb!",
+            "review_content": "Ordered twice from this website. Nice quality and good looking tees. Customer service is top notch, answering emails quickly and very helpful. Will definitely order again after my positive experiences with the customer service team!",
+            "reviewer_name": "Emre A.",
+            "review_date": "18 hours ago",
+            "show_verified": true,
+            "verified_text": "Verified"
+          }
+        },
+        "review_LnpeKN": {
+          "type": "review",
+          "settings": {
+            "star_rating": 5,
+            "review_title": "Amazing customer service",
+            "review_content": "What an amazing customer service experience, I accidentally put incorrect delivery address, emailed to rectify this and they were straight on it and sorted the issue and kept me informed.",
+            "reviewer_name": "David",
+            "review_date": "4 hours ago",
+            "show_verified": true,
+            "verified_text": "Verified"
+          }
+        },
+        "review_AhDY3Q": {
+          "type": "review",
+          "settings": {
+            "star_rating": 5,
+            "review_title": "Brilliant customer service and jeans…",
+            "review_content": "Brilliant customer service and jeans slight problem with one pair , but resolved with in a morning.",
+            "reviewer_name": "Tom E",
+            "review_date": "7 days ago",
+            "show_verified": true,
+            "verified_text": "Verified"
+          }
+        }
+      },
+      "block_order": [
+        "review_jfqRpw",
+        "review_6HWRxm",
+        "review_3BM7gg",
+        "review_LnpeKN",
+        "review_AhDY3Q"
+      ],
+      "name": "Trustpilot Reviews",
+      "settings": {
+        "mobile_title": "Legends’ Love",
+        "show_header": true,
+        "rating_text": "Excellent",
+        "rating": 4.5,
+        "show_review_count": true,
+        "score_count": "4.4",
+        "review_count": 5144,
+        "show_trustpilot_logo": true,
+        "logo_text": "Trustpilot",
+        "background_color": "#f9f9f9",
+        "card_background": "#ffffff",
+        "review_card_background": "#ffffff",
+        "star_color": "#00b67a",
+        "header_text_color": "#333333",
+        "subtext_color": "#666666",
+        "logo_color": "#333333",
+        "verified_badge_color": "#00b67a",
+        "verified_text_color": "#666666",
+        "review_title_color": "#333333",
+        "review_content_color": "#333333",
+        "review_footer_color": "#666666",
+        "card_border_color": "#e0e0e0",
+        "font_family": "assistant_n4",
+        "header_font_size": 32,
+        "subtext_font_size": 14,
+        "logo_font_size": 18,
+        "review_title_size": 16,
+        "review_content_size": 14,
+        "review_footer_size": 12,
+        "container_width": 1200,
+        "padding_top_desktop": 50,
+        "padding_bottom_desktop": 50,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40,
+        "border_radius": 8,
+        "card_border_radius": 8,
+        "star_size": 24,
+        "show_shadow": true,
+        "card_hover_effect": true,
+        "slides_mobile": 1,
+        "slides_tablet": 2,
+        "slides_desktop": 4,
+        "slide_spacing": 20,
+        "enable_loop": false,
+        "enable_autoplay": false,
+        "autoplay_delay": 5,
+        "show_navigation": true,
+        "navigation_text": "Showing our 5 star reviews",
+        "navigation_text_size": 14,
+        "navigation_text_color": "#666666",
+        "nav_button_size": 36,
+        "nav_button_background": "#ffffff",
+        "nav_button_hover_bg": "#f5f5f5",
+        "nav_button_color": "#666666",
+        "nav_button_border": "#dddddd"
+      }
+    },
+    "stylesheet_reviews_WBjkWU": {
+      "type": "stylesheet_reviews",
+      "blocks": {
+        "slide_VfUih7": {
+          "type": "slide",
+          "settings": {
+            "date": "<p>11 October 2024</p>",
+            "review": "<p>One of the best looking and feeling jeans I’ve ever bought. They’re perfect. I’m very happy with them!</p>",
+            "name": "<p>Joseph S.</p>"
+          }
+        },
+        "slide_Vi7eR7": {
+          "type": "slide",
+          "settings": {
+            "date": "<p>6 October 2024</p>",
+            "review": "<p>Jeans were great, and when the order was shipped incorrectly due to my own mistake, they resent me the package. Appreciated!</p>",
+            "name": "<p>Hope A.</p>"
+          }
+        },
+        "slide_RqBVXq": {
+          "type": "slide",
+          "settings": {
+            "date": "<p>1 October 2024</p>",
+            "review": "<p>After a very long time I have received something that is 100% accurate from the description given, Brilliantly designed and the fitting is pin point perfect, Excellent product</p>",
+            "name": "<p>Muhammad Z.</p>"
+          }
+        },
+        "slide_NJgQdf": {
+          "type": "slide",
+          "settings": {
+            "date": "<p>30 September 2024</p>",
+            "review": "<p>One of the best looking and feeling jeans I’ve ever bought. They’re perfect. I’m very happy with them!</p>",
+            "name": "<p>Joseph S.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "slide_VfUih7",
+        "slide_Vi7eR7",
+        "slide_RqBVXq",
+        "slide_NJgQdf"
+      ],
+      "disabled": true,
+      "settings": {
+        "bgcolor": "#ffffff",
+        "starcolor": "#fb6c83",
+        "enablecard": true,
+        "cardcolor": "#f3f3f3",
+        "title": "<h1>Legends’ Love</h1>",
+        "subtitle": "<p>4,686 REVIEWS</p>",
+        "padding-top": 50,
+        "padding-bottom": 25,
+        "padding-top-mobile": 35,
+        "padding-bottom-mobile": 0,
+        "heading": "<p>Proven benefits</p>"
+      }
+    },
+    "stylesheet_usps_gnQNr8": {
+      "type": "stylesheet_usps",
+      "blocks": {
+        "block_ewjMfF": {
+          "type": "block",
+          "settings": {
+            "title": "Tailored Fit",
+            "image": "shopify://shop_images/Vector_18.svg"
+          }
+        },
+        "block_4tx4Vx": {
+          "type": "block",
+          "settings": {
+            "title": "Hassle-free Returns",
+            "image": "shopify://shop_images/Group_4.svg"
+          }
+        },
+        "block_dJxGTG": {
+          "type": "block",
+          "settings": {
+            "title": "4-Way Stretch",
+            "image": "shopify://shop_images/Group_4_6864b1ca-cb51-4aee-a170-a1ee31a29e9b.svg"
+          }
+        },
+        "block_QxK3Gb": {
+          "type": "block",
+          "settings": {
+            "title": "All Day Comfort",
+            "image": "shopify://shop_images/Group_2.svg"
+          }
+        },
+        "block_FBXC3x": {
+          "type": "block",
+          "settings": {
+            "title": "Wrinkle Resistant",
+            "image": "shopify://shop_images/Group_3.svg"
+          }
+        },
+        "block_zVCX4P": {
+          "type": "block",
+          "settings": {
+            "title": "Fast Priority Shipping",
+            "image": "shopify://shop_images/Vector_19.svg"
+          }
+        }
+      },
+      "block_order": [
+        "block_ewjMfF",
+        "block_4tx4Vx",
+        "block_dJxGTG",
+        "block_QxK3Gb",
+        "block_FBXC3x",
+        "block_zVCX4P"
+      ],
+      "settings": {}
+    },
+    "newsletter_XM8NGL": {
+      "type": "newsletter",
+      "blocks": {
+        "heading_Cprc4X": {
+          "type": "heading",
+          "settings": {
+            "heading": "GET 10% OFF",
+            "heading_tag": "h2"
+          }
+        },
+        "paragraph_z9JfPT": {
+          "type": "paragraph",
+          "settings": {
+            "paragraph": "<p>Exclusive deals, early access, and first look at new products, right to your inbox.</p>"
+          }
+        },
+        "email_form_UjgPeb": {
+          "type": "email_form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading_Cprc4X",
+        "paragraph_z9JfPT",
+        "email_form_UjgPeb"
+      ],
+      "settings": {
+        "return_url": "",
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "full_width": true,
+        "show_divider": false,
+        "colors_text": "#ffffff",
+        "colors_border": "#d2d5d9",
+        "colors_background": "#000000",
+        "gradient_background": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "stylesheet_collection_tabs_zeJj7C",
+    "slideshow",
+    "custom_banner_HrmJUw",
+    "new_coll_catagares_XVcTzh",
+    "featured_collection_Fr3ezF",
+    "custom_collection_tab_DaHcqV",
+    "custom_collection_tab_M4hJJj",
+    "featured_collection_MjHqXE",
+    "featured_collection_T4ANyM",
+    "stylesheet_category_7riErK",
+    "featured_collection_ejRDt8",
+    "trustpilot_P8rRBU",
+    "stylesheet_reviews_WBjkWU",
+    "stylesheet_usps_gnQNr8",
+    "newsletter_XM8NGL"
+  ]
+}

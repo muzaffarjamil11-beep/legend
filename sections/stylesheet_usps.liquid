@@ -1,0 +1,128 @@
+<style>
+  #usps_stylesheet img {
+  width: 40px;
+  }
+  #usps_stylesheet {
+        align-items: baseline;
+    justify-content: center;
+    grid-column-gap: 0px;
+    grid-row-gap: 0px;
+    grid-template-rows: auto;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+    display: grid;
+    text-align: center;    padding-bottom: 50px;
+    padding-top: 50px;
+  }
+  #usps_stylesheet p {
+    margin: 0px !important;
+    font-weight: 400;
+    font-family: "Neue Haas Unica", sans-serif;
+  }
+  #usps_stylesheet .cell {
+      justify-content: center;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.5;    border-right: 1px solid #d4d4d4 !important;
+    padding: 10px;
+    align-items: center;    gap: 15px;      
+        border-top: 0px!important;
+    text-align: center;
+  }
+  #usps_stylesheet .cell:nth-child(6) {
+  border-right: 0px!important;
+}
+  @media screen and (max-width: 767px) {
+#usps_stylesheet img {
+    width: 30px;
+    object-fit: contain;
+    height: 30px;
+}
+    #usps_stylesheet .cell:nth-child(1),
+#usps_stylesheet .cell:nth-child(3),
+#usps_stylesheet .cell:nth-child(5) {
+  border-left: 0px!important;
+}
+  #usps_stylesheet {
+        align-items: stretch;
+        justify-content: center;
+        grid-column-gap: 0px;
+        grid-row-gap: 0px;
+        grid-template-rows: auto;
+        grid-template-columns: 1fr 1fr;
+        display: grid;
+        padding: 0;
+        text-align: center;
+        border-top: 1px solid black;
+        border-right: 0px solid black;        margin-top: 50px;
+        border-bottom: 0px solid black;
+  }
+    
+#usps_stylesheet .cell {
+        justify-content: center;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        line-height: 1.5;
+        align-items: center;
+        text-align: center;
+        padding: 15px;
+        border-right: 0 !important;
+        border-top: 0px;
+        border: 1px solid black;
+        padding-left: 30px;
+        padding-right: 30px;
+        height: 105px;
+}
+  }
+</style>
+
+<div class="page-width" id="usps_stylesheet">
+
+
+ 
+  {% for block in section.blocks %}  
+    {% case block.type %}
+  
+      {% when 'block' %}   
+<div class="cell">
+ <img src="{% if block.settings.image %}{{ block.settings.image | img_url: "1000x1000" }}{% else %}https://cdn.shopify.com/s/files/1/1534/4437/files/Vector_18.svg?v=1728213416{% endif %}">
+ <p>{{ block.settings.title }}</p>
+</div>
+    {% endcase %} 
+  {% endfor %}
+
+</div>
+
+{% schema %}
+{
+  "name": "USP section [Home]",
+  "settings": [
+
+  ],
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "block",
+      "name": "Block",
+      "settings": [
+
+        {
+  "type": "text",
+  "id": "title",
+  "label": "Title",
+  "default": "Tailored Fit All Body Types"
+},{
+  "type": "image_picker",
+  "id": "image",
+  "label": "Image"
+}
+      ]
+    } 
+  ],
+  "presets": [
+    {
+      "name": "USP section [Home]"
+    }
+  ]
+}
+{% endschema %}

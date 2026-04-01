@@ -1,0 +1,81 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer-group.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "image_XHF6ic": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/logo.png",
+            "image_width": 100,
+            "alignment": "left",
+            "link": "",
+            "text": ""
+          }
+        },
+        "footer-0": {
+          "type": "link_list",
+          "settings": {
+            "heading": "SHOP",
+            "menu": "main-menu"
+          }
+        },
+        "footer-1": {
+          "type": "link_list",
+          "settings": {
+            "heading": "LEGAL",
+            "menu": "footer"
+          }
+        },
+        "footer-2": {
+          "type": "link_list",
+          "settings": {
+            "heading": "ACCOUNT",
+            "menu": "footer-account"
+          }
+        }
+      },
+      "block_order": [
+        "image_XHF6ic",
+        "footer-0",
+        "footer-1",
+        "footer-2"
+      ],
+      "settings": {
+        "show_divider": true,
+        "newsletter_enable": false,
+        "newsletter_heading": "Exclusive benefits",
+        "newsletter_text": "<p>Apply for our free membership to receive exclusive deals, news, and events.</p>",
+        "return_url": "",
+        "enable_follow_on_shop": false,
+        "show_social": false,
+        "social_heading": "",
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "payment_enable": true,
+        "show_policy": false,
+        "copyright_text": "All rights reserved.",
+        "colors_text": "#42474c",
+        "colors_heading": "#6b7177",
+        "colors_link": "#212326",
+        "colors_border": "#d2d5d9",
+        "colors_background": "#f7f7f7",
+        "gradient_background": ""
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

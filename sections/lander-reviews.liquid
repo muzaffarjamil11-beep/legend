@@ -1,0 +1,605 @@
+<style>
+#shopify-section-{{ section.id }} .swiper {
+  width: 100%;
+  height: auto;
+}
+
+#shopify-section-{{ section.id }} .swiper-wrapper {
+  display: flex;
+  align-items: stretch;
+}
+
+#shopify-section-{{ section.id }} .swiper-slide {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  box-sizing: border-box;
+}
+
+#shopify-section-{{ section.id }} #reviewcards .swiper-button-prev {
+  transform: rotate(180deg);
+  background-image: url("https://cdn.shopify.com/s/files/1/1534/4437/files/Vector_21.svg?v=1728237562") !important;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+#shopify-section-{{ section.id }} #reviewcards .swiper-button-next {
+  background-image: url("https://cdn.shopify.com/s/files/1/1534/4437/files/Vector_21.svg?v=1728237562") !important;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+ #shopify-section-{{ section.id }}   #reviewcards {
+padding-top: {{ section.settings.padding_top }}px;
+padding-bottom: {{ section.settings.padding_bottom }}px;
+}
+
+  
+#shopify-section-{{ section.id }} .swiper-pagination_ReviewSlider {
+  position: relative;
+}
+
+#shopify-section-{{ section.id }} .swipecontrols {
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+
+#shopify-section-{{ section.id }} .swiper-pagination {
+  width: max-content!important;
+  bottom: 0!important;
+  height: auto;
+}
+
+#shopify-section-{{ section.id }} .swiper-pagination-bullet-active {
+  opacity: var(--swiper-pagination-bullet-opacity, 1);
+  background: #000000;
+}
+
+#shopify-section-{{ section.id }} #reviewcards .fa-star:before {
+  color: #fb6c83!important;
+}
+
+#shopify-section-{{ section.id }} #reviewcards header {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  line-height: 1;
+}
+
+#shopify-section-{{ section.id }} #reviewcards strong {
+  font-weight: 600;
+}
+
+#shopify-section-{{ section.id }} #reviewcards .fa-star {
+  font-size: 13px;
+}
+
+#shopify-section-{{ section.id }} #reviewcards p {
+  margin: 0px;
+}
+
+#shopify-section-{{ section.id }} #reviewcards .swiper-button-prev {
+  left: 0px!important;
+  height: auto;
+  position: relative;
+  margin: 0;
+  width: 18px;
+  bottom: 3px;
+  display: flex!important;
+}
+
+#shopify-section-{{ section.id }} #reviewcards .swiper-button-next {
+  right: 0px!important;
+  height: auto;
+  width: 18px;
+  position: relative;
+  margin: 0;
+  bottom: -4px;
+  display: flex!important;
+}
+
+#shopify-section-{{ section.id }} #reviewcards {
+  background-color: #ffffff!important;
+}
+
+#shopify-section-{{ section.id }} #reviewcards .swiper-scrollbar {
+  display: none!important;
+}
+
+#shopify-section-{{ section.id }} #reviewcards .swiper-button-next:after {
+  color: black!important;
+  font-size: 21px;
+  opacity: 0;
+}
+
+#shopify-section-{{ section.id }} #reviewcards .swiper-button-prev:after {
+  color: black!important;
+  font-size: 21px;
+  opacity: 0;
+}
+
+#shopify-section-{{ section.id }} #reviewcards  .review_wrap {
+        display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 5px;
+  }
+
+#shopify-section-{{ section.id }} #reviewcards #reviewcard {
+  padding: 20px;
+  background: #f3f3f3!important;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 10px;
+  text-align: left;
+  line-height: 1.6;
+  height: 100%;
+}
+
+#shopify-section-{{ section.id }} #reviewcards #stars {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  margin-bottom: 4px;
+}
+
+#shopify-section-{{ section.id }} #reviewcards #stars .star {
+  width: 16px;
+  height: 16px;
+}
+
+#shopify-section-{{ section.id }} #reviewcards h1, #reviewcards h2, #reviewcards h3, #reviewcards h4 {
+  margin: 0px;
+  font-weight: 700;
+}
+
+#shopify-section-{{ section.id }} #reviewcards .ReviewSlider {
+  margin-top: 30px;
+}
+
+#shopify-section-{{ section.id }} #reviewcards #mainwrapper {
+  position: relative;
+}
+
+#shopify-section-{{ section.id }} #reviewcards .wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  text-align: center;
+}
+
+#shopify-section-{{ section.id }} #reviewcards .swiper-slide {
+  position: relative;
+}
+
+#shopify-section-{{ section.id }} #reviewcards #reviewcard .customer-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+#shopify-section-{{ section.id }} #reviewcards .customer-info .avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #e5e5e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #333;
+  font-size: 14px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+#shopify-section-{{ section.id }} #reviewcards .customer-info .avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+#shopify-section-{{ section.id }} #reviewcards .customer-info .customer-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#shopify-section-{{ section.id }} #reviewcards .customer-info .customer-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: black;
+  line-height: 1;
+  margin: 0;
+}
+
+#shopify-section-{{ section.id }} #reviewcards .customer-info .verified-buyer {
+  font-size: 12px;
+    color: #00a651;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+}
+
+#shopify-section-{{ section.id }} #reviewcards .customer-info .product-info {
+  font-size: 12px;
+  color: #666;
+  margin: 0;
+}
+
+#shopify-section-{{ section.id }} #reviewcards .verified-checkmark {
+  width: 12px;
+  height: 12px;
+}
+
+#shopify-section-{{ section.id }} .page-width {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+@media screen and (max-width:767px){
+
+ #shopify-section-{{ section.id }}  #reviewcards {
+padding-top: {{ section.settings.padding_top_mobile }}px;     
+padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+}
+  
+ #shopify-section-{{ section.id }}  #reviewcards .swiper-button-prev {
+    left: 0px!important;
+    height: auto;
+    position: relative;
+    margin: 0;
+    width: 18px;
+    bottom: 5px;
+    display: flex!important;
+  }
+  
+ #shopify-section-{{ section.id }}  #reviewcards .swiper-button-next {
+    right: 0px!important;
+    height: auto;
+    width: 18px;
+    position: relative;
+    margin: 0;
+    bottom: -4px;
+    display: flex!important;
+  }
+  
+#shopify-section-{{ section.id }}   #reviewcards {
+    overflow: hidden;
+  }
+
+#shopify-section-{{ section.id }}   #reviewcards .ReviewSlider {
+    margin-top: 15px;
+    overflow: visible;
+  }
+  
+ #shopify-section-{{ section.id }}  #reviewcards .swiper-button-next:after {
+    color: black !important;
+    font-size: 24px;
+  }
+
+#shopify-section-{{ section.id }}   #reviewcards .swiper-button-prev:after {
+    color: black !important;
+    font-size: 24px;
+  }
+}
+</style>
+
+<section id="reviewcards" class="section">
+  <div class="page-width">
+    <div class="wrap">
+      <p>{{ section.settings.review_count_text }}</p>
+      <h1>{{ section.settings.section_title }}</h1>
+    </div>
+
+    <div id="mainwrapper">
+      <div class="swiper ReviewSlider ReviewSlider-demo-{{ section.id }}">
+        <div class="swiper-wrapper">
+          
+          {% for block in section.blocks %}
+            <div class="swiper-slide" {{ block.shopify_attributes }}>
+              <div id="reviewcard">
+                <header>
+                  <div class="date"><p>{{ block.settings.review_date }}</p></div>
+                  <div id="stars">
+                    {% for i in (1..5) %}
+                      {% if i <= block.settings.star_rating %}
+                        <svg class="star" width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B">
+                          <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                        </svg>
+                      {% else %}
+                        <svg class="star" width="16" height="16" viewBox="0 0 24 24" fill="#E5E7EB">
+                          <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                        </svg>
+                      {% endif %}
+                    {% endfor %}
+                  </div>  
+                </header>
+                <p>{{ block.settings.review_text }}</p>
+                <div class="customer-info">
+                  <div class="avatar">
+                    {% if block.settings.customer_avatar != blank %}
+                      <img src="{{ block.settings.customer_avatar | image_url: width: 64 }}" alt="{{ block.settings.customer_name }}" loading="lazy">
+                    {% else %}
+                      {{ block.settings.customer_initials }}
+                    {% endif %}
+                  </div>
+                  <div class="customer-details">
+                    <p class="customer-name">{{ block.settings.customer_name }}</p>
+                    <div class="review_wrap">
+                      {% if block.settings.show_verified_buyer %}
+                        <p class="verified-buyer">
+  <svg width="14" height="15" viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.25003 10.3826L2.81753 7.9501L1.9892 8.7726L5.25003 12.0334L12.25 5.03344L11.4275 4.21094L5.25003 10.3826Z" fill="#00A651"/>
+</svg>
+
+                          {{ block.settings.verified_text }}
+                        </p>
+                      {% endif %}
+                      {% if block.settings.product_info != blank %}
+                        <p class="product-info">{{ block.settings.product_info }}</p>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+
+        </div>
+      </div>
+
+      <div class="swipecontrols">
+        <div class="swiper-button-prev swiper-button-prev_ReviewSlider swiper-button-prev_ReviewSlider-demo-{{ section.id }}"></div>
+        <div class="swiper-pagination swiper-pagination_ReviewSlider swiper-pagination_ReviewSlider-demo-{{ section.id }}"></div>
+        <div class="swiper-button-next swiper-button-next_ReviewSlider swiper-button-next_ReviewSlider-demo-{{ section.id }}"></div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<script>
+var swiperLander = new Swiper(".ReviewSlider-demo-{{ section.id }}", {
+  slidesPerView: 3,
+  spaceBetween: 20,
+  autoplay: {
+    delay: 7500,
+    disableOnInteraction: false,
+  },
+  breakpoints: {
+    1: {
+      centeredSlides: true,
+      slidesPerView: 1.15,
+      spaceBetween: 10,
+    },
+    767: {
+      slidesPerView: 2,
+    },
+    1000: {
+      slidesPerView: 3,
+    },
+  },
+  pagination: {
+    el: ".swiper-pagination_ReviewSlider-demo-{{ section.id }}",
+  },
+  navigation: {
+    nextEl: ".swiper-button-next_ReviewSlider-demo-{{ section.id }}",
+    prevEl: ".swiper-button-prev_ReviewSlider-demo-{{ section.id }}",
+  },
+  scrollbar: {
+    el: '.swiper-scrollbarsss-demo-{{ section.id }}',
+    draggable: true,
+  },
+});
+</script>
+
+{% schema %}
+{
+  "name": "Customer Reviews",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Content"
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "What Our Customers Say"
+    },
+    {
+      "type": "text",
+      "id": "review_count_text",
+      "label": "Review Count Text",
+      "default": "Based on 2,847 reviews"
+    },
+
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding top (Mobile)",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding bottom (Mobile)",
+      "default": 100
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Customer Review",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Review Content"
+        },
+        {
+          "type": "text",
+          "id": "review_date",
+          "label": "Review Date",
+          "default": "7 Aug 2024"
+        },
+        {
+          "type": "range",
+          "id": "star_rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Star Rating",
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Review Text",
+          "default": "Amazing quality and fit! The fabric feels premium and the cut is perfect."
+        },
+        {
+          "type": "header",
+          "content": "Customer Information"
+        },
+        {
+          "type": "text",
+          "id": "customer_name",
+          "label": "Customer Name",
+          "default": "John Doe"
+        },
+        {
+          "type": "image_picker",
+          "id": "customer_avatar",
+          "label": "Customer Avatar Image",
+          "info": "Upload a customer profile image. If no image is uploaded, initials will be shown instead."
+        },
+        {
+          "type": "text",
+          "id": "customer_initials",
+          "label": "Customer Initials (Fallback)",
+          "default": "JD",
+          "info": "2-3 characters shown if no avatar image is uploaded"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_verified_buyer",
+          "label": "Show verified buyer badge",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "verified_text",
+          "label": "Verified text",
+          "default": "Verified Buyer"
+        },
+        {
+          "type": "text",
+          "id": "product_info",
+          "label": "Product Information",
+          "default": "Athletic Fit Black",
+          "info": "Optional product variant info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Customer Reviews",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "review_date": "7 Aug 2024",
+            "star_rating": 5,
+            "review_text": "Although the wait time at this dentist's office was longer than anticipated, the exceptional quality of care more than compensated for it. The staff exhibited friendliness, expertise, and ensured my comfort throughout the entire visit.",
+            "customer_name": "Jake Robinson",
+            "customer_initials": "JR",
+            "product_info": "Athletic Fit Black"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "review_date": "15 Jul 2024",
+            "star_rating": 5,
+            "review_text": "Amazing quality and fit! The fabric feels premium and the cut is perfect. Definitely ordering more colors. Customer service was also very responsive when I had questions about sizing.",
+            "customer_name": "Sarah Mitchell",
+            "customer_initials": "SM",
+            "product_info": "Slim Fit Navy"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "review_date": "22 Jun 2024",
+            "star_rating": 5,
+            "review_text": "Fast shipping and excellent product! The material is durable and comfortable for all-day wear. This is my third purchase and won't be my last.",
+            "customer_name": "Mike Wilson",
+            "customer_initials": "MW",
+            "product_info": "Regular Fit White"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "review_date": "10 May 2024",
+            "star_rating": 5,
+            "review_text": "Love the style and comfort! Perfect for both casual and business settings. The attention to detail in the stitching is impressive.",
+            "customer_name": "Emma Johnson",
+            "customer_initials": "EJ",
+            "product_info": "Slim Fit Grey"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

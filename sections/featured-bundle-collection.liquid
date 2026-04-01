@@ -1,0 +1,417 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --section-padding-top: {{ section.settings.padding_top }}px;
+    --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --image-position: {{ section.settings.image_position }};
+  }
+{%- endstyle -%}
+
+<link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>{{ 'component-price.css' | asset_url | stylesheet_tag }}</noscript>
+
+{{ 'component-product-grid.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+
+{{ 'section-featured-bundle-collection.css' | asset_url | stylesheet_tag }}
+
+{%- liquid 
+  assign bundle_collection = product.metafields.bundle.collection.value
+  
+  assign button_text = section.settings.button_add_text | default: 'Add'
+  assign button_added_text = section.settings.button_added_text | default: 'Added'
+  assign limit_text = section.settings.limit_text | default: 'Your bundle needs number more item(s).'
+  assign add_cart_text = section.settings.add_cart_text | default: 'Add to cart'
+  assign loading_text = section.settings.add_cart_loading_text | default: 'Processing...'
+
+  if bundle_collection.limit == 0
+    assign limit_text = section.settings.no_limit_text | default: 'You have selected number item(s).'
+  endif
+-%}
+
+<script>
+  const bundleCollectionString = {
+    addText: "{{ button_text }}",
+    addedText: "{{ button_added_text }}",
+    limitText: "{{ limit_text }}",
+    addCartText: "{{ add_cart_text }}",
+    loadingText: "{{ loading_text }}"
+  }
+</script>
+
+<div class="section--padding{% if section.settings.show_divider %} section--divider{% endif %}">
+  <div class="page-width">
+    <bundle-collection 
+        class="bundle-collection is-hidden" 
+        data-handle="{{ product.title | handleize }}"
+        data-limit="{{ bundle_collection.limit }}"
+        data-symbol="{{ cart.currency.symbol }}"
+      >
+      <div class="title-wrapper {{ section.settings.heading_alignment }}">
+        {%- if bundle_collection.heading != blank -%}
+          <h2 class="title {{ section.settings.heading_size }}">{{ bundle_collection.heading }}</h2>
+        {%- endif -%}
+        
+        {%- if bundle_collection.sizes.value.size > 0 -%}
+          <div class="bundle-sizes">
+            <h3 class="bundle-sizes__heading">Select your size</h3>
+            <div class="bundle-sizes__row">
+              {%- assign first_availiable_size = bundle_collection.sizes.value.first -%}
+                
+              {%- for size in bundle_collection.sizes.value -%}
+                <button 
+                  type="button" 
+                  class="button button--secondary button--small button-bundle-size" 
+                  data-size="{{ size | downcase }}"
+                >
+                  {{ size }}
+                </button>
+              {%- endfor -%}
+            </div>
+            <div class="bundle-sizes__error hidden">{{ section.settings.size_error_text | default: 'Please select your size.' }}</div>
+          </div>
+        {%- endif -%}
+      </div>
+      
+      <ul class="product-grid grid{% if section.settings.columns_mobile == '1' %} grid--1-col-mobile{% endif %} grid--2-col grid--3-col-tablet grid--4-col-desktop"
+        role="list">
+        {%- for product in bundle_collection.products.value -%}
+          {%- liquid
+            assign current_variant = card_product.selected_or_first_available_variant
+          
+            assign current_size_option = first_availiable_size | handleize
+          
+            for variant in product.variants
+             for option in variant.options
+               assign current_option = option | handleize
+             
+               if current_option == current_size_option
+                 assign current_variant = variant
+               endif
+             endfor
+            endfor
+          -%}
+        
+          <li class="grid__item bundle-collection__product{% unless current_variant.available %} hidden{% endunless %}">
+            {% render 'card-product-bundle',
+              card_product: product,
+              card_collection: section.settings.collection,
+              media_size: section.settings.image_ratio,
+              show_secondary_image: section.settings.show_secondary_image,
+              show_quick_buy: false,
+              show_vendor: section.settings.show_vendor,
+              show_rating: section.settings.show_rating,
+              enable_quick_view: false,
+              enable_color_swatches: false,
+              enable_countdown: false,
+              enable_image_fill: section.settings.enable_image_fill,
+              button_text: button_text,
+              current_variant: current_variant
+            %}
+          </li>
+        {%- else -%}
+          {%- for i in (1..4) -%}
+            <li class="grid__item">
+              {% render 'card-product-placeholder', media_size: section.settings.image_ratio %}
+            </li>
+          {%- endfor -%}
+        {%- endfor -%}
+      </ul>
+
+      <div class="bundle-collection__popup">
+        <div class="bundle-collection__popup-header">
+          <div class="bundle-collection__limit-text">{{ section.settings.limit_text | default: 'Your bundle needs number more item(s).' }}</div>
+          <button type="button" class="bundle-collection__popup-view">
+            <span class="text">Selected products</span>
+            <span class="icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 64 64"><path d="M58.89 13.54A1 1 0 0 0 58 13H6a1 1 0 0 0-.89.54 1 1 0 0 0 .08 1.05l26 36a1 1 0 0 0 1.62 0l26-36a1 1 0 0 0 .08-1.05z" fill="currentColor"></path></svg>
+            </span>
+          </button>
+        </div>
+        <div class="bundle-collection__products"></div>
+        <div class="bundle-collection__info">
+          <div class="bundle-collection__price">
+            <span class="bundle-collection__price-label">Total:</span>
+            <span class="bundle-collection__price-compare">{{- 0 | money -}}</span>
+            <span class="bundle-collection__price-sale">{{- 0 | money -}}</span>
+          </div>
+          <div class="bundle-collection__buttons">
+            <button type="button" class="button bundle-collection__add-cart" disabled>{{ add_cart_text }}</button>
+          </div>
+        </div>
+      </div>
+    </bundle-collection>
+  </div>
+</div>
+
+<script src="{{ 'bundle-collection.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Bundle collection",
+  "tag": "section",
+  "class": "section",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_divider",
+      "default": false,
+      "label": "t:sections.all.show_divider.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.heading.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__1.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h0",
+          "label": "t:sections.all.heading_size.options__3.label"
+        }
+      ],
+      "default": "h1",
+      "label": "t:sections.all.heading_size.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "t:sections.all.heading_alignment.label",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.all.heading_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.all.heading_alignment.options__2.label"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.all.heading_alignment.options__3.label"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.mobile_layout.header.content"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:sections.all.mobile_layout.columns_mobile.options__1.label"
+        },
+        {
+          "value": "2",
+          "label": "t:sections.all.mobile_layout.columns_mobile.options__2.label"
+        }
+      ],
+      "default": "2",
+      "label": "t:sections.all.mobile_layout.columns_mobile.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.product_card.header.content"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:sections.all.card_image_ratio.options__1.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.all.card_image_ratio.options__2.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.all.card_image_ratio.options__3.label"
+        },
+        {
+          "value": "landscape",
+          "label": "t:sections.all.card_image_ratio.options__4.label"
+        },
+        {
+          "value": "wide",
+          "label": "t:sections.all.card_image_ratio.options__5.label"
+        }
+      ],
+      "default": "adapt",
+      "label": "t:sections.all.card_image_ratio.label"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "options": [
+        {
+          "value": "20% 0",
+          "label": "t:sections.all.image_position.options__1.label"
+        },
+        {
+          "value": "top center",
+          "label": "t:sections.all.image_position.options__2.label"
+        },
+        {
+          "value": "80% 0",
+          "label": "t:sections.all.image_position.options__3.label"
+        },
+        {
+          "value": "20% 50%",
+          "label": "t:sections.all.image_position.options__4.label"
+        },
+        {
+          "value": "center center",
+          "label": "t:sections.all.image_position.options__5.label"
+        },
+        {
+          "value": "80% 50%",
+          "label": "t:sections.all.image_position.options__6.label"
+        },
+        {
+          "value": "20% 100%",
+          "label": "t:sections.all.image_position.options__7.label"
+        },
+        {
+          "value": "bottom center",
+          "label": "t:sections.all.image_position.options__8.label"
+        },
+        {
+          "value": "80% 100%",
+          "label": "t:sections.all.image_position.options__9.label"
+        }
+      ],
+      "default": "center center",
+      "label": "t:sections.all.image_position.label",
+      "info": "t:sections.all.image_position.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_image_fill",
+      "default": true,
+      "label": "t:sections.all.product_card.enable_image_fill.label",
+      "info": "t:sections.all.product_card.enable_image_fill.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "default": false,
+      "label": "t:sections.all.product_card.show_secondary_image.label"
+    },
+    {
+      "type": "range",
+      "id": "secondary_image_max",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "label": "Maxium images on hover",
+      "default": 1
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "default": false,
+      "label": "t:sections.all.product_card.show_vendor.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "default": false,
+      "label": "t:sections.all.product_card.show_rating.label",
+      "info": "t:sections.all.product_card.show_rating.info"
+    },
+    {
+      "type": "header",
+      "content": "Texts"
+    },
+    {
+      "type": "text",
+      "id": "button_add_text",
+      "label": "Add button",
+      "default": "Add"
+    },
+    {
+      "type": "text",
+      "id": "button_added_text",
+      "label": "Added button",
+      "default": "Added"
+    },
+    {
+      "type": "text",
+      "id": "no_limit_text",
+      "label": "No limit",
+      "default": "You have selected number item(s).",
+      "info": "Note: please add number keyword to set the product count dynamically."
+    },
+    {
+      "type": "text",
+      "id": "limit_text",
+      "label": "Limit",
+      "default": "Your bundle needs number more item(s).",
+      "info": "Note: please add number keyword to set the limit dynamically."
+    },
+    {
+      "type": "text",
+      "id": "add_cart_text",
+      "label": "Add cart button",
+      "default": "Add to cart"
+    },
+    {
+      "type": "text",
+      "id": "add_cart_loading_text",
+      "label": "Add cart button loading",
+      "default": "Processing..."
+    },
+    {
+      "type": "text",
+      "id": "size_error_text",
+      "label": "Size error",
+      "default": "Please select your size."
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.header.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "t:sections.all.padding.padding_top.unit",
+      "label": "t:sections.all.padding.padding_top.label",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "t:sections.all.padding.padding_bottom.unit",
+      "label": "t:sections.all.padding.padding_bottom.label",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bundle collection"
+    }
+  ],
+  "templates": ["product"]
+}
+{% endschema %}

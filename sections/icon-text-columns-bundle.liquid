@@ -1,0 +1,171 @@
+{%- liquid
+  assign show_section = true
+  assign icon_text_blocks = product.metafields.content.icons_with_text.value
+
+  if icon_text_blocks.count == 0 and section.blocks.size == 0
+    assign show_section = false
+  endif
+-%}
+
+{%- if show_section -%}
+  <style>
+    #shopify-section-{{ section.id }} {
+      --section-padding-top: {{ section.settings.padding_top_mobile }}px;
+      --section-padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+      
+      --color-background: {{ section.settings.color_background_mobile.red }}, {{ section.settings.color_background_mobile.green }}, {{ section.settings.color_background_mobile.blue }};
+      --color-foreground: {{ section.settings.color_text_mobile.red }}, {{ section.settings.color_text_mobile.green }}, {{ section.settings.color_text_mobile.blue }};
+    }
+  
+    @media (min-width: 750px) {
+      #shopify-section-{{ section.id }} {
+        --section-padding-top: {{ section.settings.padding_top_desktop }}px;
+        --section-padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+  
+        --color-background: {{ section.settings.color_background_desktop.red }}, {{ section.settings.color_background_desktop.green }}, {{ section.settings.color_background_desktop.blue }};
+        --color-foreground: {{ section.settings.color_text_desktop.red }}, {{ section.settings.color_text_desktop.green }}, {{ section.settings.color_text_desktop.blue }};
+      }
+    }
+  </style>
+  
+  {{ 'section-bundle-icon-text.css' | asset_url | stylesheet_tag }}
+
+  <div class="bundle-icon-text">
+    <div class="page-width">
+      <div class="bundle-icon-text__list">
+        {%- if icon_text_blocks.count > 0 -%}
+          {%- for block in icon_text_blocks -%}
+            <div class="bundle-icon-text__item">
+              {%- if block.image != blank -%}
+                <img src="{{ block.image | image_url: width: 64 }}" width="32" height="32">
+              {%- endif -%}
+              <span>{{ block.text }}</span>
+            </div>
+          {%- endfor -%}
+        {%- elsif section.blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            <div class="bundle-icon-text__item">
+              {%- if block.settings.image != blank -%}
+                <img src="{{ block.settings.image | image_url: width: 64 }}" width="32" height="32">
+              {%- endif -%}
+              <span>{{ block.settings.text }}</span>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Icon & text - Bundle",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Colors (Desktop)"
+    },
+    {
+      "type": "color",
+      "id": "color_background_desktop",
+      "label": "Background",
+      "default": "#F6F6F6"
+    },
+    {
+      "type": "color",
+      "id": "color_text_desktop",
+      "label": "Text",
+      "default": "#1A1B18"
+    },
+    {
+      "type": "header",
+      "content": "Colors (Mobile)"
+    },
+    {
+      "type": "color",
+      "id": "color_background_mobile",
+      "label": "Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "color_text_mobile",
+      "label": "Text",
+      "default": "#1A1B18"
+    },
+    {
+      "type": "header",
+      "content": "Section padding (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "t:sections.all.padding.padding_top.unit",
+      "label": "t:sections.all.padding.padding_top.label",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "t:sections.all.padding.padding_bottom.unit",
+      "label": "t:sections.all.padding.padding_bottom.label",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Section padding (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "t:sections.all.padding.padding_top.unit",
+      "label": "t:sections.all.padding.padding_top.label",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "t:sections.all.padding.padding_bottom.unit",
+      "label": "t:sections.all.padding.padding_bottom.label",
+      "default": 24
+    }
+  ],
+  "blocks": [
+    {
+      "type": "block",
+      "name": "Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Icon & text - Bundle"
+    }
+  ]
+}
+{% endschema %}

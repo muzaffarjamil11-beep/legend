@@ -1,0 +1,48 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "product.json",
+  "context": {
+    "market": "us"
+  },
+  "sections": {
+    "main": {
+      "settings": {},
+      "blocks": {
+        "text_LrgcE": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "limit_margin": true,
+            "icon": "flag_american",
+            "text": "2-3 Days Express Shipping to the USA",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "kudosi_ali_reviews_widget_star_rating_aB9UrN",
+        "title",
+        "price",
+        "swatch_king_product_swatch_block_hMdHXa",
+        "multibuy_KtJ4kk",
+        "variant_picker",
+        "usps_n4DAwJ",
+        "text_LrgcE",
+        "buy_buttons",
+        "payment_icons_Qhamjr",
+        "collapsible_tab-0",
+        "collapsible_tab_hKE3xA",
+        "sticky_cart",
+        "complementary_BXgDTD"
+      ]
+    }
+  }
+}

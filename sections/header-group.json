@@ -1,0 +1,494 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header-group.name",
+  "type": "header",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement_pmaPYf": {
+          "type": "announcement",
+          "settings": {
+            "text": "",
+            "text_on_mobile": "",
+            "text_size": 12,
+            "link": "https://www.legendlondon.co/pages/categories-selection"
+          }
+        },
+        "announcement-bar-0": {
+          "type": "announcement",
+          "settings": {
+            "text": "500,000+ Happy Customers",
+            "text_on_mobile": "500,000+ Happy Customers",
+            "text_size": 12,
+            "link": "#"
+          }
+        },
+        "announcement_WBLWme": {
+          "type": "announcement",
+          "disabled": true,
+          "settings": {
+            "text": "BLACK FRIDAY 50% OFF & FREE MYSTERY GIFT",
+            "text_on_mobile": "BLACK FRIDAY 50% OFF & FREE MYSTERY GIFT",
+            "text_size": 12,
+            "link": "#"
+          }
+        },
+        "announcement_4nczVP": {
+          "type": "announcement",
+          "disabled": true,
+          "settings": {
+            "text": "FREE UK SHIPPING ON ORDERS OVER £35",
+            "text_on_mobile": "FREE UK SHIPPING ON ORDERS OVER £35",
+            "text_size": 12,
+            "link": "#"
+          }
+        }
+      },
+      "block_order": [
+        "announcement_pmaPYf",
+        "announcement-bar-0",
+        "announcement_WBLWme",
+        "announcement_4nczVP"
+      ],
+      "disabled": true,
+      "settings": {
+        "only_homepage": false,
+        "layout": "marquee",
+        "mobile_layout": "marquee",
+        "autorotate": true,
+        "autorotate_speed": 5,
+        "show_navigation": true,
+        "direction": "left",
+        "speed": 1.6,
+        "colors_text": "#ffffff",
+        "colors_background": "#000000",
+        "gradient_background": "",
+        "padding_top": 6,
+        "padding_bottom": 6
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "mega_menu_kP6DxA": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_title": "men",
+            "narrow": false,
+            "show_menu_image": false,
+            "promo_image_ratio_1": "square",
+            "promo_image_position_1": "center center",
+            "promo_heading_1": "",
+            "promo_text_1": "",
+            "promo_overlay_content_1": true,
+            "promo_link_1": "https://www.legendlondon.co/collections/bundles/products/muscle-fit-bundle",
+            "promo_image_2": "shopify://shop_images/shoe_header_4_1.jpg",
+            "promo_image_ratio_2": "adapt",
+            "promo_image_position_2": "center center",
+            "promo_heading_2": "NEW IN: FOOTWEAR",
+            "promo_text_2": "",
+            "promo_overlay_content_2": true,
+            "promo_link_2": "shopify://collections/footwear-1"
+          }
+        },
+        "mega_menu_qEkgmm": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_title": "women",
+            "narrow": false,
+            "show_menu_image": false,
+            "promo_image_ratio_1": "adapt",
+            "promo_image_position_1": "center center",
+            "promo_heading_1": "",
+            "promo_text_1": "",
+            "promo_overlay_content_1": true,
+            "promo_link_1": "shopify://collections/mens-best-sellers",
+            "promo_image_ratio_2": "adapt",
+            "promo_image_position_2": "center center",
+            "promo_heading_2": "",
+            "promo_text_2": "",
+            "promo_overlay_content_2": true,
+            "promo_link_2": "shopify://collections/mens-new-in"
+          }
+        },
+        "new_menu_KLy6kr": {
+          "type": "new-menu",
+          "settings": {
+            "menu": "new-mobile-menu"
+          }
+        },
+        "navlink_BCCprr": {
+          "type": "navlink",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/nav_menu.jpg",
+            "collection": "footwear-1",
+            "customurl": "",
+            "text": "Footwear Sale"
+          }
+        },
+        "navlink_XFD7TM": {
+          "type": "navlink",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/jeans_nav.jpg",
+            "collection": "mens-jeans",
+            "customurl": "",
+            "text": "All Jeans"
+          }
+        },
+        "navlink_hXba4d": {
+          "type": "navlink",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/trousers_nav_1.jpg",
+            "collection": "trousers",
+            "customurl": "",
+            "text": "Trousers"
+          }
+        },
+        "navlink_nEeLwG": {
+          "type": "navlink",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/22.jpg",
+            "collection": "",
+            "customurl": "shopify://collections/mens-best-sellers",
+            "text": "Back In Stock"
+          }
+        },
+        "navlink_JLyMQy": {
+          "type": "navlink",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/legend-london-knitwear-knit-sweater-grey-marl-35520847052997_1.jpg",
+            "collection": "polos-and-knits",
+            "customurl": "",
+            "text": "Knitwear"
+          }
+        },
+        "navlink_CpjCT9": {
+          "type": "navlink",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/best_seller_nav.jpg",
+            "collection": "mens-jeans",
+            "customurl": "",
+            "text": "Carpenters"
+          }
+        },
+        "navlink_Uk8fJP": {
+          "type": "navlink",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/overshirt_nav.jpg",
+            "collection": "activewear",
+            "customurl": "shopify://collections/jackets",
+            "text": "OVERSHIRTS"
+          }
+        },
+        "navlink_98tKUt": {
+          "type": "navlink",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/t-shirt_nav.jpg",
+            "collection": "tshirt",
+            "customurl": "",
+            "text": "T-SHIRTS"
+          }
+        },
+        "navlink_z7ddnz": {
+          "type": "navlink",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/legend-london-shirt-textured-shirt-off-white-1173973434.jpg",
+            "collection": "new-arrivals-25",
+            "customurl": "https://www.legendlondon.co/collections/new-arrivals-25",
+            "text": "SUMMER 25'"
+          }
+        },
+        "navlink_m3naQA": {
+          "type": "navlink",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/tracksuit_nav.jpg",
+            "collection": "",
+            "customurl": "https://www.legendlondon.co/collections/tracksuits",
+            "text": "Tracksuits"
+          }
+        },
+        "navlink_rppEhC": {
+          "type": "navlink",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/shorts_nav.jpg",
+            "collection": "mens-shorts",
+            "customurl": "",
+            "text": "Shorts"
+          }
+        },
+        "navlink_cCkGnb": {
+          "type": "navlink",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/cargos.jpg",
+            "collection": "cargo-pants",
+            "customurl": "",
+            "text": ""
+          }
+        },
+        "navlink_Jq7kBE": {
+          "type": "navlink",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/legend-london-activewear-legend-active-zip-top-military-khaki-72418903458171.jpg",
+            "collection": "activewear",
+            "customurl": "",
+            "text": ""
+          }
+        },
+        "navlink_aQzr4V": {
+          "type": "navlink",
+          "disabled": true,
+          "settings": {
+            "collection": "mega-sale-all-products-20-or-less",
+            "customurl": "https://www.legendlondon.co/collections/bundles/products/muscle-fit-bundle",
+            "text": "Hoodies & Joggers"
+          }
+        }
+      },
+      "block_order": [
+        "mega_menu_kP6DxA",
+        "mega_menu_qEkgmm",
+        "new_menu_KLy6kr",
+        "navlink_BCCprr",
+        "navlink_XFD7TM",
+        "navlink_hXba4d",
+        "navlink_nEeLwG",
+        "navlink_JLyMQy",
+        "navlink_CpjCT9",
+        "navlink_Uk8fJP",
+        "navlink_98tKUt",
+        "navlink_z7ddnz",
+        "navlink_m3naQA",
+        "navlink_rppEhC",
+        "navlink_cCkGnb",
+        "navlink_Jq7kBE",
+        "navlink_aQzr4V"
+      ],
+      "settings": {
+        "mobilemenu": "",
+        "logo": "shopify://shop_images/logo.png",
+        "mobile_logo": "shopify://shop_images/logo.png",
+        "logo_height": 22,
+        "mobile_logo_height": 34,
+        "logo_position": "middle-left",
+        "menu": "man-menu-live",
+        "menu_mobile": "mobile-menu-new",
+        "enable_dropdown_menu": true,
+        "show_line_separator": true,
+        "uppercase_menu_items": true,
+        "cart_icon": "cart",
+        "icon_weight": "1.7",
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "enable_sticky_header": true,
+        "show_sticky_header_scroll_up": false,
+        "transparent_logo": "shopify://shop_images/Legend_Logo_876d6ec3-9e51-4e2c-9afc-e1bf9dd5f1d9.png",
+        "mobile_transparent_logo": "shopify://shop_images/Legend_Logo_876d6ec3-9e51-4e2c-9afc-e1bf9dd5f1d9.png",
+        "enable_transparent_header": false,
+        "enable_transparent_header_collection": false,
+        "enable_transparent_header_custom": "",
+        "show_transparent_header_border": false,
+        "transparent_text_color": "#ffffff",
+        "enable_highlight": false,
+        "highlight_labels": "",
+        "highlight_style": "marker",
+        "mobile_logo_position": "center",
+        "colors_text": "#000000",
+        "colors_border": "#000000",
+        "colors_background": "#ffffff",
+        "gradient_background": "",
+        "colors_highlight": "#bbff00",
+        "padding_top": 6,
+        "padding_bottom": 6
+      }
+    },
+    "stylesheet_navigation_swatches_mKGPLj": {
+      "type": "stylesheet_navigation_swatches",
+      "blocks": {
+        "category_jzadeE": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/coupon.svg",
+            "text": "Holiday Sale",
+            "customlink": "",
+            "customurl": "https://www.legendlondon.co/pages/categories-selection",
+            "collection": ""
+          }
+        },
+        "category_EWr3Ax": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/box-2.png",
+            "text": "Bestsellers",
+            "customlink": "",
+            "customurl": "",
+            "collection": "black-friday-2025"
+          }
+        },
+        "category_JanVPW": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/new-arrivals.svg",
+            "text": "New in",
+            "customlink": "",
+            "customurl": "",
+            "collection": "fw25"
+          }
+        },
+        "category_FkFy7e": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/jeans_326f6095-25d1-49bc-b17f-5b2dbc2c6f66.png",
+            "text": "Jeans",
+            "customlink": "",
+            "customurl": "",
+            "collection": "mens-jeans"
+          }
+        },
+        "category_3wgADX": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/pants.png",
+            "text": "Trousers",
+            "customlink": "",
+            "customurl": "",
+            "collection": "trousers"
+          }
+        },
+        "category_pC3kCN": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/cloth.png",
+            "text": "Overshirts",
+            "customlink": "",
+            "customurl": "",
+            "collection": "jackets"
+          }
+        },
+        "category_FrrniC": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/tshirt-2.png",
+            "text": "T-Shirts",
+            "customlink": "",
+            "customurl": "",
+            "collection": "tshirt"
+          }
+        },
+        "category_J3tjib": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/shoe.png",
+            "text": "Footwear",
+            "customlink": "",
+            "customurl": "",
+            "collection": "footwear"
+          }
+        },
+        "category_rMVY6N": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/80-percent_10770760.png",
+            "text": "Clearance",
+            "customlink": "",
+            "customurl": "https://www.legendlondon.co/collections/mega-sale-all-products-20-or-less",
+            "collection": ""
+          }
+        },
+        "category_BhLY9b": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/polo.png",
+            "text": "Knitwear",
+            "customlink": "",
+            "customurl": "",
+            "collection": "polos-and-knits"
+          }
+        },
+        "category_iiAAND": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/tracksuit.png",
+            "text": "Tracksuits",
+            "customlink": "",
+            "customurl": "",
+            "collection": "everyday"
+          }
+        },
+        "category_UVzxQa": {
+          "type": "category",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/shorts_b3568404-f651-4941-ad7b-0f9a90cf0047.png",
+            "text": "Shorts",
+            "customlink": "",
+            "customurl": "",
+            "collection": "mens-shorts"
+          }
+        }
+      },
+      "block_order": [
+        "category_jzadeE",
+        "category_EWr3Ax",
+        "category_JanVPW",
+        "category_FkFy7e",
+        "category_3wgADX",
+        "category_pC3kCN",
+        "category_FrrniC",
+        "category_J3tjib",
+        "category_rMVY6N",
+        "category_BhLY9b",
+        "category_iiAAND",
+        "category_UVzxQa"
+      ],
+      "name": "Navigation Swatches",
+      "settings": {
+        "padding_top": 15,
+        "padding_bottom": 15,
+        "padding_horizontal": 10,
+        "background_color": "#ffffff",
+        "item_width": 100,
+        "icon_height": 50,
+        "spacing_below_icon": 5,
+        "text_size": 14,
+        "text_weight": "500",
+        "text_color": "#333333",
+        "space_between": 20,
+        "show_scrollbar": true,
+        "scrollbar_height": 4,
+        "scrollbar_color": "#e0e0e0",
+        "scrollbar_drag_color": "#333333",
+        "mobile_item_width": 80,
+        "mobile_icon_height": 40,
+        "mobile_text_size": 12,
+        "mobile_space_between": 10
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header",
+    "stylesheet_navigation_swatches_mKGPLj"
+  ]
+}

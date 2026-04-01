@@ -1,0 +1,284 @@
+{%- liquid
+  assign show_section = true
+  assign section_blocks = section.blocks
+  assign section_blocks_size = section_blocks.size
+  
+  assign metaobject_section = product.metafields.testimonials.review.value
+  assign metaobject_section_blocks = metaobject_section.blocks.value
+
+  if metaobject_section_blocks.count > 0
+    assign section_blocks = metaobject_section_blocks
+    assign section_blocks_size = metaobject_section_blocks.count
+  endif
+
+  if metaobject_section == blank and section.blocks.size == 0
+    assign show_section = false
+  endif
+-%}
+
+{%- if show_section -%}
+  <style>
+    #shopify-section-{{ section.id }} {
+      --section-padding-top: {{ section.settings.padding_top | times: 0.6 }}px;
+      --section-padding-bottom: {{ section.settings.padding_bottom | times: 0.6 }}px;
+      
+      --color-background: {{ section.settings.color_background.red }}, {{ section.settings.color_background.green }}, {{ section.settings.color_background.blue }};
+      --color-secondary-background: {{ section.settings.color_secondary_background.red }}, {{ section.settings.color_secondary_background.green }}, {{ section.settings.color_secondary_background.blue }};
+      --color-foreground: {{ section.settings.color_text.red }}, {{ section.settings.color_text.green }}, {{ section.settings.color_text.blue }};
+      --color-heading: {{ section.settings.color_heading.red }}, {{ section.settings.color_heading.green }}, {{ section.settings.color_heading.blue }};
+      --color-stars: {{ section.settings.color_stars.red }}, {{ section.settings.color_stars.green }}, {{ section.settings.color_stars.blue }};
+      --color-stars-testimonials: {{ section.settings.color_stars_testimonials.red }}, {{ section.settings.color_stars_testimonials.green }}, {{ section.settings.color_stars_testimonials.blue }};
+    }
+  
+    @media (min-width: 750px) {
+      #shopify-section-{{ section.id }} {
+        --section-padding-top: {{ section.settings.padding_top }}px;
+        --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+  
+    {%- if section_blocks_size > 1 -%}
+      @media (max-width: 749px) {
+        #testimonial__slider-{{ section.id }}:after {
+          content: 'flickity';
+          display: none;
+        }
+      }
+    {%- endif -%}
+  
+    {%- if section_blocks_size > 2 -%}
+      @media (min-width: 750px) and (max-width: 989px) {
+        #testimonial__slider-{{ section.id }}:after {
+          content: 'flickity';
+          display: none;
+        }
+      }
+    {%- endif -%}
+  
+    {%- if section_blocks_size > 3 -%}
+      @media (min-width: 990px) {
+        #testimonial__slider-{{ section.id }}:after {
+          content: 'flickity';
+          display: none;
+        }
+      }
+    {%- endif -%}
+  </style>
+  
+  {{ 'section-testimonial-slider.css' | asset_url | stylesheet_tag }}
+  
+  <div class="testimonial__slider-wrapper">
+    <div class="page-width">
+      {%- if section.settings.heading != blank or section.settings.review_text != blank -%}
+        <div class="title-wrapper center">
+          {%- if section.settings.review_text != blank -%}
+            <div class="testimonial__review-text">
+              {%- render 'icon', icon: 'stars' -%}
+              <span>{{ section.settings.review_text }}</span>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.heading != blank -%}
+            <h2 class="title">{{ section.settings.heading | split: '|' | first }}</h2>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      <div class="testimonial__slider flickity-v2" id="testimonial__slider-{{ section.id }}">
+        {%- for block in section_blocks -%}
+          {%- if metaobject_section_blocks.count > 0 -%}
+            <div class="testimonial__item">
+              <span class="testimonial__item-stars">
+                {%- render 'icon', icon: 'stars' -%}
+              </span>
+              <div class="testimonial__item-rte rte">
+                {{ block.text | metafield_tag }}
+              </div>
+              {%- if block.author_image != blank or block.author_name != blank -%}
+                <div class="testimonial__item-author">
+                  {%- if block.author_image != blank -%}
+                    <div class="testimonial__item-author-image">
+                      <img src="{{ block.author_image | image_url: width: '96' }}" width="48" height="48">
+                    </div>
+                  {%- endif -%}
+                  {%- if block.author_name != blank -%}
+                    <div class="testimonial__item-author-text">
+                      <h6>{{ block.author_name }}</h6>
+                      <span class="verified-badge">
+                        {%- render 'icon', icon: 'verfied' -%}
+                        Verified
+                      </span>
+                    </div>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+          {%- else -%}
+            <div class="testimonial__item">
+              <span class="testimonial__item-stars">
+                {%- render 'icon', icon: 'stars' -%}
+              </span>
+              <div class="testimonial__item-rte rte">
+                {{ block.settings.text }}
+              </div>
+              {%- if block.settings.author_image != blank or block.settings.author != blank -%}
+                <div class="testimonial__item-author">
+                  {%- if block.settings.author_image != blank -%}
+                    <div class="testimonial__item-author-image">
+                      <img src="{{ block.settings.author_image | image_url: width: '96' }}" width="48" height="48">
+                    </div>
+                  {%- endif -%}
+                  {%- if block.settings.author != blank -%}
+                    <div class="testimonial__item-author-text">
+                      <h6>{{ block.settings.author }}</h6>
+                      <span class="verified-badge">
+                        {%- render 'icon', icon: 'verfied' -%}
+                        Verified
+                      </span>
+                    </div>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", (event) => {
+      const gallerySlider = new Flickity('#testimonial__slider-{{ section.id }}', {
+        cellAlign: 'left',
+        wrapAround: true,
+        watchCSS: true,
+        prevNextButtons: true,
+        pageDots: true,
+        arrowShape: 'm43.1 15.4l-34.8 34.6m0 0l34.8 34.5m-34.8-34.5h83.4'
+      });
+    });
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Testimonial slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Commonly reviewed as ‘The best t-shirt ever!’"
+    },
+    {
+      "type": "text",
+      "id": "review_text",
+      "label": "Review text",
+      "default": "Over 300,000 Happy Customers"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "color_background",
+      "label": "Background",
+      "default": "#F6F6F6"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_background",
+      "label": "Secondary background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading",
+      "default": "#1A1B18"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text",
+      "default": "#1A1B18"
+    },
+    {
+      "type": "color",
+      "id": "color_stars",
+      "label": "Stars",
+      "default": "#fcdf00"
+    },
+    {
+      "type": "color",
+      "id": "color_stars_testimonials",
+      "label": "Testimonials stars",
+      "default": "#1A1B18"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "t:sections.all.padding.padding_top.unit",
+      "label": "t:sections.all.padding.padding_top.label",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "t:sections.all.padding.padding_bottom.unit",
+      "label": "t:sections.all.padding.padding_bottom.label",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "block",
+      "name": "Block",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Feels really good. Great shirt. Just runs short. 6’1 185lbs ordered XL. Shirt barely goes to my waistline.</p>"
+        },
+        {
+          "type": "image_picker",
+          "id": "author_image",
+          "label": "Author image"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author",
+          "default": "Cody Lewis"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonial slider",
+      "blocks": [
+        {
+          "type": "block"
+        },
+        {
+          "type": "block"
+        },
+        {
+          "type": "block"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,742 @@
+{{ 'section-brand-story-comparison.css' | asset_url | stylesheet_tag }}
+
+<section class="brand-story-comparison section-{{ section.id }}" data-section-id="{{ section.id }}">
+  <div class="story-grid">
+    <!-- Visual Side -->
+    <div class="story-visual">
+      {% if section.settings.media_type == 'video' and section.settings.comparison_video != blank %}
+        <!-- Full-width video spanning both sides -->
+        <video 
+          class="comparison-video-full"
+          {% if section.settings.video_autoplay %}autoplay{% endif %}
+          {% unless section.settings.video_controls %}muted{% endunless %}
+          {% if section.settings.video_controls %}controls{% endif %}
+          loop
+          playsinline
+        >
+          {% for source in section.settings.comparison_video.sources %}
+            <source src="{{ source.url }}" type="{{ source.mime_type }}">
+          {% endfor %}
+          Your browser does not support the video tag.
+        </video>
+        
+        <!-- Overlay labels -->
+        <div class="comparison-overlay">
+          {% if section.settings.comparison_label_1 != blank %}
+            <span class="comparison-label label-left">{{ section.settings.comparison_label_1 }}</span>
+          {% endif %}
+          {% if section.settings.comparison_label_2 != blank %}
+            <span class="comparison-label label-right">{{ section.settings.comparison_label_2 }}</span>
+          {% endif %}
+        </div>
+      {% else %}
+        <!-- Image comparison grid -->
+        <div class="comparison-container">
+          {% if section.settings.comparison_image_1 != blank or section.settings.comparison_label_1 != blank %}
+            <div class="comparison-side others">
+              {% if section.settings.comparison_image_1 != blank %}
+                {{ section.settings.comparison_image_1 | image_url: width: "2500x2500" | image_tag:
+                  loading: 'lazy',
+                  widths: '375, 550, 750, 1100, 1500',
+                  class: 'comparison-image',
+                  alt: section.settings.comparison_label_1 | default: 'Comparison image 1'
+                }}
+              {% else %}
+                <div class="comparison-placeholder">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+                    <rect fill="#333"/>
+                    <text x="50%" y="50%" font-family="Inter" font-size="20" fill="#666" text-anchor="middle">{{ section.settings.comparison_label_1 | default: 'Other Brands' }}</text>
+                  </svg>
+                </div>
+              {% endif %}
+              
+              {% if section.settings.comparison_label_1 != blank %}
+                <span class="comparison-label">{{ section.settings.comparison_label_1 }}</span>
+              {% endif %}
+            </div>
+          {% endif %}
+          
+          {% if section.settings.comparison_image_2 != blank or section.settings.comparison_label_2 != blank %}
+            <div class="comparison-side legend">
+              {% if section.settings.comparison_image_2 != blank %}
+                {{ section.settings.comparison_image_2 | image_url: width: 1200 | image_tag:
+                  loading: 'lazy',
+                  widths: '375, 550, 750, 1100, 1500',
+                  class: 'comparison-image',
+                  alt: section.settings.comparison_label_2 | default: 'Comparison image 2'
+                }}
+              {% else %}
+                <div class="comparison-placeholder">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+                    <rect fill="#000"/>
+                    <text x="50%" y="50%" font-family="Inter" font-size="20" fill="#333" text-anchor="middle">{{ section.settings.comparison_label_2 | default: 'Legend London' }}</text>
+                  </svg>
+                </div>
+              {% endif %}
+              
+              {% if section.settings.comparison_label_2 != blank %}
+                <span class="comparison-label">{{ section.settings.comparison_label_2 }}</span>
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+    
+    <!-- Content Side -->
+    <div class="story-content" style="background-color: {{ section.settings.content_background }};">
+      <div class="story-inner">
+        {% if section.settings.label != blank %}
+          <p class="story-label">{{ section.settings.label }}</p>
+        {% endif %}
+        
+        {% if section.settings.title != blank %}
+          <h2 class="story-title h1">{{ section.settings.title }}</h2>
+        {% endif %}
+        
+        {% if section.settings.description != blank %}
+          <div class="story-description rte">{{ section.settings.description }}</div>
+        {% endif %}
+        
+        {% if section.blocks.size > 0 %}
+          <div class="feature-list">
+            {% for block in section.blocks %}
+              {% case block.type %}
+                {% when 'feature' %}
+                  <div class="feature-item" {{ block.shopify_attributes }}>
+                    <div class="feature-icon" style="background-color: {{ block.settings.icon_background | default: '#000' }};">
+                      {% case block.settings.icon_type %}
+                        {% when 'check' %}
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M20 6L9 17l-5-5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        {% when 'star' %}
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        {% when 'shield' %}
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        {% when 'heart' %}
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        {% when 'custom' %}
+                          {% if block.settings.custom_icon != blank %}
+                            {{ block.settings.custom_icon }}
+                          {% else %}
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                              <path d="M20 6L9 17l-5-5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                          {% endif %}
+                      {% endcase %}
+                    </div>
+                    <div class="feature-text">
+                      {% if block.settings.title != blank %}
+                        <div class="h4 feature-title">{{ block.settings.title }}</div>
+                      {% endif %}
+                      {% if block.settings.description != blank %}
+                        <div class="">{{ block.settings.description }}</div>
+                      {% endif %}
+                    </div>
+                  </div>
+              {% endcase %}
+            {% endfor %}
+          </div>
+        {% endif %}
+        
+        {% if section.settings.button_text != blank and section.settings.button_link != blank %}
+          <a href="{{ section.settings.button_link }}" class="button">
+            {{ section.settings.button_text }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#shopify-section-{{ section.id }} .button {
+    min-width: auto;
+    height: auto;
+    line-height: 1;
+    min-height: auto;
+    font-size: 12px;
+    padding: 15px 40px;
+    font-size: 10px !important;
+}
+/* Brand Story Comparison Section */
+.brand-story-comparison {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  overflow: hidden;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  min-height: 80vh;
+}
+
+/* Visual Side */
+.story-visual {
+  position: relative;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.comparison-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.comparison-side {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.comparison-side.others {
+  background: #333;
+}
+
+.comparison-side.legend {
+  background: #000;
+}
+
+.comparison-image,
+.comparison-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+}
+
+.comparison-video-full {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+}
+
+.comparison-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.comparison-overlay .comparison-label {
+  position: absolute;
+  bottom: 40px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 7px 20px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  white-space: nowrap;
+}
+
+.comparison-overlay .label-left {
+  left: 25%;
+  transform: translateX(-50%);
+}
+
+.comparison-overlay .label-right {
+  right: 25%;
+  transform: translateX(50%);
+}
+
+.comparison-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.comparison-placeholder svg {
+  width: 100%;
+  height: 100%;
+}
+
+.comparison-label {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 7px 20px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    white-space: nowrap;
+    z-index: 10;
+}
+
+/* Content Side */
+.story-content {
+  display: flex;
+  align-items: center;
+  padding: 80px;
+  background: #fafafa;
+}
+
+.story-inner {
+  max-width: 560px;
+  width: 100%;
+}
+
+.story-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.story-title {
+    font-weight: 700;
+    margin-bottom: 24px;
+    font-size: 38px;margin-top: 0px;
+    margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.story-description {
+  color: #333;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.story-description p {
+  margin: 0;
+}
+
+/* Feature List */
+.feature-list {
+  margin-bottom: 30px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.feature-item:last-child {
+  margin-bottom: 0;
+}
+
+.feature-icon {
+    width: 20px;
+    height: 20px;
+  background: #000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.feature-icon svg {
+  width: 12px;
+  height: 12px;
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.feature-text {
+  flex: 1;
+}
+
+.feature-title {
+     font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.feature-desc {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.story-cta {
+  padding: 18px 56px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: inline-block;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .story-content {
+    padding: 60px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .story-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+  }
+
+  .comparison-label {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 7px 20px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    white-space: nowrap;
+}
+  
+  .story-visual {
+    min-height: 50vh;
+  }
+  
+  .story-content {
+    padding: 60px 40px;
+  }
+  
+  .story-inner {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .brand-story-comparison {
+    min-height: auto;
+  }
+  
+  .story-grid {
+    min-height: auto;
+  }
+  
+  .story-visual {
+    min-height: 450px;
+  }
+  
+  .story-content {
+    padding: 40px 30px;
+  }
+  
+  .story-title {
+          margin-bottom: 12px;
+        font-size: 28px;
+  }
+  
+  .story-description {
+    margin-bottom: 25px;
+  }
+  
+  .comparison-label {
+    font-size: 10px;
+    padding: 7px 16px;
+    bottom: 20px;
+  }
+  
+  .feature-list {
+    margin-bottom: 32px;
+  }
+  
+  .story-cta {
+    padding: 16px 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .story-content {
+    padding: 40px 20px;
+  }
+  
+  .story-title {
+  }
+  
+  .story-label {
+            margin-top: 0px;
+    margin-bottom: 10px;
+  }
+  
+  .feature-item {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  
+  .feature-icon {
+         width: 18px;
+        height: 18px;
+  }
+  
+  .feature-icon svg {
+          width: 10px;
+        height: 10px;
+  }
+  
+  .feature-title {
+    font-size: 16px;
+            margin-bottom: 2px;
+  }
+  
+  .feature-desc {
+    font-size: 13px;
+  }
+  
+  .story-cta {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Dark mode support for icon colors */
+@media (prefers-color-scheme: dark) {
+  .feature-icon svg {
+    stroke: #fff;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Brand Story Comparison",
+  "tag": "section",
+  "class": "section-brand-story",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Visual Comparison"
+    },
+    {
+      "type": "select",
+      "id": "media_type",
+      "label": "Media type",
+      "options": [
+        {
+          "value": "images",
+          "label": "Two Images (Side by Side)"
+        },
+        {
+          "value": "video",
+          "label": "Single Video (Full Width)"
+        }
+      ],
+      "default": "images"
+    },
+    {
+      "type": "video",
+      "id": "comparison_video",
+      "label": "Comparison video",
+      "info": "Single video that will span the full width. Used when media type is set to video."
+    },
+    {
+      "type": "checkbox",
+      "id": "video_autoplay",
+      "label": "Autoplay video",
+      "default": true,
+      "info": "Video will start playing automatically"
+    },
+    {
+      "type": "checkbox",
+      "id": "video_controls",
+      "label": "Show video controls",
+      "default": false,
+      "info": "Show play/pause controls for video"
+    },
+    {
+      "type": "image_picker",
+      "id": "comparison_image_1",
+      "label": "Comparison image 1 (Left)",
+      "info": "Left side image. Used when media type is set to images."
+    },
+    {
+      "type": "text",
+      "id": "comparison_label_1",
+      "label": "Label 1 (Left)",
+      "default": "OTHER BRANDS"
+    },
+    {
+      "type": "image_picker",
+      "id": "comparison_image_2",
+      "label": "Comparison image 2 (Right)",
+      "info": "Right side image. Used when media type is set to images."
+    },
+    {
+      "type": "text",
+      "id": "comparison_label_2",
+      "label": "Label 2 (Right)",
+      "default": "LEGEND LONDON"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "RISK-FREE PURCHASE"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "100% Perfect Fit Guarantee"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>If you find jeans that fit better than ours, we'll give you your money back. That's how confident we are in our engineered fit.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Shop Risk-Free"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "content_background",
+      "label": "Content background color",
+      "default": "#fafafa"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Feature title",
+          "default": "Feature title"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Feature description",
+          "default": "Brief description of this feature"
+        },
+        {
+          "type": "select",
+          "id": "icon_type",
+          "label": "Icon type",
+          "options": [
+            {
+              "value": "check",
+              "label": "Checkmark"
+            },
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "custom",
+              "label": "Custom SVG"
+            }
+          ],
+          "default": "check"
+        },
+        {
+          "type": "html",
+          "id": "custom_icon",
+          "label": "Custom icon SVG",
+          "info": "Only used when 'Custom SVG' is selected above"
+        },
+        {
+          "type": "color",
+          "id": "icon_background",
+          "label": "Icon background color",
+          "default": "#000000"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Story Comparison",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Golden Ratio Fit",
+            "description": "Mathematically engineered for the ideal masculine silhouette",
+            "icon_type": "check"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Premium 4-Way Stretch",
+            "description": "Moves with you, maintains shape wash after wash",
+            "icon_type": "check"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "30-Day Returns",
+            "description": "Not happy? Return for free within 30 days",
+            "icon_type": "check"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

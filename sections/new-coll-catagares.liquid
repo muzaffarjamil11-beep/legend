@@ -1,0 +1,468 @@
+<style>
+    .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.desktop-padding-top }}px;
+    padding-bottom: {{ section.settings.desktop-padding-bottom }}px;
+  background: {{ section.settings.back_color }};
+  padding-left: 40px;
+}
+.promo-card {
+  position: relative;
+  overflow: hidden;
+}
+.promo-card__text_title p{
+   margin: 0;
+   font-family: De Fonte Plus;
+    font-weight: 400;
+    font-style: Normale;
+    font-size: 52px;
+    leading-trim: NONE;
+    line-height: 54px;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    text-transform: uppercase;
+    color: #FFFFFF;
+}
+.cs_promo-card__text_cub_title p{
+   margin: 0;
+   font-family: De Fonte Plus;
+    font-weight: 400;
+    font-style: Normale;
+    font-size: 99.85px;
+    leading-trim: NONE;
+    line-height: 80px;
+    letter-spacing: 0%;
+    text-align: left;
+    vertical-align: middle;
+    text-transform: uppercase;
+    color: #fff;
+}
+.cs_promo-card__text_cub_title p strong{
+   margin: 0;
+   font-family: De Fonte Plus;
+    font-weight: 400;
+    font-style: Normale;
+    font-size: 34px;
+    leading-trim: NONE;
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    text-transform: uppercase;
+    color: #fff;
+}
+.cs_pro_heading_bottom_text{
+    margin: 0;
+    font-family: De Fonte Plus !important;
+    font-weight: 400;
+    font-style: Normale;
+    font-size: 38px;
+    leading-trim: NONE;
+    line-height: 45.3px;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    text-transform: uppercase;
+    color: #fff;
+    padding-top: 7px;
+}
+.cs_pro_black_friday_sale{
+    margin: 0;
+    font-family: De Fonte Plus;
+    font-weight: 400;
+    font-style: Normale;
+    font-size: 17.82px;
+    leading-trim: NONE;
+    line-height: 23.76px;
+    letter-spacing: 1px;
+    vertical-align: middle;
+    text-transform: uppercase;
+    color: #fff;
+}
+{% comment %} ------------- {% endcomment %}
+.promo-card__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  vertical-align: middle;
+}
+
+.promo-card__overlay {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  gap: 5px;
+}
+
+.promo-card__left-vertical {
+  {% comment %} position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+  transform-origin: left center; {% endcomment %}
+  font-family: De Fonte Plus;
+    font-weight: 400;
+    font-style: Normale;
+    font-size: 16px;
+    leading-trim: NONE;
+    line-height: 16px;
+    letter-spacing: 0px;
+    vertical-align: middle;
+    text-transform: uppercase;
+    color: #fff;
+   writing-mode: vertical-rl;
+    transform: rotate(180deg)
+
+}
+
+
+
+.promo-card__eyebrow {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+.promo-card__headline {
+  margin: 4px 0 0;
+  font-size: 56px;
+  line-height: 0.95;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.promo-card__ever {
+  font-weight: 800;
+}
+
+.promo-card__cta {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-decoration: none;
+  font-size: 20px;
+  pointer-events: auto;
+  transition: transform .18s ease, background .18s ease;
+  z-index: 3;
+  backdrop-filter: blur(6px);
+}
+
+.promo-card__cta:hover {
+  transform: translateY(-3px);
+  background: rgba(255,255,255,0.2);
+}
+
+.promo-card__arrow {
+  display: inline-block;
+  transform: translateX(2px);
+  font-weight: 600;
+}
+.cs_coll_cat_arrow {
+    position: absolute;
+    bottom: 20px;
+    right: 24px;
+    line-height: 0;
+}
+.cs_pro_sub_headig_only{
+    margin: 0;
+    font-family: De Fonte Plus;
+    font-weight: 400;
+    font-style: Normale;
+    font-size: 16.67px;
+    leading-trim: NONE;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+    vertical-align: middle;
+    text-transform: capitalize;
+    color: #fff;
+    text-transform: uppercase;
+
+}
+.cs_pro_sub_heaibg_main{
+    display: flex;
+    align-items: end;
+}
+
+@media (max-width: 768px) {
+     .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.padding-top-mbl }}px;
+        padding-bottom: {{ section.settings.padding-bottom-mbl }}px;
+        padding: 0;
+    }
+    .cs_coll_cat_arrow {
+    bottom: 14px;
+    right: 10px;
+}
+.promo-card__text_title p {
+    font-size: 35px;
+    line-height: 37px;
+}
+.cs_promo-card__text_cub_title p{
+   font-size: 70px;
+    line-height: 56px;
+    text-align: center;
+}
+.cs_promo-card__text_cub_title p strong{
+font-size: 23px;
+    line-height: 27px;
+}
+.promo-card__left-vertical{
+font-size: 11px;
+    line-height: 11px;
+}
+.cs_pro_black_friday_sale{
+font-size: 12px;
+    line-height: 16px;
+}
+.cs_pro_heading_bottom_text{
+font-size: 18px;
+    line-height: 18px;
+    
+}
+}
+
+</style>
+<section class="section-{{ section.id }}-padding">
+    <div class="">
+    <div class="cs_coll_cat_block_main">
+        <div class="swiper mySwiper">
+<div class="swiper-wrapper">
+    {%- for block in section.blocks -%}
+        <div class="swiper-slide">
+            <a href="{{ block.settings.coll_url }}">
+<div class="promo-card">
+    {% comment %} <img 
+      src="{{ block.settings.image | image_url: width: 1200 }}" 
+      alt="{{ block.settings.heading | escape }}" 
+      class="promo-card__img" 
+      loading="lazy"
+    > {% endcomment %}
+{{ block.settings.image | image_url: width: 800 | image_tag:
+          widths: '50, 100, 150, 200, 250, 300, 400, 500,600,1440',
+          class:'promo-card__img',
+          alt: "image",
+          loading: "lazy"
+      }}
+  <div class="promo-card__overlay block-{{ block.id }}">
+      <div class="promo-card__left-vertical">
+        {{ block.settings.side_text }}
+      </div>
+
+    <div class="promo-card__text">
+        {% if block.settings.friday_text !=blank %}
+        <h3 class="cs_pro_black_friday_sale">{{ block.settings.friday_text }}</h3>
+        {% endif %}
+        {% if block.settings.heading !=blank %}
+            <div class="promo-card__text_title">
+        {{ block.settings.heading }}
+            </div>
+        {% endif %}
+        {% if block.settings.sub_heading !=blank %}
+            <div class="cs_pro_sub_heaibg_main">
+            <div class="cs_promo-card__text_cub_title">
+        {{ block.settings.sub_heading }}
+            </div>
+            <h4 class="cs_pro_sub_headig_only">{{ block.settings.only_text }}</h4>
+        </div>
+        {% endif %}
+        {% if block.settings.bott_text !=blank %}
+    <h3 class="cs_pro_heading_bottom_text">{{  block.settings.bott_text }}</h3>
+        {% endif %}
+    </div>
+  </div>
+  <div class="cs_coll_cat_arrow">{% render 'cs_coll_cat_arrow' %}</div>
+</div>
+</a>
+</div>
+{% style %}
+  .block-{{ block.id }}.promo-card__overlay{
+    left: {{ block.settings.cs_left }}px;
+    bottom: {{ block.settings.cs_bottom }}px;
+  }
+  @media (max-width: 768px){
+     .block-{{ block.id }}.promo-card__overlay{
+    left: {{ block.settings.mbl_cs_left }}px;
+    bottom: {{ block.settings.mbl_cs_bottom }}px;
+  }
+  }
+{% endstyle %}
+{% endfor %}
+</div></div>
+</div>
+</div>
+</section>
+
+
+
+{% schema %}
+{
+  "name": "Promo Black Friday Card",
+  "settings": [
+     {
+        "type": "color",
+        "id": "back_color",
+        "label": "Background Color"
+      },
+        { 
+          "type": "range",
+          "id": "desktop-padding-top",
+          "label": "Desktop Padding Top",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 16 
+        },
+        { "type": "range",
+          "id": "desktop-padding-bottom",
+          "label": "Desktop Padding Bottom",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 16
+        },
+        { "type": "range",
+          "id": "padding-top-mbl",
+          "label": "Mobile Padding Top",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 16
+        },
+        { "type": "range",
+          "id": "padding-bottom-mbl",
+          "label": "Mobile Padding Bottom",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 16
+        },
+  ],
+  "blocks": [
+      {
+        "type": "best-sellers",
+        "name": "Add Tab",
+         "settings": [
+            {
+                "type": "url",
+                "id": "coll_url",
+                "label": "Collection Url"
+            },
+            {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background Image"
+    },
+     { "type": "range",
+          "id": "cs_left",
+          "label": "Left",
+          "min": 0,
+          "max": 200,
+          "step": 2,
+          "default": 16
+        },
+         { "type": "range",
+          "id": "cs_bottom",
+          "label": "bottom",
+          "min": 0,
+          "max": 200,
+          "step": 2,
+          "default": 16
+        },
+         { "type": "range",
+          "id": "mbl_cs_left",
+          "label": "Mobile Left",
+          "min": 0,
+          "max": 200,
+          "step": 2,
+          "default": 16
+        },
+         { "type": "range",
+          "id": "mbl_cs_bottom",
+          "label": "Mobile bottom",
+          "min": 0,
+          "max": 200,
+          "step": 2,
+          "default": 16
+        },
+    {
+      "type": "text",
+      "id": "side_text",
+      "label": "Left Vertical Text",
+      "default": "BLACK FRIDAY SALE"
+    },
+    {
+      "type": "text",
+      "id": "friday_text",
+      "label": "Heading Top",
+    },
+    {
+       "type": "richtext",
+       "id": "heading",
+       "label": "Heading"
+    },
+    {
+       "type": "richtext",
+       "id": "sub_heading",
+       "label": "Sub Heading"
+    },
+    {
+       "type": "text",
+       "id": "only_text",
+       "label": "Sub Heading Bottom"
+    },
+    {
+      "type": "text",
+      "id": "bott_text",
+      "label": "Heading Bottom",
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Button Link"
+    }
+      ]
+      },
+      
+    ],
+  "presets": [
+    {
+      "name": "Promo Black Friday Card"
+    }
+  ]
+}
+{% endschema %}
+ <script>
+    var swiper = new Swiper(".mySwiper", {
+      slidesPerView: 3.5,
+      spaceBetween: 16,
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+      breakpoints: {
+    0: {
+      slidesPerView: 1.5,
+      spaceBetween: 12
+    },
+    768: {
+      slidesPerView: 3,
+      spaceBetween: 15
+    },
+    1024: {
+      slidesPerView: 3.5,
+      spaceBetween: 16
+    }
+  }
+    });
+  </script>

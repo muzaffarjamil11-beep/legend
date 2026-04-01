@@ -1,0 +1,62 @@
+.sale-banner {
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  padding: 42px 0;
+  text-align: center;
+}
+
+.sale-banner__subheading {
+  font-family: var(--font-heading-family);
+  font-size: 16px;
+  line-height: 1.25;
+  color: rgb(var(--color-foreground));
+  margin: 0 0 15px;
+}
+
+.sale-banner__heading {
+  font-size: 35px;
+  line-height: 1;
+  margin: 0 0 20px;
+}
+
+.sale-banner__text {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.sale-banner .button {
+  min-height: 48px;
+  font-family: var(--font-body-family);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+@media screen and (min-width: 750px) {
+  .sale-banner {
+    padding: 48px 0;
+  }
+  
+  .sale-banner__subheading {
+    font-size: 18px;
+  }
+  
+  .sale-banner__heading {
+    font-size: 50px;
+  }
+  
+  .sale-banner__text {
+    font-size: 16px;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .sale-banner {
+    padding: 60px 0;
+  }
+  
+  .sale-banner__heading {
+    font-size: 70px;
+  }
+}

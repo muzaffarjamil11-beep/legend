@@ -1,0 +1,260 @@
+{% style %}
+.section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.desktop-padding-top }}px;
+    padding-bottom: {{ section.settings.desktop-padding-bottom }}px;
+  background: {{ section.settings.back_color }};
+}
+.cs_custom_banner_main{
+    position: relative;
+}
+.cs_custom_banner_text{
+    position: absolute;
+    left: 97px;
+    top: 45%;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+.cs_banner_friday_tag{
+    margin: 0;
+    font-family: NeueHaasUnicaPro !important;
+    font-weight: 500;
+    font-style: Medium;
+    font-size: 12px;
+    leading-trim: NONE;
+    line-height: 16px;
+    letter-spacing: 1.5px;
+    vertical-align: middle;
+    text-transform: uppercase;
+    color: #FFE000;
+    background: #250108;
+    padding: 4px 6px;
+    width: max-content;
+    border-radius: 2px;
+}
+.cs_banner_title{
+    margin: 0;
+    font-family: NeueHaasUnicaPro !important;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 56px;
+    leading-trim: NONE;
+    line-height: 61.6px;
+    letter-spacing: 0.45px;
+    vertical-align: middle;
+    color: #FFFFFF;
+    max-width: 535px;
+    padding: 15px 0 12px 0;
+}
+.cs_banner_sub_title{
+    margin: 0;
+        font-family: NeueHaasUnicaPro !important;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 22px;
+    leading-trim: NONE;
+    line-height: 28px;
+    letter-spacing: 0.22px;
+    vertical-align: middle;
+    color: #FFFFFF;
+}
+.cs_banner_offer{
+    margin: 0;
+        font-family: NeueHaasUnicaPro !important;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 13px;
+    leading-trim: NONE;
+    line-height: 15.6px;
+    letter-spacing: 0.14px;
+    vertical-align: middle;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.cS_banner_button{
+    margin: 32px 0 15px 0;
+    font-family: var(--font-button-family);
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 18px;
+    leading-trim: NONE;
+    line-height: 25.2px;
+    letter-spacing: 0.16px;
+    text-align: center;
+    vertical-align: middle;
+    text-transform: uppercase;
+    color: #000000;
+    background: #FFFFFF;
+    border-radius: 8px;
+    padding: 15px 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: fit-content;
+    text-decoration: none;
+}
+.cs_custom_banner_img_dec{
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+.cs_custom_banner_img_mbl{
+    width: 100%;
+    height: auto;
+    display: none;
+    object-fit: cover;
+}
+  @media screen and (max-width: 768px) {
+    .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.padding-top-mbl }}px;
+        padding-bottom: {{ section.settings.padding-bottom-mbl }}px;
+    }
+    .cs_custom_banner_img_dec{
+    display: none;
+}
+.cs_custom_banner_img_mbl{
+    display: block;
+}
+.cs_banner_title {
+    font-size: 36px;
+    line-height: 40.6px;
+    max-width: 350;
+    padding: 8px 0 8px 0;
+    text-align: center;
+}
+.cs_banner_sub_title{
+    font-size: 19px;
+    line-height: 25px;
+}
+.cS_banner_button {
+    margin: 24px 0 15px 0;
+}
+.cs_custom_banner_text{
+    bottom: 24px;
+    top: unset;
+    transform: unset;
+    left: 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    right: 12px;
+}
+  }
+  {% endstyle %}
+<section class="section-{{ section.id }}-padding cs_custom_nanner_main_parent">
+ <div class="cs_custom_banner_main">
+    <div class="cs_custom_banner_image">
+      {{ section.settings.image | image_url: width: 1440 | image_tag:
+          widths: '50, 100, 150, 200, 250, 300, 400, 500,600,1440',
+          class:'cs_custom_banner_img_dec',
+          alt: "image",
+          loading: "eager"
+      }}
+      {{ section.settings.image_mbl | image_url: width: 1440 | image_tag:
+          widths: '50, 100, 150, 200, 250, 300, 400, 500,600,1440',
+          class:'cs_custom_banner_img_mbl',
+          alt: "image",
+          loading: "eager"
+      }}
+    </div>
+    <div class="cs_custom_banner_text">
+        <div class="cs_banner_friday_tag">{{ section.settings.friday_text }}</div>
+        <h2 class="cs_banner_title">{{ section.settings.heading }}</h2>
+        <h3 class="cs_banner_sub_title">{{ section.settings.sub_heading }}</h3>
+        <a class="cS_banner_button" href="{{ section.settings.butt_url }}">{{ section.settings.butt_text }}</a>
+        <h4 class="cs_banner_offer">{% render 'cs_offer_icon' %}{{ section.settings.offer_text }}</h4>
+    </div>
+ </div>
+</section>
+{% schema %}
+{
+    "name": "Custom Banner",
+    "settings": [
+        {
+        "type": "text",
+        "id": "friday_text",
+        "label": "Black Friday Text"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading"
+      },
+      {
+        "type": "text",
+        "id": "sub_heading",
+        "label": "Sub Heading"
+      },
+      {
+        "type": "text",
+        "id": "butt_text",
+        "label": "Button Text"
+      },
+      {
+        "type": "url",
+        "id": "butt_url",
+        "label": "Button Url"
+      },
+      {
+        "type": "text",
+        "id": "offer_text",
+        "label": "Offer Text"
+      },
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Banner Desktop Image"
+    },
+     {
+        "type": "image_picker",
+        "id": "image_mbl",
+        "label": "Banner Mobile Image"
+    },
+      {
+        "type": "color",
+        "id": "back_color",
+        "label": "Background Color"
+      },
+        { 
+          "type": "range",
+          "id": "desktop-padding-top",
+          "label": "Desktop Padding Top",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 16 
+        },
+        { "type": "range",
+          "id": "desktop-padding-bottom",
+          "label": "Desktop Padding Bottom",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 16
+        },
+        { "type": "range",
+          "id": "padding-top-mbl",
+          "label": "Mobile Padding Top",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 16
+        },
+        { "type": "range",
+          "id": "padding-bottom-mbl",
+          "label": "Mobile Padding Bottom",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 16
+        }
+    ],
+    "presets": [
+        { "name": "Custom Banner" }
+    ]
+}
+{% endschema %}
+ 

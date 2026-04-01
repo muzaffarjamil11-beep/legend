@@ -1,0 +1,211 @@
+{% assign trigger = section.settings.trigger %}
+{% if collection.url contains trigger %}
+{{ 'section-sale-banner.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .sale-banner__text p {
+    margin: 0;
+  }
+  #shopify-section-{{ section.id }} {
+    --color-background: {{ section.settings.colors_background.red }}, {{ section.settings.colors_background.green }}, {{ section.settings.colors_background.blue }};
+    --color-foreground: {{ section.settings.colors_text.red }}, {{ section.settings.colors_text.green }}, {{ section.settings.colors_text.blue }};
+    --color-link: var(--color-foreground);
+    --color-border: var(--color-foreground);
+    --color-heading: var(--color-foreground);
+    --color-button-background: {{ section.settings.colors_button_background.red }}, {{ section.settings.colors_button_background.green }}, {{ section.settings.colors_button_background.blue }};
+    --color-button-text: {{ section.settings.colors_button_label.red }}, {{ section.settings.colors_button_label.green }}, {{ section.settings.colors_button_label.blue }};
+    --color-button-border: var(--color-button-background);
+  } 
+{%- endstyle -%}
+
+<div class="sale-banner">
+  <div class="page-width">
+    {% for block in section.blocks %}
+      <div class="content_block" data-location="{{ block.settings.location }}" style="display: none;">
+        {%- if block.settings.subheading != blank -%}
+          <h6 class="sale-banner__subheading">{{ block.settings.subheading }}</h6>
+        {%- endif -%}
+    
+        {%- if block.settings.heading != blank -%}
+          <h2 class="sale-banner__heading">{{ block.settings.heading }}</h2>
+        {%- endif -%}
+    
+        {%- if block.settings.text != blank -%}
+          <div class="sale-banner__text rte">
+            {{ block.settings.text }}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- else -%}
+      {%- if section.settings.subheading != blank -%}
+        <h6 class="sale-banner__subheading">{{ section.settings.subheading }}</h6>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h3 class="sale-banner__heading">{{ section.settings.heading }}</h3>
+      {%- endif -%}
+
+      {%- if section.settings.text != blank -%}
+        <div class="sale-banner__text rte">
+          {{ section.settings.text }}
+        </div>
+      {%- endif -%}
+    {% endfor %}
+
+    {%- if section.settings.button_label != blank -%}
+      <a 
+        href="{{ section.settings.button_link }}" 
+        class="button{% if section.settings.button_scroll_element != blank %} button-scroll-to{% elsif section.settings.button_link == blank %} disabled{% endif %}" 
+        data-scroll-element="{{ section.settings.button_scroll_element }}"
+      >
+        {{ section.settings.button_label }}
+      </a>
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+  fetch('/browsing_context_suggestions.json')
+    .then(res => res.json())
+    .then(res => {
+      const countryCode = res?.detected_values?.country?.handle;
+      var blocks = document.querySelectorAll(".sale-banner [data-location]");
+      var active_location = 0;
+      for (let index = 0; index < blocks.length; index++) {
+        const element = blocks[index];
+        var location = element.getAttribute("data-location").split(",");
+        if (location.includes(countryCode)){
+          element.style.display = 'block';
+          active_location = active_location + 1;
+        }
+        else{
+          element.style.display = 'none';
+        }
+      }
+      if (active_location == 0){
+        var default_blocks = document.querySelectorAll(".sale-banner [data-location='Default']");
+        for (let index = 0; index < default_blocks.length; index++) {
+          const default_element = default_blocks[index];
+          default_element.style.display = 'block';
+        }
+      }
+  });
+</script>
+{% endif %}
+
+
+{% schema %}
+{
+  "name": "Sale banner [Deals]",
+  "tag": "section",
+  "class": "section",
+  "blocks": [
+    {
+      "type": "block",
+      "name": "Content Block",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "location",
+          "label": "Country Code",
+          "placeholder": "UK,US,CA...",
+          "info": "Default country code is 'Default'."
+        },
+        {
+          "type": "inline_richtext",
+          "id": "subheading",
+          "label": "Subheading",
+          "default": "SUMMER BLOW OUT SALE"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading",
+          "default": "BUY 2 GET 1 FREE"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>EVERYTHING</p>"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+  "type": "text",
+  "id": "trigger",
+  "label": "Enable on these collections",
+  "default": "mens-best-sellers"
+},
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "SUMMER BLOW OUT SALE"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "BUY 2 GET 1 FREE"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>EVERYTHING</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "button_scroll_element",
+      "label": "Button scroll to element"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.colors.header.content"
+    },
+    {
+      "type": "color",
+      "id": "colors_button_label",
+      "label": "t:sections.all.colors.colors_button_label.label",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "colors_button_background",
+      "label": "t:sections.all.colors.colors_button_background.label",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "colors_text",
+      "label": "t:sections.all.colors.colors_text.label",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "colors_background",
+      "label": "t:sections.all.colors.colors_background.label",
+      "default": "#c84747"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sale banner [Deals]"
+    }
+  ]
+}
+{% endschema %}

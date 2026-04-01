@@ -1,0 +1,127 @@
+<style>
+#ShopByFit{{ section.id }} img {
+width: 100%;
+}
+#ShopByFit{{ section.id }} .ShopByFit {
+max-width: 940px;
+margin-left: 0px!important;
+}
+#ShopByFit{{ section.id }} .content p {
+margin-top: 0px !important;
+line-height: 1.5;
+color: #3c3c3c;
+}
+#ShopByFit{{ section.id }} .content h3 {
+margin-top: 5px;
+margin-bottom: 5px!important;
+}
+#ShopByFit{{ section.id }} .swiper-slide {
+text-decoration: none;
+color: initial;
+}
+@media screen and (max-width: 990px) {
+
+}
+</style>
+  
+  <div id="ShopByFit{{ section.id }}">
+    <div class="page-width">
+ <div class="swiper ShopByFit">
+    <div class="swiper-wrapper">
+
+      {% for block in section.blocks %}  
+    {% case block.type %}
+      {% when 'slide' %} 
+    
+<a href="{{ block.settings.collection.url }}" class="swiper-slide">
+  <img src="{% if block.settings.image %}{{ block.settings.image | img_url: "1500x1500" }}{% else %}https://cdn.shopify.com/s/files/1/1534/4437/files/Web_tops-2-2_1.webp?v=1733086632{% endif %}">
+  <div class="content">
+    <h3>{{ block.settings.title }}</h3>
+    {{ block.settings.text }}
+  </div>
+</a>
+{% endcase %} 
+  {% endfor %}
+
+      
+    </div>
+   
+  </div>
+    </div>
+  </div>
+
+
+    <script>
+    var swiper = new Swiper(".ShopByFit", {
+      slidesPerView: 4,
+     centeredSlides: true,
+      spaceBetween: 7,
+      breakpoints: {
+        0: {
+            slidesPerView: 1.75,
+            spaceBetweenSlides: 5,
+            centeredSlidesBounds: true,
+        },
+         767: {
+            slidesPerView: 1.75,
+            spaceBetweenSlides: 5,
+    
+            centeredSlidesBounds: true,
+        },
+        1024: {
+            slidesPerView: 4,
+            spaceBetweenSlides: 5,
+            centeredSlides: true,
+            centeredSlidesBounds: true,
+        }
+    },
+      navigation: {
+        nextEl: ".swiper-button-nextTrust",
+        prevEl: ".swiper-button-prevTrust",
+      },
+    });
+  </script>
+
+{% schema %}
+{
+"name": "Shop by fit [Collection]",
+"settings": [
+
+],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+  "type": "text",
+  "id": "title",
+  "label": "Heading",
+  "default": "Skinny Jeans"
+},
+        {
+  "type": "richtext",
+  "id": "text",
+  "label": "Text",
+  "default": "<p>Introducing the Foundation Shorts, designed for ultimate comfort and versatility. Made from buttery soft fabric with 4-way stretch, these shorts offer maximum flexibility and all day comfort.</p>"
+},
+{
+  "type": "image_picker",
+  "id": "image",
+  "label": "Image"
+},
+        {
+  "type": "collection",
+  "id": "collection",
+  "label": "Collection"
+}
+      ]
+    }
+  ],
+"presets": [
+{
+"name": "Shop by fit [Collection]"
+}
+]
+}
+{% endschema %}

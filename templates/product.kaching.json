@@ -1,0 +1,614 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "stylesheet_collection_tabs_zeJj7C": {
+      "type": "stylesheet_collection-tabs",
+      "blocks": {
+        "collection_7cwCR3": {
+          "type": "collection",
+          "settings": {
+            "collection": "mens-best-sellers",
+            "product": "",
+            "collectiontext": "Bestsellers",
+            "tag": true,
+            "special": false
+          }
+        },
+        "collection_MpWE3q": {
+          "type": "collection",
+          "settings": {
+            "collection": "tshirt",
+            "product": "bundle-builder-t-shirts",
+            "collectiontext": "T-Shirts",
+            "tag": true,
+            "special": false
+          }
+        },
+        "collection_9fh3Yz": {
+          "type": "collection",
+          "settings": {
+            "collection": "mega-sale-all-products-20-or-less",
+            "product": "",
+            "collectiontext": "Clearance",
+            "tag": true,
+            "special": false
+          }
+        },
+        "collection_8w4TCM": {
+          "type": "collection",
+          "settings": {
+            "collection": "mens-new-in",
+            "product": "",
+            "collectiontext": "New In",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_fYq3Kg": {
+          "type": "collection",
+          "settings": {
+            "collection": "mens-jeans",
+            "product": "",
+            "collectiontext": "Men's Jeans",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_HPr33V": {
+          "type": "collection",
+          "settings": {
+            "collection": "48-bottoms",
+            "product": "",
+            "collectiontext": "Bottoms",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_TfPR9W": {
+          "type": "collection",
+          "settings": {
+            "collection": "trousers",
+            "product": "",
+            "collectiontext": "Trousers",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_jJJNFe": {
+          "type": "collection",
+          "settings": {
+            "collection": "polos-and-knits",
+            "product": "",
+            "collectiontext": "Polos and Knits",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_LjQ8HV": {
+          "type": "collection",
+          "settings": {
+            "collection": "tshirt",
+            "product": "",
+            "collectiontext": "T-Shirts",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_XP4Gta": {
+          "type": "collection",
+          "settings": {
+            "collection": "shop-by-fit-spray-on-fit",
+            "product": "",
+            "collectiontext": "Skinny Jeans",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_EfgXQt": {
+          "type": "collection",
+          "settings": {
+            "collection": "slim-fit-jeans-1",
+            "product": "",
+            "collectiontext": "Slim Jeans",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_CtjGtk": {
+          "type": "collection",
+          "settings": {
+            "collection": "regular-fit-jeans",
+            "product": "",
+            "collectiontext": "Regular Jeans",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_bmjKDB": {
+          "type": "collection",
+          "settings": {
+            "collection": "carpenter-jeans",
+            "product": "",
+            "collectiontext": "Carpenter Jeans",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_6Gp4dJ": {
+          "type": "collection",
+          "settings": {
+            "collection": "cargo-pants",
+            "product": "",
+            "collectiontext": "Cargos",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_PRdJ3V": {
+          "type": "collection",
+          "settings": {
+            "collection": "activewear",
+            "product": "",
+            "collectiontext": "",
+            "tag": false,
+            "special": false
+          }
+        },
+        "collection_wkJdPx": {
+          "type": "collection",
+          "settings": {
+            "collection": "women-new-in",
+            "product": "",
+            "collectiontext": "Womens",
+            "tag": false,
+            "special": false
+          }
+        }
+      },
+      "block_order": [
+        "collection_7cwCR3",
+        "collection_MpWE3q",
+        "collection_9fh3Yz",
+        "collection_8w4TCM",
+        "collection_fYq3Kg",
+        "collection_HPr33V",
+        "collection_TfPR9W",
+        "collection_jJJNFe",
+        "collection_LjQ8HV",
+        "collection_XP4Gta",
+        "collection_EfgXQt",
+        "collection_CtjGtk",
+        "collection_bmjKDB",
+        "collection_6Gp4dJ",
+        "collection_PRdJ3V",
+        "collection_wkJdPx"
+      ],
+      "disabled": true,
+      "settings": {
+        "desktop_hide": false,
+        "mobile_hide": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "kudosi_ali_reviews_widget_star_rating_aB9UrN": {
+          "type": "shopify://apps/ali-reviews/blocks/widget-star-rating/bf2eea72-0400-4db1-8908-44b7418f9a88",
+          "settings": {
+            "product": ""
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "title_size": "h2",
+            "show_price": false,
+            "price_size": "medium"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "price_size": "medium",
+            "show_badges": true,
+            "sale_badge_basis": "auto"
+          }
+        },
+        "separator_F3qqCJ": {
+          "type": "separator",
+          "settings": {}
+        },
+        "swatch_king_product_swatch_block_hMdHXa": {
+          "type": "shopify://apps/swatch-king/blocks/product-swatch-block/0850b1e4-ba30-4a0d-a8f4-f9a939276d7d",
+          "settings": {}
+        },
+        "multibuy_KtJ4kk": {
+          "type": "multibuy",
+          "disabled": true,
+          "settings": {}
+        },
+        "kiwi_size_chart_recommender_kiwi_sizing_iRgCCB": {
+          "type": "shopify://apps/kiwi-size-chart-recommender/blocks/kiwiSizing/b7369922-bf15-44ce-a121-a22a8fcbc4b0",
+          "settings": {
+            "waitForElementSelector": "",
+            "waitForElementDelay": 5
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "show_variant_labels": true,
+            "picker_type": "button",
+            "swatch_source": "variant",
+            "swatch_type": "round",
+            "enable_swatch_unavailable_click": false,
+            "size_chart": ""
+          }
+        },
+        "kaching_bundles_app_block_CggqhP": {
+          "type": "shopify://apps/kaching-bundles/blocks/app-block/6c637362-a106-4a32-94ac-94dcfd68cdb8",
+          "settings": {
+            "product": "{{product}}"
+          }
+        },
+        "pack_selector_efdLqa": {
+          "type": "pack_selector",
+          "disabled": true,
+          "settings": {
+            "spacing_bottom": "1",
+            "title": "Pack Size",
+            "single_product_metafield": "custom.single_product",
+            "three_pack_product_metafield": "custom.three_pack_product",
+            "six_pack_product_metafield": "custom.six_pack_product"
+          }
+        },
+        "text_DmY4eM": {
+          "type": "text",
+          "settings": {
+            "limit_margin": false,
+            "icon": "none",
+            "text": "{{ product.metafields.model_wearing.detail.value }}",
+            "text_style": "body"
+          }
+        },
+        "separator_xMCrHN": {
+          "type": "separator",
+          "settings": {}
+        },
+        "usps_n4DAwJ": {
+          "type": "usps",
+          "settings": {}
+        },
+        "text_QYETmg": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "limit_margin": true,
+            "icon": "flag_american",
+            "text": "2-3 Days Express Shipping to the USA",
+            "text_style": "body"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": false,
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        },
+        "usps_box_PxRz6T": {
+          "type": "usps-box",
+          "settings": {
+            "feature_1_emoji": "{{ product.metafields.custom.product_usps.value.usp_1_emoji.value }}",
+            "feature_1_title": "{{ product.metafields.custom.product_usps.value.usp_1_title.value }}",
+            "feature_1_description": "{{ product.metafields.custom.product_usps.value.usp_1_text | metafield_tag }}",
+            "feature_2_emoji": "{{ product.metafields.custom.product_usps.value.usp_2_emoji.value }}",
+            "feature_2_title": "{{ product.metafields.custom.product_usps.value.usp_2_title.value }}",
+            "feature_2_description": "{{ product.metafields.custom.product_usps.value.usp_2_text | metafield_tag }}",
+            "feature_3_emoji": "{{ product.metafields.custom.product_usps.value.usp_3_emoji.value }}",
+            "feature_3_title": "{{ product.metafields.custom.product_usps.value.usp_3_title.value }}",
+            "feature_3_description": "{{ product.metafields.custom.product_usps.value.usp_3_text | metafield_tag }}",
+            "feature_4_emoji": "{{ product.metafields.custom.product_usps.value.usp_4_emoji.value }}",
+            "feature_4_title": "{{ product.metafields.custom.product_usps.value.usp_4_title.value }}",
+            "feature_4_description": "{{ product.metafields.custom.product_usps.value.usp_4_texts | metafield_tag }}"
+          }
+        },
+        "icon_with_text_Xq3dda": {
+          "type": "icon-with-text",
+          "disabled": true,
+          "settings": {
+            "layout": "horizontal",
+            "image_1": "shopify://shop_images/ICONOantibacterianoMOVIMIENTO.gif",
+            "heading_1": "Dis-Infected",
+            "image_2": "shopify://shop_images/ICONOtranspirableMOVIMIENTo.gif",
+            "heading_2": "Breatheable",
+            "image_3": "shopify://shop_images/ICONOplanchaMOVIMIENTO.gif",
+            "heading_3": "Hand-Woven",
+            "image_4": "shopify://shop_images/ICONOmarcassudorMOVIMIENTO.gif",
+            "heading_4": "Summer Compatible"
+          }
+        },
+        "payment_icons_Qhamjr": {
+          "type": "payment-icons",
+          "settings": {}
+        },
+        "collapsible_tab-0": {
+          "type": "collapsible_tab",
+          "settings": {
+            "icon": "none",
+            "heading": "Product Description",
+            "content": "<p>{{ product.description }}</p>",
+            "page": "",
+            "custom_liquid": "",
+            "keep_open": true
+          }
+        },
+        "collapsible_tab_hKE3xA": {
+          "type": "collapsible_tab",
+          "settings": {
+            "icon": "none",
+            "heading": "Shipping and returns",
+            "content": "<p><strong>UK: </strong>1-2 Working days</p><p><strong>USA: </strong>3-5 Working Days</p><p><strong>Netherlands & Belgium</strong>: 1-2 Working days</p><p><strong>Germany</strong>: 2-3 Working days</p><p><strong>Rest of Europe</strong>: 3-5 Working days</p><p><strong>Rest of the world: </strong>4-10 Working days </p><p><strong>Easy 14 Day Returns: </strong>We offer a 14-day return or exchange policy if you're not completely satisfied with your order. Need more information? Read our full returns policy <a href=\"https://www.legendlondon.co/policies/refund-policy\" target=\"_blank\">here</a>.</p>",
+            "page": "",
+            "custom_liquid": "",
+            "keep_open": false
+          }
+        },
+        "sticky_cart": {
+          "type": "sticky_cart",
+          "settings": {
+            "show_quantity_selector": false
+          }
+        },
+        "complementary_BXgDTD": {
+          "type": "complementary",
+          "disabled": true,
+          "settings": {
+            "icon": "none",
+            "heading": "Pairs well with",
+            "make_collapsible_row": false,
+            "product_list_limit": 10,
+            "image_ratio": "adapt",
+            "image_position": "center center",
+            "show_vendor": false,
+            "enable_image_fill": true
+          }
+        }
+      },
+      "block_order": [
+        "kudosi_ali_reviews_widget_star_rating_aB9UrN",
+        "title",
+        "price",
+        "separator_F3qqCJ",
+        "swatch_king_product_swatch_block_hMdHXa",
+        "multibuy_KtJ4kk",
+        "kiwi_size_chart_recommender_kiwi_sizing_iRgCCB",
+        "variant_picker",
+        "kaching_bundles_app_block_CggqhP",
+        "pack_selector_efdLqa",
+        "text_DmY4eM",
+        "separator_xMCrHN",
+        "usps_n4DAwJ",
+        "text_QYETmg",
+        "buy_buttons",
+        "usps_box_PxRz6T",
+        "icon_with_text_Xq3dda",
+        "payment_icons_Qhamjr",
+        "collapsible_tab-0",
+        "collapsible_tab_hKE3xA",
+        "sticky_cart",
+        "complementary_BXgDTD"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "media_position": "left",
+        "media_size": "medium",
+        "gallery_layout": "columns",
+        "image_ratio": "adapt",
+        "show_featured_media": false,
+        "show_thumbnails": true,
+        "hide_variants": false,
+        "enable_image_zoom": true,
+        "enable_video_looping": false,
+        "mobile_image_ratio": "adapt_first",
+        "show_mobile_thumbnails": true,
+        "padding_top": 0,
+        "padding_bottom": 72
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "product_list_limit": 4,
+        "show_divider": false,
+        "heading": "You May Also Like",
+        "heading_size": "h1",
+        "heading_alignment": "center",
+        "heading_tag": "h2",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "image_ratio": "adapt",
+        "image_position": "center center",
+        "enable_image_fill": true,
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": true,
+        "show_quick_buy": true,
+        "enable_quick_view": true,
+        "enable_color_swatches": true,
+        "enable_countdown": true,
+        "padding_top": 36,
+        "padding_bottom": 64
+      }
+    },
+    "faq_EDx4Hm": {
+      "type": "faq",
+      "blocks": {
+        "question_FByryN": {
+          "type": "question",
+          "settings": {
+            "title": "Customs & Import Fees",
+            "text": "<p>EUROPE – All orders to a European destination that exceed the 149EUR tolerance are subject to import duty fees. These vary depending on each country and are calculated for you at our checkout<br/><br/>USA –<br/>All orders under US$800 will not be subject to import tax. for more<br/>information, please check with the US Customs and Border Protection Department.<br/><br/>AUSTRALIA – All orders under AUS$1000 will be not be<br/>subject to import duties. This figure can vary depending on the value of the parcel, please check with the Department of Home Affairs for more information.<br/><br/>NEW ZEALAND - All orders under NZD$1000 will not be subject to import duties. This figure can vary depending on the value of the parcel. You can get an estimate from the New Zealand Customs Service website, click here to go through.<br/><br/>REFUSING TO PAY CUSTOMS<br/>If you do not wish to pay customs duty fees, you can choose to refuse the package upon delivery which will then be returned back to us, a shipping & a handling fee will be deducted from your refund, which is usually the shipping cost we get charged by the courier company</p>"
+          }
+        },
+        "question_V9JVJq": {
+          "type": "question",
+          "settings": {
+            "title": "HOW DO I QUALIFY FOR FREE SHIPPING?",
+            "text": "<p>UK: 1-2 working days (free over £90)<br/>Ireland / Germany: 1-2 working days (free over €100)<br/>France / Finland: 2- 3 working days (free over €100)<br/>Sweden: 2-3 working days (free over 1,300 SEK)<br/>Denmark: 2-3 working days (free over 800 DK)<br/>Norway: 2-3 working days (free over 1300 NOK)<br/>Netherlands / Belgium: Next-day delivery (free over €100)<br/>Rest of Europe: 2-3 working days (free over €200/$200)<br/>USA: 2-3 working days (free over $110)<br/>Australia: 2-3 working days (free over 200AUD)<br/>Rest of the world: 2-3 working days (free over €200/$200)</p>"
+          }
+        },
+        "question_YEnWVN": {
+          "type": "question",
+          "settings": {
+            "title": "Shipping Information",
+            "text": "<p><strong>UK</strong></p><p>UK Standard Delivery Royal Mail (48) Tracked (2-3 Working Days) - £3.99</p><p>UK Express Delivery Royal Mail (24) Tracked (1-2 Working Days) - £5.99</p><p>UK Express Next Day Delivery DPD (If Ordered by 1:30pm) - £6.99</p><p>UK Saturday Delivery DPD (If ordered on a Friday by 1:30pm) - £8.99</p><p><span style=\"text-decoration:underline\">Please note - All delivery times are based on working days Monday to Friday with the exception of premium deliveries by DPD for Saturday delivery.</span></p><p><strong>EU Countries</strong></p><p>DPD (2-5 Working Days) - from £4.99</p><p>DHL Express (1-3 Working Days) - from £9.99 <strong>(NOT AVAILABLE FOR ALL EU COUNTRIES)</strong></p><p><strong>INTERNATIONAL – USA</strong></p><p>DHL Express Delivery (2-3 Working days) - £19.99</p><p>Standard Delivery (3-5 Working days) - £8.00</p><p><strong>INTERNATIONAL - CANADA</strong></p><p>DHL Express Delivery (2-3 Working Days) - £24.99</p><p>Standard Delivery (3-5 Working Days) - £11.99</p><p><strong>INTERNATIONAL - AUSTRALIA</strong></p><p>Express Shipping DHL (2-5 Working Days) - £39.99</p><p>Standard Shipping (5-9 Days) from - £19.99</p><p><strong>INTERNATIONAL - WORLDWIDE</strong></p><p>Worldwide Standard Delivery (3-10 Days Aim) - £20.00</p><p>What is your Returns/Exchange Policy?</p>"
+          }
+        },
+        "question_wJXWyF": {
+          "type": "question",
+          "settings": {
+            "title": "What is your Returns/Exchange Policy?",
+            "text": "<p>We hope you will enjoy your purchase, however, if you change your mind, you can return valid unwanted items within 14 days of your order’s delivery date.<br/><br/>All returned items must be in their original, unworn, unwashed condition, including all tags.<br/><br/>Please allow up to 15 business days for the refund to be processed following receipt of returned goods.</p><p>If you are in a hurry to receive your exchanged product(s),we recommend opting for the store credit option in order to place a new order which ships out immediately rather than waiting for your refund to be processed at our return’s facility.</p><p>We are offering a 5% bonus for customers who opt for our Store Credit which can be used on our website to purchase a new item altogether</p><p><br/>The Store Credit will be sent to you in the form of a virtual gift card that retains original purchase value plus 5%. This means you can use it as many times as you want until the credit balance is used in full.<br/><br/>Our UK customers can opt for an exchange. This will be processed once the return item/s are received into the warehouse.<br/><br/>Separate orders cannot be combined for refunds or shop credit, each order must be processed individually.</p><p>Items in our outlet are non returnable for a refund or shop credit. Items with a value of £25 or less are not eligible for a refund.</p>"
+          }
+        },
+        "question_eFDyxj": {
+          "type": "question",
+          "settings": {
+            "title": "3 for 2 Returns policy",
+            "text": "<p>Items Purchased with the \"3 for 2\" Promotion</p><ul><li>Items purchased as part of the \"3 for 2\" promotion can be returned individually. However, refunds will be based on the promotional price paid.</li><li>If you return one t-shirt, you will receive a refund of £0.</li><li>If you return two t-shirts, you will receive a refund of £37.</li><li>If you return all three t-shirts, you will receive a refund of £74.</li></ul><p>Exchanges</p><ul><li>You can exchange your item for a different size or colour and receive Shop Credit. Please include a note in the comments section for customer service when making an exchange request.</li></ul>"
+          }
+        },
+        "question_fWkbJX": {
+          "type": "question",
+          "settings": {
+            "title": "How to Return an Item?",
+            "text": "<p>For full instructions on how to Return an item, <a href=\"https://www.legendlondon.co/pages/returns\" target=\"_blank\"><strong>Click Here</strong></a><strong>. </strong></p>"
+          }
+        },
+        "question_xphyL7": {
+          "type": "question",
+          "settings": {
+            "title": "How do Legend jeans fit?",
+            "text": "<p><strong>Legend jeans come in 3 different fits:</strong></p><p><strong>Spray-on</strong></p><p>Is our tightest fitting jean and especially popular amongst athletes with bigger & muscular thighs. Made in our four-way soft stretch denim blend,<br/>providing ultimate comfort, with a skin tight silhouette and a taper just above the ankle.<br/><br/><strong>Skinny fit</strong></p><p>Slightly more relaxed than the spray-on fit. These jeans provide a skinny fit silhouette which tapers down the ankle forming a clean stacked finish.<br/>This style also adopts our soft stretch denim blend for everyday comfort.<br/><br/><strong>Slim</strong></p><p>This is our most relaxed silhouette with no part strongly hugging your body. This style has a slight taper toward the leg opening to where it sits just<br/>right and with a slight stacking. Our soft stretch denim is highly prominent in this fit.</p>"
+          }
+        },
+        "question_pxwDj4": {
+          "type": "question",
+          "settings": {
+            "title": "What size jeans should I order?",
+            "text": "<p>All of our products have a size guide in the description. Please refer to this for accurate sizing recommendation. Usually we recommend that our customers go with their usual waist size for our jeans as they fit true to size. But some styles differ. Our jeans sizing is calculated depending on waist size and your height.</p><p><strong>Waist options:</strong> 28\" - 36\"</p><p><strong>Spray-on fit Length options:</strong></p><p>Short (28\") – fits people up to 1.78m in height</p><p>Regular (30\") – fits people between 1.79m – 1.84m</p><p>Long (32\") – fits people who are 1.85m+</p><p><strong>Slim 2.0 Length options:</strong></p><p>Short (30\") – fits people up to 1.78m in height</p><p>Regular (32\") – fits people between 1.79m – 1.84m</p><p>Long (34\") – fits people who are 1.85m+</p>"
+          }
+        },
+        "question_zc7ABA": {
+          "type": "question",
+          "settings": {
+            "title": "How do I wash my jeans?",
+            "text": "<p>Legend jeans are built to last and we recommend to wash denim as little as possible in order to prevent shrinking and fading. However, When the jeans are in need of a wash, turn the jeans inside out, wash separately using cold water followed by a line dry. Always refer to the wash care label.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_FByryN",
+        "question_V9JVJq",
+        "question_YEnWVN",
+        "question_wJXWyF",
+        "question_eFDyxj",
+        "question_fWkbJX",
+        "question_xphyL7",
+        "question_pxwDj4",
+        "question_zc7ABA"
+      ],
+      "settings": {
+        "narrow": false,
+        "secondary_background": true,
+        "show_divider": false,
+        "heading": "FAQs",
+        "heading_size": "h1",
+        "heading_alignment": "left",
+        "heading_tag": "h2",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "1738630807b2a35b4f": {
+      "type": "apps",
+      "blocks": {
+        "kudosi_ali_reviews_widget_box_jMmhGp": {
+          "type": "shopify://apps/ali-reviews/blocks/widget-box/bf2eea72-0400-4db1-8908-44b7418f9a88",
+          "settings": {
+            "product": ""
+          }
+        }
+      },
+      "block_order": [
+        "kudosi_ali_reviews_widget_box_jMmhGp"
+      ],
+      "settings": {
+        "include_margins": true,
+        "show_divider": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "newsletter_f4aBUh": {
+      "type": "newsletter",
+      "blocks": {
+        "heading_CaEMhp": {
+          "type": "heading",
+          "settings": {
+            "heading": "GET 10% OFF",
+            "heading_tag": "h2"
+          }
+        },
+        "paragraph_UjzeUd": {
+          "type": "paragraph",
+          "settings": {
+            "paragraph": "<p>Exclusive deals, early access, and first look at new products, right to your inbox.</p>"
+          }
+        },
+        "email_form_ecDUk9": {
+          "type": "email_form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading_CaEMhp",
+        "paragraph_UjzeUd",
+        "email_form_ecDUk9"
+      ],
+      "settings": {
+        "return_url": "",
+        "text_alignment": "center",
+        "mobile_text_alignment": "center",
+        "full_width": true,
+        "show_divider": false,
+        "colors_text": "#ffffff",
+        "colors_border": "#d2d5d9",
+        "colors_background": "#1a1b18",
+        "gradient_background": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "stylesheet_collection_tabs_zeJj7C",
+    "main",
+    "product-recommendations",
+    "faq_EDx4Hm",
+    "1738630807b2a35b4f",
+    "newsletter_f4aBUh"
+  ]
+}

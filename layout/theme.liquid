@@ -1,0 +1,399 @@
+{%- assign text_direction = 'localization.text_direction_trigger' | t | downcase -%}
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}"
+  {%- if text_direction == 'rtl' %} dir="rtl"{% endif -%}
+>
+  <head>
+    
+    <script>
+      (function(w, d, k, s) { w["taggstar"] = w["taggstar"] || { lib: {}, tm: { "key": k, "style": typeof s === "undefined" ? true : s } }; var f = d.getElementsByTagName("script")[0],
+        j = d.createElement("script");
+    j.async = true;
+    j.src = "//cdn.taggstar.com/js/2528719/taggstar.min.js";
+    f.parentNode.insertBefore(j, f); })(window, document, "legendlondonco");
+    </script>
+
+
+    <script>
+    window.Shopify = window.Shopify || {theme: {id: {{ theme.id }}, role: '{{ theme.role }}' } };
+    window._template = {
+        directory: "{{ template.directory }}",
+        name: "{{ template.name }}",
+        suffix: "{{ template.suffix }}"
+    };
+      window.igSettings = {
+        syncStorageIntervalMs: 500
+      }
+    </script>
+
+  <script type="module" blocking="render" fetchpriority="high" src="https://cdn.intelligems.io/esm/2770003ef0e6/bundle.js" async></script>
+    <script>/* >> Heatmap.com :: Snippet << */(function (h,e,a,t,m,ap) { (h._heatmap_paq = []).push([ 'setTrackerUrl', (h.heatUrl = e) + a]); h.hErrorLogs=h.hErrorLogs || []; ap=t.createElement('script');  ap.src=h.heatUrl+'preprocessor.min.js?sid='+m;  ap.defer=true; t.head.appendChild(ap); ['error', 'unhandledrejection'].forEach(function (ty) {     h.addEventListener(ty, function (et) { h.hErrorLogs.push({ type: ty, event: et }); }); });})(window,'https://dashboard.heatmap.com/','heatmap.php',document,4119);</script>
+
+{% render 'head-scripts' %}
+    
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+
+        <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+/>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {%- endunless -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    {% render 'meta-tags' %}
+
+    <script type="importmap">
+      {
+        "imports": {
+          "mdl-scrollsnap": "{{ 'scrollsnap.js' | asset_url }}"
+        }
+      }
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <script src="{{ 'vendor-v4.js' | asset_url | split: '?' | first }}" defer="defer"></script>
+    <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'modules-basis.js' | asset_url }}" defer="defer"></script>
+
+    {{ content_for_header }}
+
+    {%- liquid
+      render 'css-variables'
+      echo 'base.css' | asset_url | stylesheet_tag: preload: true
+      echo 'global.css' | asset_url | stylesheet_tag: preload: true
+      if text_direction == 'rtl'
+        echo 'rtl.css' | asset_url | stylesheet_tag
+      endif
+    -%}
+
+    {% if template contains "kaching" %}
+      <style>
+        variant-selects .product-form__input.index_1 {
+        display: none!important;
+      }
+@media (max-width: 750px) {
+      .hidemobileslider {
+      display: flex!important;
+    }
+
+    #kopstorm_1 {
+      display: none!important;
+    }
+
+        .slider.product__media-list .slider__slide {
+        flex: 0 0 100%!important;
+        width: 100%!important;
+        max-width: 100%!important;
+    }
+  }
+      </style>
+    {% endif %}
+
+    {% if template contains "luxe-tees" %}
+    <style>
+    .feature-list {
+        margin: 0!important;
+    }
+    .story-description {
+        display: none!important;
+    }
+    </style>
+    {% endif %}
+
+
+{%if product.metafields.custom.force_product_gallery_reset %}
+  <style>
+.product__media-item {
+    display: block !important;
+}
+@media screen and (max-width: 767px) {
+    .product-gallery .product__media-toggle, .slider-buttons, .hidemobileslider {
+        display: flex !important;
+    }
+    #kopstorm_1, .slider-buttons {
+    display: none!important;
+  }
+      .slider.product__media-list .slider__slide {
+        flex: 0 0 100%!important;
+        width: 100%!important;
+        max-width: 100%!important;
+    }
+}
+  </style>
+{%endif %}
+
+    {% if template contains "lander" or template contains "luxe-tees" or template contains "legends-footwear" or template contains "overshirt-offer" %}
+    {{- 'lander.css' | asset_url | stylesheet_tag: preload: true -}}
+    {% endif %}
+
+    {% if template contains "new-layout" or template contains "collection" or template contains "overshirt-offer" %}
+    {{- 'custom.css' | asset_url | stylesheet_tag: preload: true -}}
+    {% endif %}
+
+    {{- 'new-custom.css' | asset_url | stylesheet_tag: preload: true -}}
+    {{- 'custom_variants.css' | asset_url | stylesheet_tag: preload: true -}}
+{{- 'cs_collection_page.css' | asset_url | stylesheet_tag: preload: true -}}
+
+    <link rel="stylesheet" href="{{ 'apps.css' | asset_url }}" media="print" fetchpriority="low" onload="this.media='all'">
+
+    {%- unless settings.type_body_font.system? -%}
+      <link rel="preload" as="font" href="{{ settings.type_body_font | font_url }}" type="font/woff2" crossorigin>
+    {%- endunless -%}
+    {%- unless settings.type_header_font.system? -%}
+      <link rel="preload" as="font" href="{{ settings.type_header_font | font_url }}" type="font/woff2" crossorigin>
+    {%- endunless -%}
+    
+    {%- if settings.predictive_search_enabled -%}
+      <link rel="stylesheet" href="{{ 'component-predictive-search.css' | asset_url }}" media="print" onload="this.media='all'">
+    {%- endif -%}
+    {%- if settings.quick_view_enabled -%}
+      <link rel="stylesheet" href="{{ 'component-quick-view.css' | asset_url }}" media="print" onload="this.media='all'">
+    {%- endif -%}
+    {%- if settings.color_swatches_enabled -%}
+      <link rel="stylesheet" href="{{ 'component-color-swatches.css' | asset_url }}" media="print" onload="this.media='all'">
+    {%- endif -%}
+    {%- if linklists.gift-wrapping.links != blank and linklists.gift-wrapping.links.first.type == 'product_link' -%}
+      <link rel="stylesheet" href="{{ 'component-gift-wrapping.css' | asset_url }}" media="print" onload="this.media='all'">
+      <noscript>{{ 'component-gift-wrapping.css' | asset_url | stylesheet_tag }}</noscript>
+    {%- endif -%}
+
+    {%- render 'js-variables' -%}
+        {% render 'font-family' %}
+  </head>
+
+{% unless settings.enable_packs %}
+<style>
+.product__pack-selector  {
+    display: none!important;
+}
+</style>
+{% endunless %}
+
+{% if template contains "pack-template" %}
+<style>
+@media screen and (max-width: 749px) {
+.slider.product__media-list .slider__slide {
+flex: 0 0 100%!important;
+width: 100%!important;
+max-width: 100%!important;
+}
+.product--mobile-adapt .product__media-list {
+height: auto!important;
+}
+#kopstorm_1 {
+display: none!important;
+}
+}
+</style>
+{% endif %}
+
+  <body class="template-{{ request.page_type }}{% if request.design_mode %} shopify-design-mode{% endif %}"
+    {%- if settings.image_zoom_effect_enabled %} data-animate-image{% endif -%}
+    {%- if settings.image_loading_bar_enabled %} data-lazy-image{% endif -%}
+    {%- if settings.heading_capitalize %} data-heading-capitalize{% endif -%}
+    {%- if settings.heading_center %} data-heading-center{% endif -%}
+    {%- if settings.price_superscript %} data-price-superscript{% endif -%}
+    {%- if settings.button_corner_radius > 0 %} data-button-round{% endif -%}
+  >
+    {% unless template contains "the-legend-black-friday" %}
+    <a class="skip-to-content-link button button--small visually-hidden" href="#MainContent">
+      {{ "accessibility.skip_to_text" | t }}
+    </a>
+  {% endunless %}
+
+    {% render 'transition-cover' %}
+
+    <div class="transition-body">
+      {% unless template contains "the-legend-black-friday" %}
+      {% sections 'header-group' %}
+      {% endunless %}
+
+      <div class="transition-content">
+        <main id="MainContent" class="content-for-layout focus-none shopify-section" role="main" tabindex="-1">
+          {{ content_for_layout }}
+        </main>
+
+        {% unless template contains "the-legend-black-friday" %}
+        {% if template contains "lander" or template contains "luxe-tees" or template contains "legends-footwear" %}
+        {% else %}
+        {% sections 'footer-group' %}
+        {% endif %}
+        {% endunless %}
+      </div>
+    </div>
+
+    {% sections 'overlay-group' %}
+
+    <ul hidden>
+      <li id="a11y-refresh-page-message">{{ 'accessibility.refresh_page' | t }}</li>
+    </ul>
+    <svg xmlns="http://www.w3.org/2000/svg" class="hidden">
+      <symbol id="icon-cart" fill="none" viewbox="0 0 18 19">
+        <path d="M3.09333 5.87954L16.2853 5.87945V5.87945C16.3948 5.8795 16.4836 5.96831 16.4836 6.07785V11.4909C16.4836 11.974 16.1363 12.389 15.6603 12.4714C11.3279 13.2209 9.49656 13.2033 5.25251 13.9258C4.68216 14.0229 4.14294 13.6285 4.0774 13.0537C3.77443 10.3963 2.99795 3.58502 2.88887 2.62142C2.75288 1.42015 0.905376 1.51528 0.283581 1.51478" stroke="currentColor"/>
+        <path d="M13.3143 16.8554C13.3143 17.6005 13.9183 18.2045 14.6634 18.2045C15.4085 18.2045 16.0125 17.6005 16.0125 16.8554C16.0125 16.1104 15.4085 15.5063 14.6634 15.5063C13.9183 15.5063 13.3143 16.1104 13.3143 16.8554Z" fill="currentColor"/>
+        <path d="M3.72831 16.8554C3.72831 17.6005 4.33233 18.2045 5.07741 18.2045C5.8225 18.2045 6.42651 17.6005 6.42651 16.8554C6.42651 16.1104 5.8225 15.5063 5.07741 15.5063C4.33233 15.5063 3.72831 16.1104 3.72831 16.8554Z" fill="currentColor"/>
+      </symbol>
+    </svg>
+    <svg viewBox="0 0 122 53" fill="none" class="hidden"><defs><path id="hlCircle" d="M119.429 6.64904C100.715 1.62868 55.3088 -4.62247 23.3966 10.5358C-8.5157 25.694 0.331084 39.5052 9.60732 45.0305C18.8835 50.5558 53.0434 57.468 96.7751 45.0305C111.541 40.8309 135.673 24.379 109.087 13.4508C105.147 11.8313 93.2293 8.5924 77.0761 8.5924" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></defs></svg>
+
+    {%- if settings.image_loading_bar_enabled %}
+      <script src="{{ 'lazyimage.js' | asset_url }}" async></script>
+    {% endif -%}
+    {%- if settings.predictive_search_enabled -%}
+      <script src="{{ 'predictive-search.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
+    {%- if settings.quick_view_enabled -%}
+      <script src="{{ 'quick-view.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
+    {%- if settings.color_swatches_enabled -%}
+      <script src="{{ 'color-swatches.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
+    {%- if linklists.gift-wrapping.links != blank and linklists.gift-wrapping.links.first.type == 'product_link' -%}
+      <script src="{{ 'gift-wrapping.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+  const ratingElements = document.querySelectorAll('.alr-wh-review-star-rating');
+  
+  ratingElements.forEach(function(element) {
+    const numberElement = element.querySelector('.alr-wh-review-star-rating-number');
+    if (numberElement && numberElement.textContent.includes('no reviews yet')) {
+      element.style.display = 'none';
+    }
+  });
+});
+</script>
+          
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  selectBox = document.querySelectorAll('.fsb-select')
+  selectBox.forEach(sb => {
+    sb.value = sb.options[1].value
+    sb.dispatchEvent(new Event('change', { bubbles: true }));
+  })
+})
+</script>
+
+          
+
+<script>
+// Use event delegation on the document body
+document.addEventListener('click', function(event) {
+    // Check if the clicked element is a radio button or its label
+    let radio = null;
+    
+    if (event.target.type === 'radio' && event.target.name.includes('Shoe size')) {
+        radio = event.target;
+    } else if (event.target.tagName === 'LABEL' && event.target.hasAttribute('value')) {
+        // If label was clicked, find its associated radio button
+        const forId = event.target.getAttribute('for');
+        radio = document.getElementById(forId);
+    }
+    
+    if (radio && radio.type === 'radio' && radio.name.includes('Shoe size')) {
+        // Small delay to ensure radio is checked
+        setTimeout(() => {
+            if (radio.checked) {
+                const label = document.querySelector(`label[for="${radio.id}"]`);
+                const hiddenSizeInput = document.getElementById('size');
+                
+                if (label && label.hasAttribute('value') && hiddenSizeInput) {
+                    const ukSize = label.getAttribute('value');
+                    hiddenSizeInput.value = ukSize;
+                    console.log('Updated size to:', ukSize);
+                }
+            }
+        }, 10);
+    }
+});
+
+// Also use 'change' event as backup
+document.addEventListener('change', function(event) {
+    if (event.target.type === 'radio' && event.target.name.includes('Shoe size')) {
+        const radio = event.target;
+        const label = document.querySelector(`label[for="${radio.id}"]`);
+        const hiddenSizeInput = document.getElementById('size');
+        
+        if (label && label.hasAttribute('value') && hiddenSizeInput) {
+            const ukSize = label.getAttribute('value');
+            hiddenSizeInput.value = ukSize;
+            console.log('Updated size to:', ukSize);
+        }
+    }
+});
+
+// Set initial value on page load
+document.addEventListener('DOMContentLoaded', function() {
+    const checkedRadio = document.querySelector('input[type="radio"][name*="Shoe size"]:checked');
+    if (checkedRadio) {
+        const label = document.querySelector(`label[for="${checkedRadio.id}"]`);
+        const hiddenSizeInput = document.getElementById('size');
+        
+        if (label && label.hasAttribute('value') && hiddenSizeInput) {
+            hiddenSizeInput.value = label.getAttribute('value');
+        }
+    }
+});
+
+// Watch for any DOM changes in the variant-selects element
+const variantSelects = document.querySelector('variant-selects');
+if (variantSelects) {
+    const observer = new MutationObserver(() => {
+        // Re-check the selected value after DOM changes
+        const checkedRadio = document.querySelector('input[type="radio"][name*="Shoe size"]:checked');
+        if (checkedRadio) {
+            const label = document.querySelector(`label[for="${checkedRadio.id}"]`);
+            const hiddenSizeInput = document.getElementById('size');
+            
+            if (label && label.hasAttribute('value') && hiddenSizeInput) {
+                const ukSize = label.getAttribute('value');
+                hiddenSizeInput.value = ukSize;
+                console.log('DOM changed, updated size to:', ukSize);
+            }
+        }
+    });
+    
+    observer.observe(variantSelects, {
+        childList: true,
+        subtree: true,
+        attributes: true
+    });
+}
+  </script>
+
+
+  </body>
+</html>

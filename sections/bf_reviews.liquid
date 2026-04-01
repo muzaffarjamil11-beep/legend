@@ -1,0 +1,393 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --section-padding-top: {{ section.settings.padding_top }}px;
+    --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --bg-color: {{ section.settings.background_color.red }}, {{ section.settings.background_color.green }}, {{ section.settings.background_color.blue }};
+    --text-color: {{ section.settings.text_color.red }}, {{ section.settings.text_color.green }}, {{ section.settings.text_color.blue }};
+    --subtext-color: {{ section.settings.subtext_color.red }}, {{ section.settings.subtext_color.green }}, {{ section.settings.subtext_color.blue }};
+    --card-bg-color: {{ section.settings.card_bg_color.red }}, {{ section.settings.card_bg_color.green }}, {{ section.settings.card_bg_color.blue }};
+    --star-color: {{ section.settings.star_color.red }}, {{ section.settings.star_color.green }}, {{ section.settings.star_color.blue }};
+  }
+
+  .customer-testimonials {
+    background-color: rgb(var(--bg-color));
+    padding-top: var(--section-padding-top);
+    padding-bottom: var(--section-padding-bottom);
+  }
+
+  .customer-testimonials__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .customer-testimonials__heading {
+    text-align: center;
+        color: rgb(var(--text-color));
+    font-size: 32px;
+    margin: 0 0 40px;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+  }
+
+  .testimonial-card {
+    background-color: rgb(255 255 255);
+    padding: 32px;
+    border-radius: 0px;
+    border: 1px solid #eeeeee;
+  }
+
+  .testimonial-card__stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 20px;
+  }
+
+  .testimonial-card__stars svg {
+      width: 16px;
+    height: auto;
+}
+
+  .testimonial-card__star {
+    width: 18px;
+    height: 18px;
+    fill: rgb(var(--star-color));
+  }
+
+  .testimonial-card__content {
+    color: rgb(var(--text-color));
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+
+  .testimonial-card__author {
+    color: rgb(var(--subtext-color));
+    margin: 0;
+  }
+
+  /* Mobile Swiper Styles */
+  .testimonials-swiper {
+    display: none!important;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .swiper-wrapper {
+    display: flex;
+  }
+
+  .swiper-slide {
+    flex-shrink: 0;
+    width: 100%;
+  }
+
+.swiper-pagination {
+    position: relative;
+    margin-top: 24px;
+    text-align: center;
+  }
+
+.swiper-pagination-bullet {
+    width: 8px;
+    height: 8px;
+    background: #616161 !important;
+    opacity: 1 !important;
+    margin: 0 4px;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+.swiper-pagination-bullet-active {
+    background: rgb(var(--text-color))!important;
+    width: 24px!important;
+    border-radius: 4px!important;
+  }
+
+  @media screen and (max-width: 749px) {
+    .testimonials-grid {
+      display: none;
+    }
+
+    .customer-testimonials {
+            padding-top: 50px;
+    padding-bottom: 50px;
+    }
+
+.customer-testimonials__heading {
+    text-align: center;
+    color: rgb(var(--text-color));
+    font-size: 24px;
+    margin: 0 0 20px;
+}
+
+.swiper-pagination {
+  position:relative!important;
+  margin-top: 30px;
+}
+    
+    .testimonials-swiper {
+      display: block!important;
+    }
+
+    .testimonial-card {
+      padding: 24px;
+    }
+
+    .swiper-pagination {
+          position: relative;
+    margin-top: 30px;
+    }
+  }
+
+  @media screen and (max-width: 1023px) and (min-width: 750px) {
+    .testimonials-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+{%- endstyle -%}
+
+<!-- Swiper CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"/>
+
+<section class="customer-testimonials section--padding{% if section.settings.show_divider %} section--divider{% endif %}">
+  <div class="customer-testimonials__container">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="customer-testimonials__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    <!-- Desktop Grid -->
+    <div class="testimonials-grid">
+      {%- for block in section.blocks -%}
+        <div class="testimonial-card" {{ block.shopify_attributes }}>
+          <div class="testimonial-card__stars">
+            {%- for i in (1..block.settings.rating) -%}
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.31818 9.57488L2.55966 12.2894L4.04119 7.8746L0.272727 5.15017H4.88636L6.31818 0.735395L7.75 5.15017H12.3636L8.59517 7.8746L10.0767 12.2894L6.31818 9.57488Z" fill="#D72C0D"/>
+</svg>
+
+            {%- endfor -%}
+          </div>
+          <p class="testimonial-card__content">{{ block.settings.testimonial }}</p>
+          <p class="testimonial-card__author">— {{ block.settings.author }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <!-- Mobile Swiper -->
+    <div class="testimonials-swiper swiper" data-testimonials-swiper>
+      <div class="swiper-wrapper">
+        {%- for block in section.blocks -%}
+          <div class="swiper-slide">
+            <div class="testimonial-card">
+              <div class="testimonial-card__stars">
+                {%- for i in (1..block.settings.rating) -%}
+                  <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.31818 9.57488L2.55966 12.2894L4.04119 7.8746L0.272727 5.15017H4.88636L6.31818 0.735395L7.75 5.15017H12.3636L8.59517 7.8746L10.0767 12.2894L6.31818 9.57488Z" fill="#D72C0D"/>
+</svg>
+
+                {%- endfor -%}
+              </div>
+              <p class="testimonial-card__content">{{ block.settings.testimonial }}</p>
+              <p class="testimonial-card__author">— {{ block.settings.author }}</p>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const swiperElement = document.querySelector('[data-testimonials-swiper]');
+    if (!swiperElement) return;
+
+    new Swiper('[data-testimonials-swiper]', {
+      slidesPerView: 1,
+      spaceBetween: 20,
+      loop: {{ section.settings.enable_loop | json }},
+      autoplay: {% if section.settings.enable_autoplay %}{
+        delay: {{ section.settings.autoplay_delay | times: 1000 }},
+        disableOnInteraction: false,
+      }{% else %}false{% endif %},
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+      },
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Customer Testimonials",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What Our Customers Say"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Slider Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay",
+      "label": "Enable autoplay on mobile",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_delay",
+      "label": "Autoplay delay",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "sec",
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_loop",
+      "label": "Enable continuous loop",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "subtext_color",
+      "label": "Author color",
+      "default": "#999999"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card background color",
+      "default": "#0d0d0d"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star color",
+      "default": "#ff9500"
+    },
+    {
+      "type": "header",
+      "content": "Section Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_divider",
+      "default": false,
+      "label": "Show section divider"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Star rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "testimonial",
+          "label": "Testimonial text",
+          "default": "The fit is absolutely perfect. These jeans are engineered differently—you can feel it immediately."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author name",
+          "default": "Marcus T."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Customer Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "testimonial": "The fit is absolutely perfect. These jeans are engineered differently—you can feel it immediately.",
+            "author": "Marcus T."
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "testimonial": "Best investment I've made in my wardrobe. Premium quality at a price that actually makes sense.",
+            "author": "James L."
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "testimonial": "Finally found jeans that fit my athletic build. The Golden Ratio fit is legit—not marketing fluff.",
+            "author": "Ryan M."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

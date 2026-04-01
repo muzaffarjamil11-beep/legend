@@ -1,0 +1,466 @@
+<style>
+
+ #reviewcards .swiper-button-prev {transform: rotate(180deg);
+  background-image: url("https://cdn.shopify.com/s/files/1/1534/4437/files/Vector_21.svg?v=1728237562") !important;    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+#reviewcards .swiper-button-next {
+  background-image: url("https://cdn.shopify.com/s/files/1/1534/4437/files/Vector_21.svg?v=1728237562") !important;    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+  .swiper-pagination_ReviewSlider {
+        position: relative;
+  }
+
+  .swipecontrols {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+  .swiper-pagination {
+    width: max-content!important;    bottom: 0!important;
+    height: auto;
+  }
+
+  .swiper-pagination-bullet-active {
+    opacity: var(--swiper-pagination-bullet-opacity, 1);
+    background: #000000;
+}
+
+  #reviewcards .fa-star:before {
+    color: {{ section.settings.starcolor }}!important;
+}
+#reviewcards header {
+      display: flex;
+    justify-content: space-between;
+    width: 100%;    
+  line-height: 1;
+}
+#reviewcards strong {
+font-weight: 600;
+}
+#reviewcards .fa-star {
+font-size: 13px;
+}
+#reviewcards p {
+margin: 0px;
+}
+#reviewcards .swiper-button-prev {
+left: 0px!important;height: auto;position: relative;    margin: 0;    width: auto;
+    height: auto;display: flex!important;    width: 18px;
+    bottom: 3px;
+}
+#reviewcards .ReviewSlider {
+
+}
+#reviewcards   .swiper-button-next {
+right: 0px!important;height: auto;    width: auto;
+  position: relative;
+      margin: 0;    width: 18px;
+    bottom: -4px;
+    height: auto;display: flex!important;
+}
+#reviewcards {
+padding-top: {{ section.settings.padding-top }}px;
+padding-bottom: {{ section.settings.padding-bottom }}px;
+  background-color: {{ section.settings.bgcolor }}!important;
+}
+#reviewcards   .swiper-scrollbar {
+display: none!important;
+}
+#reviewcards   .swiper-button-next:after {
+color: black!important;font-size: 21px;        opacity: 0;
+}
+
+#reviewcards  .swiper-button-prev:after {
+color: black!important;  font-size: 21px;        opacity: 0;
+}
+
+#reviewcards   #reviewcard {
+{% if section.settings.enablecard %}
+padding: 20px;
+background: {{ section.settings.cardcolor }}!important;
+{% endif %}
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 10px;
+    text-align: left;
+    border-radius: var(--radius);
+    line-height: 1.6;
+}
+
+#reviewcards   #stars {
+display: flex;
+align-items: center;
+gap: 1px;
+margin-bottom: 4px;
+}
+
+#reviewcards h1 {
+}
+
+#reviewcards  .swiper-scrollbar-drag {
+background: rgb(204 148 155)!important;
+}
+
+#reviewcards h1 {
+margin: 0px;
+    font-weight: 700;
+}
+
+#reviewcards h2 {
+margin: 0px;
+    font-weight: 700;
+}
+
+#reviewcards h3 {
+margin: 0px;
+    font-weight: 700;
+}
+
+#reviewcards h4 {
+margin: 0px;
+    font-weight: 700;
+}
+  
+{% if section.settings.enablecard %}
+#reviewcards .ReviewSlider {
+margin-top: 30px;
+}
+{% else %}
+#reviewcards .ReviewSlider {
+margin-top: 50px;
+}
+{% endif %}
+
+#reviewcards #mainwrapper {
+position: relative;
+}
+
+#reviewcards   .wrap {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 5px;
+text-align: center;
+}
+
+#reviewcards   .swiper-slide {
+position: relative;
+}
+
+#reviewcards   #reviewcard .image {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+#reviewcards   .fa-star:before {
+content: "\f005";
+color: #fb6c83;
+}
+  
+#reviewcards   #name p {
+font-size: 14px;
+      line-height: 1;
+    font-weight: 700;
+    color: black;
+}
+  
+#reviewcards    #name span {
+font-size: 14px;
+}
+  
+#reviewcards   .image img {
+border-radius: 500px;
+width: 32px;
+height: 32px;
+object-fit: cover;
+}
+
+@media screen and (max-width:767px){
+#reviewcards .swiper-button-prev {
+left: 0px!important;height: auto;position: relative;    margin: 0;    width: auto;
+    height: auto;display: flex!important;    width: 18px;
+    bottom: 5px;
+}
+#reviewcards .ReviewSlider {
+
+}
+#reviewcards   .swiper-button-next {
+right: 0px!important;height: auto;    width: auto;
+  position: relative;
+      margin: 0;    width: 18px;
+    bottom: -4px;
+    height: auto;display: flex!important;
+}
+#reviewcards {
+padding-top: {{ section.settings.padding-top-mobile }}px;        overflow: hidden;
+padding-bottom: {{ section.settings.padding-bottom-mobile }}px;
+}
+
+{% if section.settings.enablecard %}
+#reviewcards .ReviewSlider {
+margin-top: 15px;overflow: visible;
+}
+{% else %}
+#reviewcards .ReviewSlider {
+overflow: visible;
+margin-top: 25px;
+}
+{% endif %} 
+
+#reviewcards    .swiper-button-next:after {
+color: black !important;
+font-size: 24px;
+}
+
+#reviewcards   .swiper-button-prev:after {
+color: black !important;
+font-size: 24px;
+}
+}
+</style>
+
+<section id="reviewcards" class="section">
+<div class="page-width">
+
+ {% comment %} <a style="text-decoration: none;" target="_blank" href="https://uk.trustpilot.com/review/www.legendlondon.co" id="customtrustpilot">
+    <div class="trustpilot_wrapper">
+      <p class="rating">Excellent</p>
+      <img class="trustrating" src="https://cdn.shopify.com/s/files/1/1534/4437/files/stars-5.svg?v=1731682648">
+      <p class="pgraph"><b>4,749</b> reviews ons</p>
+      <img class="trustlogo" src="https://cdn.shopify.com/s/files/1/1534/4437/files/wpsp4exgsmm3iuwf2s.svg?v=1731682647">
+    </div>
+  </a>
+  {% endcomment %}
+{% comment %}<div id="trustpilot">
+<!-- TrustBox widget - Micro Combo -->
+<div class="trustpilot-widget" data-locale="en-GB" data-template-id="5419b6ffb0d04a076446a9af" data-businessunit-id="59f705ed0000ff0005af0c72" data-style-height="20px" data-style-width="100%">
+  <a href="https://uk.trustpilot.com/review/www.legendlondon.co" target="_blank" rel="noopener">Trustpilot</a>
+</div>
+<!-- End TrustBox widget -->
+</div>{% endcomment %}
+
+  
+<div class="wrap">
+{{ section.settings.title }}
+{{ section.settings.subtitle }}
+</div>
+
+<div id="mainwrapper">
+
+<div class="swiper ReviewSlider">
+<div class="swiper-wrapper">
+{% for block in section.blocks %}
+{% case block.type %}
+{% when "slide" %}
+<div class="swiper-slide">
+<div id="reviewcard">
+<header>
+<div class="date">{{ block.settings.date }}</div>
+<div id=stars>
+<img class="star" src="https://cdn.shopify.com/s/files/1/1534/4437/files/Vector_20.svg?v=1728235993">
+<img class="star" src="https://cdn.shopify.com/s/files/1/1534/4437/files/Vector_20.svg?v=1728235993">
+<img class="star" src="https://cdn.shopify.com/s/files/1/1534/4437/files/Vector_20.svg?v=1728235993">
+<img class="star" src="https://cdn.shopify.com/s/files/1/1534/4437/files/Vector_20.svg?v=1728235993">
+<img class="star" src="https://cdn.shopify.com/s/files/1/1534/4437/files/Vector_20.svg?v=1728235993">
+</div>  
+</header>
+{{ block.settings.review }}
+<div class="image">
+<div id="name">{{ block.settings.name }}</div>
+</div>
+</div>
+</div>
+{% endcase %}
+{% endfor %}
+</div>
+
+</div>
+
+<div class="swipecontrols">
+<div style="display: block;" class="swiper-button-prev swiper-button-prev_ReviewSlider"></div>
+<div class="swiper-pagination swiper-pagination_ReviewSlider"></div>
+<div style="display: block;" class="swiper-button-next swiper-button-next_ReviewSlider"></div>
+
+</div>
+  
+</div>
+
+</div>
+</section>
+
+<script>
+var swiper = new Swiper(".ReviewSlider", {
+slidesPerView: 3,
+
+spaceBetween: 20,
+ autoplay: {
+    delay: 7500,
+    disableOnInteraction: false,
+  },
+  breakpoints: {
+1: {
+      centeredSlides: true,
+slidesPerView: 1.15,
+  spaceBetween: 10,
+},
+767: {
+slidesPerView: 2,
+},
+1000: {
+slidesPerView: 3,
+},
+},
+pagination: {
+        el: ".swiper-pagination_ReviewSlider",
+      },
+navigation: {
+nextEl: ".swiper-button-next_ReviewSlider",
+prevEl: ".swiper-button-prev_ReviewSlider",
+},
+scrollbar: {
+el: '.swiper-scrollbarsss',
+draggable: true,
+},
+});
+</script>
+
+
+{% schema %}
+{
+"name": "Review Slider",
+"settings": [
+{
+"type": "color",
+"id": "bgcolor",
+"label": "Background color",
+"default": "#ffffff"
+},
+{
+"type": "color",
+"id": "starcolor",
+"label": "Star color",
+"default": "#fb6c83"
+},
+{
+"type": "checkbox",
+"id": "enablecard",
+"label": "Enable card color",
+"default": true
+},
+{
+"type": "color",
+"id": "cardcolor",
+"label": "Card color",
+"default": "#f3f3f3"
+},
+{
+  "type": "richtext",
+  "id": "title",
+  "label": "Title",
+  "default": "<h3>Legends’ Love</h3>"
+},
+{
+  "type": "richtext",
+  "id": "subtitle",
+  "label": "Subtitle",
+  "default": "<p>Rated 4.9/5 by 5,000+ Happy Customers</p>"
+},
+{
+"type": "header",
+"content": "Spacing"
+},
+{
+"type": "range",
+"id": "padding-top",
+"min": 0,
+"max": 200,
+"step": 5,
+"unit": "px",
+"label": "Padding top",
+"default": 100
+},
+{
+"type": "range",
+"id": "padding-bottom",
+"min": 0,
+"max": 200,
+"step": 5,
+"unit": "px",
+"label": "Padding bottom",
+"default": 100
+},
+{
+"type": "range",
+"id": "padding-top-mobile",
+"min": 0,
+"max": 200,
+"step": 5,
+"unit": "px",
+"label": "Padding top (mobile)",
+"default": 100
+},
+{
+"type": "range",
+"id": "padding-bottom-mobile",
+"min": 0,
+"max": 200,
+"step": 5,
+"unit": "px",
+"label": "Padding bottom (mobile)",
+"default": 100
+},
+{
+"type": "header",
+"content": "Title"
+},
+{
+"type": "richtext",
+"id": "heading",
+"label": "Heading",
+"default": "<p>Proven benefits</p>"
+}
+],
+"blocks": [
+{
+"type": "slide",
+"name": "Review",
+"settings": [
+{
+"type": "richtext",
+"id": "date",
+"label": "Date",
+"default": "<p>7 Aug 2024</p>"
+},
+{
+"type": "richtext",
+"id": "review",
+"label": "Review",
+"default": "<p>Although the wait time at this dentist’s office was longer than anticipated, the exceptional quality of care more than compensated for it. The staff exhibited friendliness, expertise, and ensured my comfort throughout the entire visit.</p>"
+},
+{
+"type": "richtext",
+"id": "name",
+"label": "Name",
+"default": "<p>Sophie Dalen</p>"
+}
+]
+},
+],
+"presets": [
+{
+"name": "Review Slider",
+"category": "section"
+}
+]
+}
+{% endschema %}

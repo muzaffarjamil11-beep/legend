@@ -1,0 +1,751 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "narrow": true,
+        "padding_top": 60,
+        "padding_bottom": 72
+      }
+    },
+    "lander_story_XX3naN": {
+      "type": "lander-story",
+      "blocks": {
+        "feature_6RMhLk": {
+          "type": "feature",
+          "settings": {
+            "title": "Physique-Flattering Fit",
+            "description": "Tapered through the chest and arms to sharpen your silhouette. Hugs in the right places, relaxed in the rest.",
+            "icon_type": "check",
+            "custom_icon": "",
+            "icon_background": "#000000"
+          }
+        },
+        "feature_RPQYaL": {
+          "type": "feature",
+          "settings": {
+            "title": "Water & Sweat Resistant",
+            "description": "Advanced hydrophobic coating repels moisture on contact — no sweat patches, no cling, just cool confidence all day.",
+            "icon_type": "check",
+            "custom_icon": "",
+            "icon_background": "#000000"
+          }
+        },
+        "feature_Vb4zyn": {
+          "type": "feature",
+          "settings": {
+            "title": "Premium, Breathable Feel",
+            "description": "Lightweight mercerised cotton with a luxe finish. Feels cool on your skin and stays fresh even in warm conditions.",
+            "icon_type": "check",
+            "custom_icon": "",
+            "icon_background": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "feature_6RMhLk",
+        "feature_RPQYaL",
+        "feature_Vb4zyn"
+      ],
+      "settings": {
+        "media_type": "video",
+        "comparison_video": "shopify://files/videos/Sequence 05.mp4",
+        "video_autoplay": true,
+        "video_controls": false,
+        "comparison_image_1": "shopify://shop_images/legend-london-trousers-stretch-linen-trousers-white-1171957753.jpg",
+        "comparison_label_1": "",
+        "comparison_image_2": "shopify://shop_images/legend-london-joggers-relaxed-jogger-grey-marl-1160672910.jpg",
+        "comparison_label_2": "",
+        "label": "★★★★★ Trusted by 500,000+ Men Worldwide",
+        "title": "20% Off The Best-Fitting Luxe Tee",
+        "description": "<p>Tailored to sculpt your chest and arms - now with sweat and water-repellent tech.</p>",
+        "button_text": "Buy My T-Shirt Now!",
+        "button_link": "#shop_now",
+        "content_background": "#fafafa"
+      }
+    },
+    "multicolumn_HVKXT8": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_nekz3f": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Perfect_Fit_Guarantee.svg",
+            "title": "Distinct Fit",
+            "title_size": "h3",
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "button_style_secondary": false
+          }
+        },
+        "column_8iW7y4": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/waterproof_3.svg",
+            "title": "Waterproof",
+            "title_size": "h3",
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "button_style_secondary": false
+          }
+        },
+        "column_tNnbAk": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Premium_Quality_Fabric_8aa34814-79d6-489a-b9a0-1569ce759384.svg",
+            "title": "Premium Quality Fabric",
+            "title_size": "h3",
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "button_style_secondary": false
+          }
+        },
+        "column_E4BqFm": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Enduring_Comfort_All_Day.svg",
+            "title": "All Day Comfort",
+            "title_size": "h3",
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "column_nekz3f",
+        "column_8iW7y4",
+        "column_tNnbAk",
+        "column_E4BqFm"
+      ],
+      "settings": {
+        "icons": true,
+        "image_ratio": "adapt",
+        "image_position": "center center",
+        "text_alignment": "left",
+        "show_divider": false,
+        "image_width": "full",
+        "columns_desktop": 3,
+        "open_in_new_tab": false,
+        "heading": "",
+        "heading_size": "h1",
+        "heading_alignment": "left",
+        "heading_tag": "h2",
+        "mobile_text_alignment": "left",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "featured_lander_v1_fAn3eA": {
+      "type": "featured_lander_V1",
+      "custom_css": [],
+      "settings": {
+        "collection": "luxe-tees",
+        "products_to_show": 40,
+        "horizontal_scroll": true,
+        "show_view_all": false,
+        "show_divider": false,
+        "step": "",
+        "heading": "Step 1: Pick Your Colour & Size",
+        "headline": "Made to upgrade your physique the second you put it on.",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "heading_tag": "h2",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "image_ratio": "adapt",
+        "image_position": "center center",
+        "enable_image_fill": true,
+        "show_secondary_image": false,
+        "secondary_image_max": 1,
+        "show_vendor": false,
+        "show_rating": false,
+        "show_quick_buy": true,
+        "enable_quick_view": true,
+        "enable_color_swatches": true,
+        "enable_countdown": true,
+        "padding_top": 52,
+        "padding_bottom": 36
+      }
+    },
+    "featured_lander_jeans_v1_BLwwKh": {
+      "type": "featured_lander-jeans_V1",
+      "disabled": true,
+      "settings": {
+        "collection": "mens-jeans",
+        "products_to_show": 40,
+        "horizontal_scroll": true,
+        "show_view_all": false,
+        "show_divider": false,
+        "step": "STEP 2 OF 2",
+        "heading": "Choose Your Free Pair",
+        "headline": "No strings attached. Just add your free jeans and checkout.",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "heading_tag": "h2",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "image_ratio": "adapt",
+        "image_position": "center center",
+        "enable_image_fill": true,
+        "show_secondary_image": false,
+        "secondary_image_max": 1,
+        "show_vendor": false,
+        "show_rating": false,
+        "show_quick_buy": true,
+        "enable_quick_view": true,
+        "enable_color_swatches": true,
+        "enable_countdown": true,
+        "padding_top": 36,
+        "padding_bottom": 52
+      }
+    },
+    "featured_lander_8p6Mqb": {
+      "type": "featured_lander",
+      "settings": {
+        "collection": "mens-jeans",
+        "products_to_show": 40,
+        "horizontal_scroll": true,
+        "show_view_all": false,
+        "show_divider": false,
+        "heading": "Step 2 (OPTIONAL): Finish the Fit",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "heading_tag": "h2",
+        "text": "<p>Complete the outfit with our best-selling jeans or tapered trousers - built to match the Luxe Tee’s physique-enhancing fit.</p>",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "image_ratio": "adapt",
+        "image_position": "center center",
+        "enable_image_fill": true,
+        "show_secondary_image": false,
+        "secondary_image_max": 1,
+        "show_vendor": false,
+        "show_rating": false,
+        "show_quick_buy": true,
+        "enable_quick_view": true,
+        "enable_color_swatches": true,
+        "enable_countdown": true,
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "lander_reviews_MCCNKY": {
+      "type": "lander-reviews",
+      "blocks": {
+        "review_Q7mCj9": {
+          "type": "review",
+          "settings": {
+            "review_date": "Today",
+            "star_rating": 5,
+            "review_text": "Fits perfectly around the chest and arms, no awkward bagginess. It's the only shirt I’ve found that actually makes me look more athletic.",
+            "customer_name": "— Jake T. (United Kingdom)",
+            "customer_avatar": "shopify://shop_images/legend-london-t-shirt-mercerised-t-shirt-black-1160672955.jpg",
+            "customer_initials": "JT",
+            "show_verified_buyer": true,
+            "verified_text": "Verified Buyer",
+            "product_info": "Luxe Tee - Black"
+          }
+        },
+        "review_Hk9hiT": {
+          "type": "review",
+          "settings": {
+            "review_date": "Today",
+            "star_rating": 5,
+            "review_text": "Bought one for my fiancé and he immediately asked me to order two more. Super flattering fit and the quality is unreal.",
+            "customer_name": "— Alicia R. (United Kingdom)",
+            "customer_avatar": "shopify://shop_images/legend-london-t-shirt-mercerised-t-shirt-black-1160672955.jpg",
+            "customer_initials": "AR",
+            "show_verified_buyer": true,
+            "verified_text": "Verified Buyer",
+            "product_info": "Luxe Tee - Black"
+          }
+        },
+        "review_qKaqGm": {
+          "type": "review",
+          "settings": {
+            "review_date": "Yesterday",
+            "star_rating": 5,
+            "review_text": "Never had so many compliments on a plain black tee. Makes me look like I’ve been hitting the gym more than I actually have.",
+            "customer_name": "— Connor B. (United States)",
+            "customer_avatar": "shopify://shop_images/legend-london-t-shirt-mercerised-t-shirt-creme-1160673012.jpg",
+            "customer_initials": "CB",
+            "show_verified_buyer": true,
+            "verified_text": "Verified Buyer",
+            "product_info": "Luxe Tee - White"
+          }
+        },
+        "review_UJqCeF": {
+          "type": "review",
+          "settings": {
+            "review_date": "Yesterday",
+            "star_rating": 5,
+            "review_text": "He wears it nonstop. It’s the first T-shirt he’s ever called ‘perfect’. Just reordered in white and grey too.",
+            "customer_name": "— Lindsay K. (United Kingdom)",
+            "customer_avatar": "shopify://shop_images/legend-london-t-shirt-mercerised-t-shirt-black-1160672955.jpg",
+            "customer_initials": "JD",
+            "show_verified_buyer": true,
+            "verified_text": "Verified Buyer",
+            "product_info": "Luxe Tee - Black"
+          }
+        },
+        "review_4wL7im": {
+          "type": "review",
+          "settings": {
+            "review_date": "Yesterday",
+            "star_rating": 5,
+            "review_text": "Honestly wasn’t expecting it to fit this well. Hugs the right areas without being tight. Keeps me cool and dry all day.",
+            "customer_name": "— Thomas L. (United States)",
+            "customer_avatar": "shopify://shop_images/legend-london-t-shirt-mercerised-t-shirt-black-1160672955.jpg",
+            "customer_initials": "JL",
+            "show_verified_buyer": true,
+            "verified_text": "Verified Buyer",
+            "product_info": "Luxe Tee - Black"
+          }
+        },
+        "review_LQt8WJ": {
+          "type": "review",
+          "settings": {
+            "review_date": "2 days ago",
+            "star_rating": 5,
+            "review_text": "My boyfriend is so picky with clothes, but he was blown away by the fit and quality. He’s already asked for more.",
+            "customer_name": "— Maisie D. (United States)",
+            "customer_avatar": "shopify://shop_images/legend-london-t-shirt-mercerised-t-shirt-black-1160672955.jpg",
+            "customer_initials": "MD",
+            "show_verified_buyer": true,
+            "verified_text": "Verified Buyer",
+            "product_info": "Luxe Tee - Black"
+          }
+        },
+        "review_4dfJ3h": {
+          "type": "review",
+          "settings": {
+            "review_date": "2 days ago",
+            "star_rating": 5,
+            "review_text": "Got these for my boyfriend after seeing an ad. He put one on and both of us just stared - they fit like they were tailored to him. He’s now asked me to get more in other colours.",
+            "customer_name": "— Katie W. (United Kingdom)",
+            "customer_avatar": "shopify://shop_images/legend-london-t-shirt-mercerised-t-shirt-dark-grey-1160673014.jpg",
+            "customer_initials": "KW",
+            "show_verified_buyer": true,
+            "verified_text": "Verified Buyer",
+            "product_info": "Luxe Tee - Grey"
+          }
+        },
+        "review_wfeqx4": {
+          "type": "review",
+          "settings": {
+            "review_date": "2 days ago",
+            "star_rating": 5,
+            "review_text": "Fits like it was tailored. Makes my upper body look more defined, but still comfortable enough to wear all day.",
+            "customer_name": "— Michael R. (United Kingdom)",
+            "customer_avatar": "shopify://shop_images/legend-london-t-shirt-mercerised-t-shirt-creme-1160673012.jpg",
+            "customer_initials": "MR",
+            "show_verified_buyer": true,
+            "verified_text": "Verified Buyer",
+            "product_info": "Luxe Tee - White"
+          }
+        },
+        "review_cLjcja": {
+          "type": "review",
+          "settings": {
+            "review_date": "3 days ago",
+            "star_rating": 5,
+            "review_text": "I bought it as a gift for my husband and he’s basically living in it now. Looks great on him and holds its shape after washing.",
+            "customer_name": "— Christine T. (United States)",
+            "customer_avatar": "shopify://shop_images/legend-london-t-shirt-mercerised-t-shirt-black-1160672955.jpg",
+            "customer_initials": "CT",
+            "show_verified_buyer": true,
+            "verified_text": "Verified Buyer",
+            "product_info": "Luxe Tee - Black"
+          }
+        },
+        "review_K4iVrf": {
+          "type": "review",
+          "settings": {
+            "review_date": "3 days ago",
+            "star_rating": 5,
+            "review_text": "Not your average tee. You can feel the quality instantly and it doesn’t cling or go soggy like others I’ve tried.",
+            "customer_name": "— Nathan S. (United States)",
+            "customer_avatar": "shopify://shop_images/legend-london-t-shirt-mercerised-t-shirt-creme-1160673012.jpg",
+            "customer_initials": "JS",
+            "show_verified_buyer": true,
+            "verified_text": "Verified Buyer",
+            "product_info": "Luxe Tee - White"
+          }
+        },
+        "review_WYKTTf": {
+          "type": "review",
+          "settings": {
+            "review_date": "3 days ago",
+            "star_rating": 5,
+            "review_text": "Wasn’t sure about the price at first, but it’s worth every penny. Easily the best T-shirt I’ve ever owned.",
+            "customer_name": "— Liam S. (United Kingdom)",
+            "customer_avatar": "shopify://shop_images/legend-london-t-shirt-mercerised-t-shirt-dark-grey-1160673014.jpg",
+            "customer_initials": "LS",
+            "show_verified_buyer": true,
+            "verified_text": "Verified Buyer",
+            "product_info": "Luxe Tee - Grey"
+          }
+        },
+        "review_XJTdmH": {
+          "type": "review",
+          "settings": {
+            "review_date": "3 days ago",
+            "star_rating": 5,
+            "review_text": "You know it’s a great product when your girlfriend keeps telling you to wear that shirt again.",
+            "customer_name": "— Ethan M. (United Kingdom)",
+            "customer_avatar": "shopify://shop_images/legend-london-t-shirt-mercerised-t-shirt-black-1160672955.jpg",
+            "customer_initials": "EM",
+            "show_verified_buyer": true,
+            "verified_text": "Verified Buyer",
+            "product_info": "Luxe Tee - Black"
+          }
+        },
+        "review_m9qtVb": {
+          "type": "review",
+          "settings": {
+            "review_date": "4 days ago",
+            "star_rating": 1,
+            "review_text": "Got this for my boyfriend’s birthday. He’s tall and lean and this is the first tee that actually fits him properly. Buying more!",
+            "customer_name": "— Demi H. (United Kingdom)",
+            "customer_avatar": "shopify://shop_images/legend-london-t-shirt-mercerised-t-shirt-dark-grey-1160673014.jpg",
+            "customer_initials": "DH",
+            "show_verified_buyer": true,
+            "verified_text": "Verified Buyer",
+            "product_info": "Luxe Tee - Grey"
+          }
+        }
+      },
+      "block_order": [
+        "review_Q7mCj9",
+        "review_Hk9hiT",
+        "review_qKaqGm",
+        "review_UJqCeF",
+        "review_4wL7im",
+        "review_LQt8WJ",
+        "review_4dfJ3h",
+        "review_wfeqx4",
+        "review_cLjcja",
+        "review_K4iVrf",
+        "review_WYKTTf",
+        "review_XJTdmH",
+        "review_m9qtVb"
+      ],
+      "settings": {
+        "section_title": "“The Only T-Shirts I’ll Wear Now”",
+        "review_count_text": "Trusted by 500,000+ Customers Worldwide",
+        "padding_top": 70,
+        "padding_bottom": 70,
+        "padding_top_mobile": 50,
+        "padding_bottom_mobile": 50
+      }
+    },
+    "lander_ugc_kwdHUj": {
+      "type": "lander-ugc",
+      "blocks": {
+        "video_RPnWdj": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/copy_E2B374C8-CED1-4C23-9300-1BB4ED0F2F3C.mov",
+            "video_url": "",
+            "username": "@james.fit",
+            "verified": true,
+            "caption": "Best fitting jeans I've ever owned. Had to get the BOGO deal! 🔥"
+          }
+        },
+        "video_9Mimdx": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/Legendlondon_M3_Ad18_UGCF.mp4",
+            "video_url": "",
+            "username": "@mikestyle_uk",
+            "verified": true,
+            "caption": "The stretch is unreal. Perfect for leg day and date night 💪"
+          }
+        },
+        "video_BrrYYH": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/SLIM V3.mov",
+            "video_url": "",
+            "username": "@danlifts",
+            "verified": true,
+            "caption": "Finally jeans that fit properly. Getting every color!"
+          }
+        }
+      },
+      "block_order": [
+        "video_RPnWdj",
+        "video_9Mimdx",
+        "video_BrrYYH"
+      ],
+      "settings": {
+        "label": "Confidence Starts With the Right Fit",
+        "title": "Sculpted to Flatter. Designed to Last.",
+        "description": "<p>This isn’t just a T-shirt - it’s engineered with mercerised cotton for a clean, structured drape that fits close around the chest and arms, giving you a more defined silhouette. Finished with a water-repellent layer to resist sweat, spills, and cling — it stays fresh all day, no matter the conditions.</p><p></p>",
+        "show_stats": true,
+        "stat_1_number": "10M+",
+        "stat_1_label": "2.4M+ Views on Social",
+        "stat_2_number": "50k+",
+        "stat_2_label": "Tees Sold This Month",
+        "button_text": "Buy my T-shirt Now!",
+        "button_link": "#shop_now"
+      }
+    },
+    "image_banner_fyqKmH": {
+      "type": "image-banner",
+      "blocks": {
+        "custom_liquid_CqPJTh": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<span style=\"font-size: 12px; color:white;\">★★★★★ Trusted by 500,000+ Men Worldwide</span>"
+          }
+        },
+        "heading_GgLUtm": {
+          "type": "heading",
+          "settings": {
+            "heading": "20% Off The Best-Fitting Luxe Tee",
+            "heading_size": "h1",
+            "heading_tag": "h2"
+          }
+        },
+        "text_yziJpd": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Tailored to sculpt your chest and arms - now with sweat and water-repellent tech.</p><p>This Offer Expires In:</p><p></p>",
+            "text_size": "typeset",
+            "secondary_color": false
+          }
+        },
+        "custom_liquid_YeaXLJ": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'timer_lander_V1' %}"
+          }
+        },
+        "button_4Vzn68": {
+          "type": "button",
+          "settings": {
+            "button_label": "Buy My T-Shirt Now!",
+            "button_link": "#shop_now",
+            "button_size": "medium",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "custom_liquid_CqPJTh",
+        "heading_GgLUtm",
+        "text_yziJpd",
+        "custom_liquid_YeaXLJ",
+        "button_4Vzn68"
+      ],
+      "disabled": true,
+      "settings": {
+        "image": "shopify://shop_images/Legend_BabalShams-8792.jpg",
+        "image_position": "center center",
+        "text_box_position": "middle-center",
+        "text_alignment": "center",
+        "image_ratio": "650px",
+        "show_text_box": false,
+        "full_width": true,
+        "show_divider": false,
+        "image_behavior": "none",
+        "mobile_image": "shopify://shop_images/mobil_version.jpg",
+        "mobile_text_alignment": "center",
+        "mobile_image_ratio": "auto",
+        "stack_images_on_mobile": true,
+        "show_text_below": false,
+        "colors_button_label": "#1a1b18",
+        "colors_button_background": "#ffffff",
+        "colors_text": "#ffffff",
+        "colors_overlay": "#000000",
+        "colors_overlay_opacity": 28,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "lander_faq_tE8BG3": {
+      "type": "lander-faq",
+      "blocks": {
+        "faq_epNpzD": {
+          "type": "faq",
+          "settings": {
+            "question": "What makes these t-shirts different?",
+            "answer": "<p>Our Luxe Mercerised Tees are crafted with a unique mercerised cotton blend that’s sweat-resistant, water-repellent, and engineered to sculpt your upper body - all while feeling unbelievably soft.</p><p></p><p></p>"
+          }
+        },
+        "faq_icjR9V": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I care for the Luxe Tee?",
+            "answer": "<p>Wash cold on a gentle cycle and hang dry to preserve the fabric’s finish and fit. Avoid tumble drying and high-heat ironing to maintain the sweat- and water-resistant properties.</p>"
+          }
+        },
+        "faq_ThDTa3": {
+          "type": "faq",
+          "settings": {
+            "question": "Is the water resistance permanent?",
+            "answer": "<p>The water-repellent finish is long-lasting but will naturally reduce over time with heavy wear and repeated washing. To maintain it longer, follow the care instructions closely.</p>"
+          }
+        },
+        "faq_DUejwQ": {
+          "type": "faq",
+          "settings": {
+            "question": "When does this offer end?",
+            "answer": "<p>It’s a limited-time deal. The countdown timer shows how long you’ve got left. Once it’s gone, it’s gone.</p>"
+          }
+        },
+        "faq_nEXRgH": {
+          "type": "faq",
+          "settings": {
+            "question": "Do they shrink in the wash?",
+            "answer": "<p>No - the fabric is pre-treated to minimise shrinkage. Just stick to cold water and air-drying, and the fit will stay dialled in.</p>"
+          }
+        },
+        "faq_KjMgyk": {
+          "type": "faq",
+          "settings": {
+            "question": "What’s your return policy?",
+            "answer": "<p>We offer hassle-free 30-day returns. If they don’t fit perfectly, send them back for a full refund or exchange.</p>"
+          }
+        },
+        "faq_pKxGP7": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I find my size?",
+            "answer": "<p>Our t-shirts run true to size with a tailored, athletic fit. Use the size guide for help - and if you’re between sizes, we recommend sizing up.</p>"
+          }
+        },
+        "faq_WCYHe8": {
+          "type": "faq",
+          "settings": {
+            "question": "How fast is delivery?",
+            "answer": "<p>UK: 2–3 business days<br/><br/>EU: 3–5 business days<br/><br/>Express options are available at checkout. All  orders include <strong>tracked shipping</strong>.</p>"
+          }
+        },
+        "faq_LURPE7": {
+          "type": "faq",
+          "settings": {
+            "question": "What makes your fit different?",
+            "answer": "<p>Legend tees are engineered using the <strong>Golden Ratio</strong> to enhance the masculine physique. With premium 4-way stretch, they move with you and hold their shape all day.</p>"
+          }
+        },
+        "faq_KHiC3y": {
+          "type": "faq",
+          "settings": {
+            "question": "Are these t-shirts true to size?",
+            "answer": "<p>Yes. Our sizing is designed to enhance your physique without feeling tight or restrictive. We recommend ordering your usual size, but you can check our size guide if you're unsure.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_epNpzD",
+        "faq_icjR9V",
+        "faq_ThDTa3",
+        "faq_DUejwQ",
+        "faq_nEXRgH",
+        "faq_KjMgyk",
+        "faq_pKxGP7",
+        "faq_WCYHe8",
+        "faq_LURPE7",
+        "faq_KHiC3y"
+      ],
+      "settings": {
+        "label": "Got Questions?",
+        "title": "Let’s Clear Everything Up Before You Buy",
+        "columns": "2",
+        "column_1_title": "About The T-Shirts & Ordering",
+        "column_2_title": "Shipping, Sizing & Returns"
+      }
+    },
+    "lander_founder_e9P676": {
+      "type": "lander-founder",
+      "blocks": {
+        "value_XK8kc8": {
+          "type": "value",
+          "settings": {
+            "number": "01",
+            "title": "Engineered to Fit",
+            "description": "Every seam, taper, and curve is designed to highlight your best features - not hide them."
+          }
+        },
+        "value_jV8zhk": {
+          "type": "value",
+          "settings": {
+            "number": "02",
+            "title": "Tried. Tested. Trusted.",
+            "description": "Over 500,000 men have made the switch. Real athletes, real results, real reviews."
+          }
+        },
+        "value_W7wpfw": {
+          "type": "value",
+          "settings": {
+            "number": "03",
+            "title": "Quality That Lasts",
+            "description": "We don’t cut corners. Just durable design, and long-lasting stretch that never sags."
+          }
+        }
+      },
+      "block_order": [
+        "value_XK8kc8",
+        "value_jV8zhk",
+        "value_W7wpfw"
+      ],
+      "settings": {
+        "label": "Why We Started Legend London",
+        "title": "We were tired of choosing between jeans that looked good and jeans that fit.",
+        "image": "shopify://shop_images/Legend_BabalShams-8764.jpg",
+        "show_quote_mark": true,
+        "quote": "As guys who take fitness seriously, we’d spend hours in the gym building our physiques, only to struggle finding jeans that actually fit our legs without looking like parachutes at the waist.",
+        "story_text_1": "After trying every brand on the high street and burning through our savings on tailoring, we decided to solve this problem ourselves. We spent 18 months perfecting our fit, testing on over 50 different body types, and obsessing over every detail.",
+        "story_text_2": "Premium denim with tailored comfort that just fits — no compromises. No more awkward sizing. No more style vs. comfort dilemmas. Just jeans that feel like they were made for you — because they were.",
+        "founder_name": "Arab & Alaa",
+        "founder_title": "Founders, Legend London",
+        "show_cta": true,
+        "cta_heading": "Join 500,000+ Men Who’ve upgraded their fit - and their confidence - with Legend London",
+        "cta_subtitle": "Upgrade your wardrobe. Boost your confidence. And do it while this offer lasts.",
+        "cta_button_text": "Claim my free pair of jeans now",
+        "cta_button_link": "shopify://pages/lander-v1",
+        "background_color": "#000000",
+        "text_color": "#ffffff",
+        "label_color": "#999999",
+        "body_text_color": "#cccccc",
+        "border_color": "#333333",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "button_hover_background": "#f0f0f0"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "lander_story_XX3naN",
+    "multicolumn_HVKXT8",
+    "featured_lander_v1_fAn3eA",
+    "featured_lander_jeans_v1_BLwwKh",
+    "featured_lander_8p6Mqb",
+    "lander_reviews_MCCNKY",
+    "lander_ugc_kwdHUj",
+    "image_banner_fyqKmH",
+    "lander_faq_tE8BG3",
+    "lander_founder_e9P676"
+  ]
+}

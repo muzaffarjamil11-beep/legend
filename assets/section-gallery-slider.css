@@ -1,0 +1,228 @@
+.gallery__slider-wrapper {
+  --font-body-family: var(--font-heading-family);
+  
+  font-family: var(--font-body-family);
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  padding-top: var(--section-padding-top);
+  padding-bottom: var(--section-padding-bottom);
+}
+
+.gallery__slider-wrapper .title-wrapper {
+  margin-bottom: 32px;
+}
+
+.gallery__slider-wrapper .title-wrapper .title {
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+.gallery__slider-container {
+  --gap: 16px;
+  width: 100%;
+  position: relative;
+}
+
+.gallery__slider-container:before,
+.gallery__slider-container:after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8.88888889%;
+  z-index: 1;
+}
+
+.gallery__slider-container:before {
+  left: 0;
+  background: linear-gradient(90deg, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.gallery__slider-container:after {
+  right: 0;
+  background: linear-gradient(270deg, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.gallery__slider {
+  position: relative;
+}
+
+.gallery__slider:not(.flickity-enabled) {
+  display: flex;
+  overflow: hidden;
+}
+
+.gallery__slide {
+  width: 35.5555556%;
+  flex-shrink: 0;
+  margin-right: var(--gap);
+}
+
+.gallery__item {
+  width: 100%;
+  position: relative;
+}
+
+.gallery__item:before {
+  content: '';
+  display: block;
+  padding-bottom: 125%;
+}
+
+.gallery__item img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.gallery__item .placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.gallery__item:hover .gallery__item-icon {
+  transform: scale(1.1);
+}
+
+.gallery__item.playing .gallery__item-icon {
+  opacity: 0;
+}
+
+.gallery__item-icon {
+  position: absolute;
+  inset: 0;
+  width: 64px;
+  height: 64px;
+  margin: auto;
+  transition: all 0.3s ease-in-out;
+  pointer-events: none;
+  cursor: pointer;
+}
+
+.gallery__slider-button-wrapper {
+  margin-top: 32px;
+  text-align: center;
+}
+
+.gallery__slider-button-wrapper .button {
+  min-width: 280px;
+  min-height: 48px;
+  font-family: var(--font-body-family);
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: normal;
+  margin: 0 0 12px;
+}
+
+@media (max-width: 749px) {
+  .gallery__slider-wrapper .page-width {
+    padding: 0 20px;
+  }
+}
+
+@media (min-width: 750px) {
+  .gallery__slider-wrapper .title-wrapper .title {
+    font-size: 32px;
+  }
+  
+  .gallery__slider-container {
+    --gap: 24px;
+  }
+
+  .gallery__slider-container:before,
+  .gallery__slider-container:after {
+    width: calc(20% - var(--gap) * 0.666666667);
+  }
+
+  .gallery__slide {
+    width: calc(33.333333% - var(--gap) * 0.666666667);
+  }
+}
+
+@media (min-width: 990px) {
+  .gallery__slider-wrapper .title-wrapper {
+    margin-bottom: 48px;
+  }
+
+  .gallery__slider-container {
+    --gap: 30px;
+  }
+  
+  .gallery__slider-wrapper .title-wrapper .title {
+    font-size: 36px;
+  }
+
+  .gallery__slider-container:before,
+  .gallery__slider-container:after {
+    width: calc(20% - var(--gap) * 0.8);
+  }
+
+  .gallery__slider-container:before {
+    background: linear-gradient(90deg, rgb(var(--color-background)) 56.05%, rgba(var(--color-background), 0) 136.52%);
+  }
+  
+  .gallery__slider-container:after {
+    background: linear-gradient(270deg, rgb(var(--color-background)) 56.05%, rgba(var(--color-background), 0) 136.52%);
+  }
+
+  .gallery__slide {
+    width: calc(20% - var(--gap) * 0.8);
+  }
+
+  .gallery__slider-button-wrapper {
+    margin-top: 48px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .gallery__slider-container {
+    --gap: 40px;
+  }
+}
+
+.gallery__slider-container.scroll-inifinite {
+  display: flex;
+  overflow: hidden;
+}
+
+.gallery__slider-container.scroll-inifinite:before {
+  background: linear-gradient(90deg, rgb(var(--color-background)) 42%, rgba(var(--color-background), 0) 100%);
+}
+
+.gallery__slider-container.scroll-inifinite:after {
+  background: linear-gradient(270deg, rgb(var(--color-background)) 42%, rgba(var(--color-background), 0) 100%);
+}
+
+.scroll-inifinite .gallery__slider {
+  flex-shrink: 0;
+  animation: gallerySlider 50s linear infinite;
+}
+
+.scroll-inifinite .gallery__slide {
+  width: 128px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 750px) {
+  .scroll-inifinite .gallery__slide {
+    width: 256px;
+  }
+}
+
+@keyframes gallerySlider {
+  0% {
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}

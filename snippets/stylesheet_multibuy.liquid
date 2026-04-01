@@ -1,0 +1,25 @@
+{% comment %}
+<div class="multibuy_box" data-expanded="true" onclick="this.setAttribute('data-expanded', this.getAttribute('data-expanded') === 'true' ? 'false' : 'true')">
+ <div class="multi_heading">
+   <p><b>Buy 1 Get 1 50% OFF ALL bottoms</b></p>
+   <svg class="arrow" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+     <path d="m64 88c-1.023 0-2.047-.391-2.828-1.172l-40-40c-1.563-1.563-1.563-4.094 0-5.656s4.094-1.563 5.656 0l37.172 37.172 37.172-37.172c1.563-1.563 4.094-1.563 5.656 0s1.563 4.094 0 5.656l-40 40c-.781.781-1.805 1.172-2.828 1.172z"/>
+   </svg>
+ </div>
+ <div class="multi_content">
+   <p>
+   <ul>
+     <li>
+       <div class="icon_wrap">
+         <img src="https://cdn.shopify.com/s/files/1/1534/4437/files/trouser.svg?v=1736193376">
+         <img src="https://cdn.shopify.com/s/files/1/1534/4437/files/trouser.svg?v=1736193376">
+       </div>
+       <span>
+         <b>{{ product.price | times: 0.75 | round | money }}</b> each when you buy 2+ Bottoms
+       </span>
+     </li>
+   </ul>
+   </p>
+ </div>
+</div>
+{% endcomment %}

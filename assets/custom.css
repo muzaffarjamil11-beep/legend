@@ -1,0 +1,102 @@
+
+
+variant-selects {
+    display: flex!important;
+    flex-direction: column-reverse!important;
+}
+
+
+
+
+
+@media (max-width: 750px) {
+.image-with-text__content {
+    text-align: center;
+}
+ #section-featured-collection-new .page-width {
+    padding: 0px!important;
+  }
+
+    .icon_wrap {
+        margin-bottom: 5px!important;
+    }
+
+#section-featured-collection-new .card-information__wrapper {
+    padding: 10px!important;
+    padding-top: 0px!important;
+}
+#section-featured-collection-new .product-grid {
+    column-gap: 2px!important;
+}
+
+#section-featured-collection-new  .badgenew {
+    font-size: 10px!important;
+    padding: 2px 6px!important;
+}
+
+.badgenew {
+    font-size: 10px!important;
+    padding: 2px 6px!important;
+}
+
+.collection-hero {
+      padding-top: 0px!important;
+    padding-bottom: 10px!important;
+}
+
+.image-with-text__heading {
+    font-size: 21px!important;
+    text-align: center!important;
+    margin: 0 auto!important;
+}
+.image-with-text__content>*+* {
+    margin-top: 10px!important;
+}
+
+.product-count {
+    padding-top: 10px;
+    margin-bottom: -10px;
+}
+
+    .multibuy_collection_wrap h2 {
+        font-size: 27px !important;
+    }
+
+#section-featured-collection-new .button {
+    font-size: 11px!important;
+    letter-spacing: 1px!important;
+}
+#section-featured-collection-new  .card-information__text {
+    font-size: 13px!important;
+}
+
+.icon.icon-cart, .icon.icon-hamburger {
+      height: auto!important;
+    width: 20px!important;
+}
+
+.card--color-name.light {
+  font-size: 11px !important;
+    margin-top: 1px !important;
+}
+
+.icon.icon-search {
+      height: auto !important;
+    width: 17px !important;
+}
+
+.product-grid-container.page-width-full {
+      padding: 0px!important;
+}
+
+  .image-with-text__content .button {
+        margin-top: 16px !important;
+    }
+
+.product-grid-container .card-information__wrapper {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+}
+  /* ---------------------------------------- */
+ 

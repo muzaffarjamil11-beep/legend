@@ -1,0 +1,1110 @@
+<style>
+  .trustpilot-reviews-{{ section.id }} {
+    padding: {{ section.settings.padding_top_desktop }}px 0 {{ section.settings.padding_bottom_desktop }}px;
+    background-color: {{ section.settings.background_color }};
+  }
+
+  .swiper-button-next svg, .swiper-button-prev svg {
+    max-width: 18px;
+}
+
+  .trustpilot-reviews-{{ section.id }} .reviews-container {
+    grid-column-gap: 35px;
+    grid-row-gap: 0;
+    grid-template-rows: auto;
+    grid-template-columns: 200px 1fr;
+    display: grid;
+        align-items: center;
+            font-family: system-ui;
+            max-width: 1350px;
+    margin: 0 auto;
+        width: 100%;
+    padding-left: 25px;
+    padding-right: 25px;
+        padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .verified-badge img {
+    width: 14px;
+}
+
+  .trustpilot-reviews-{{ section.id }} .reviews-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 0;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    height: max-content;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .trustpilot-reviews-{{ section.id }} .rating-summary {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px;
+
+  }
+
+  .trustpilot-logo {
+    max-width: 105px;
+    margin: 0 auto;
+}
+
+   .trustpilot-reviews-{{ section.id }} u {
+font-weight: 500;
+}
+
+  .trustpilot-reviews-{{ section.id }} .excellent-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: #191919;
+    margin-bottom: 5px;
+
+  }
+
+  .trustpilot-reviews-{{ section.id }} .stars-large {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .trustpilot-reviews-{{ section.id }} .star {
+    width: {{ section.settings.star_size }}px;
+    height: {{ section.settings.star_size }}px;
+    background: {{ section.settings.star_color }};
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  }
+
+  .trustpilot-reviews-{{ section.id }} .star.half {
+    background: linear-gradient(90deg, {{ section.settings.star_color }} 50%, #ddd 50%);
+  }
+
+  .trustpilot-reviews-{{ section.id }} .reviews-info {
+    margin-left: auto;
+    text-align: right;
+    margin: 0px!important;
+  }
+
+  .trustpilot-reviews-{{ section.id }} .reviews-count {
+font-size: 13px;
+    color: #191919;
+    margin-bottom: 12px;
+  }
+
+  .trustpilot-reviews-{{ section.id }} .trustpilot-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: {{ section.settings.logo_font_size }}px;
+    font-weight: 600;
+    color: {{ section.settings.logo_color }};
+    font-family: {{ section.settings.font_family }};
+  }
+
+  .trustpilot-reviews-{{ section.id }} .trustpilot-star {
+    width: 20px;
+    height: 20px;
+    background: {{ section.settings.star_color }};
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  }
+
+  .trustpilot-reviews-{{ section.id }} .swiper {
+    width: 100%;
+    padding-bottom: 20px;
+    position: relative;
+        max-width: 94%;
+  }
+
+  .trustpilot-reviews-{{ section.id }} .review-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease;
+  }
+
+  .trustpilot-reviews-{{ section.id }} .review-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .trustpilot-reviews-{{ section.id }} .review-stars {
+    display: flex;
+    gap: 2px;
+  }
+
+  .trustpilot-reviews-{{ section.id }} .review-star {
+    width: 16px;
+    height: 16px;
+    background: {{ section.settings.star_color }};
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  }
+
+  .trustpilot-reviews-{{ section.id }} .verified-badge {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: {{ section.settings.verified_text_color }};
+    font-size: 12px;
+  }
+
+  .review-stars img {
+  max-width: 100px;
+}
+
+  .trustpilot-reviews-{{ section.id }} .checkmark {
+    width: 14px;
+    height: 14px;
+    background: {{ section.settings.verified_badge_color }};
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+  }
+
+  .trustpilot-reviews-{{ section.id }} .review-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #191919;
+    margin-bottom: 5px;
+    line-height: 1.3;
+        display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .trustpilot-reviews-{{ section.id }} .review-content {
+    margin-bottom: 10px;
+    flex-grow: 1;
+    line-height: 1.5;
+    font-size: 13px;
+        display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .trustpilot-reviews-{{ section.id }} .review-footer {
+    display: flex;
+justify-content: start;
+    align-items: center;
+    font-size: 12px;
+    color: #636363;
+    gap: 5px;
+  }
+
+  .trustpilot-reviews-{{ section.id }} .reviewer-name {
+      font-weight: 600;
+    color: #636363;
+  }
+
+  .trustpilot-reviews-{{ section.id }} .swiper-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+  }
+
+  .trustpilot-reviews-{{ section.id }} .swiper-button-next-{{ section.id }},
+  .trustpilot-reviews-{{ section.id }} .swiper-button-prev-{{ section.id }} {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    border: 1px solid {{ section.settings.nav_button_border }};
+    border-radius: 50%;
+    background: {{ section.settings.nav_button_background }};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: {{ section.settings.nav_button_color }};
+    z-index: 10;
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .trustpilot-reviews-{{ section.id }} .swiper-button-next-{{ section.id }} {
+    right: -18px;
+  }
+
+  .trustpilot-reviews-{{ section.id }} .swiper-button-prev-{{ section.id }} {
+    left: -18px;
+  }
+
+
+  .trustpilot-reviews-{{ section.id }} .swiper-button-next-{{ section.id }}.swiper-button-disabled,
+  .trustpilot-reviews-{{ section.id }} .swiper-button-prev-{{ section.id }}.swiper-button-disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  .trustpilot-reviews-{{ section.id }} .swiper-button-next-{{ section.id }}:after,
+  .trustpilot-reviews-{{ section.id }} .swiper-button-prev-{{ section.id }}:after {
+    content: '';
+    font-size: 0;
+  }
+
+  .trustpilot-reviews-{{ section.id }} .showing-text {
+    font-size: {{ section.settings.navigation_text_size }}px;
+    color: {{ section.settings.navigation_text_color }};
+    font-family: {{ section.settings.font_family }};
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .trustpilot-reviews-{{ section.id }} .nav-buttons {
+    display: flex;
+    gap: 10px;
+  }
+
+  .trustpilot-reviews-{{ section.id }} .nav-btn {
+    width: {{ section.settings.nav_button_size }}px;
+    height: {{ section.settings.nav_button_size }}px;
+    border: 1px solid {{ section.settings.nav_button_border }};
+    border-radius: 50%;
+    background: {{ section.settings.nav_button_background }};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: {{ section.settings.nav_button_color }};
+  }
+
+  .trustpilot-reviews-{{ section.id }} .nav-btn:hover {
+    border-color: {{ section.settings.star_color }};
+    color: {{ section.settings.star_color }};
+    background: {{ section.settings.nav_button_hover_bg }};
+  }
+
+  .trustpilot-reviews-{{ section.id }} .nav-btn.swiper-button-disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  .tp-footer {
+display: none!important;
+}
+
+.mobile_title {
+display: none;
+  }
+
+  /* Mobile responsiveness */
+
+  @media (max-width: 768px) {
+
+    .mobile_title {
+      display: block;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 21px;
+    margin-top: 0px!important;
+  }
+
+   .trustpilot-reviews-{{ section.id }} .swiper-button-next-{{ section.id }} {
+    right: 0px;
+  }
+
+  .trustpilot-reviews-{{ section.id }} .swiper-button-prev-{{ section.id }} {
+    left: 0px;
+  }
+
+  .trustpilot-reviews-{{ section.id }} {
+    padding: {{ section.settings.padding_top_mobile }}px 0 {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+
+
+  .trustpilot-reviews-{{ section.id }} .reviews-container {
+    grid-template-columns: 1fr;
+  }
+
+  .review-card {
+    transition: transform 0.2s ease;
+    border-bottom: 1px solid #dde2e8;
+    padding-bottom: 15px;
+}
+
+    .trustpilot-reviews-{{ section.id }} .reviews-header {
+      flex-direction: column;
+      align-items: flex-start;
+      display: none;
+    }
+
+
+
+    .trustpilot-reviews-{{ section.id }} .reviews-info {
+      margin-left: 0;
+      text-align: left;
+    }
+
+    .trustpilot-reviews-{{ section.id }} .excellent-text {
+      font-size: {{ section.settings.header_font_size | minus: 8 }}px;
+    }
+
+    .tp-footer {
+        display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 12px;
+    gap: 1px;
+}
+
+
+ .trustpilot-reviews-{{ section.id }} .reviews-container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+
+  .trustpilot-reviews-{{ section.id }} .swiper {
+        max-width: 78%;
+  }
+
+
+      .tp-footer img {
+          max-width: 85px;
+        margin-top: 5px;
+}
+
+
+.tp-footer u {
+    text-decoration: underline;
+    font-weight: 600;
+    color: black;
+}
+.tp-footer b {
+    font-weight: 600;
+    color: black;
+}
+  .tp-footer {
+display: flex!important;
+}
+
+
+  }
+
+  .stars-large img {
+width: 160px;
+}
+
+.swiper-container, .swiper {
+  width: 100%;
+  max-width: 100%;
+  max-height: 100vh;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+}
+</style>
+
+<div class="trustpilot-reviews-{{ section.id }}">
+  <div class="reviews-container section   section-blends section-full">
+    {% if section.settings.show_header %}
+      <div class="reviews-header">
+        <div class="rating-summary">
+          <div class="excellent-text">{{ section.settings.rating_text }}</div>
+          <div class="stars-large">
+            <img src="https://cdn.shopify.com/s/files/1/0924/3502/2169/files/stars-4.5_bf45aff8-90f0-47ef-870b-f94be5e81f84.svg?v=1754230872">
+          </div>
+        </div>
+        
+        {% if section.settings.show_review_count or section.settings.show_trustpilot_logo %}
+          <div class="reviews-info">
+            {% if section.settings.show_review_count %}
+              <div class="reviews-count">Based on <u>{{ section.settings.review_count | default: 5826 }} reviews</u></div>
+            {% endif %}
+            {% if section.settings.show_trustpilot_logo %}
+              <div class="trustpilot-logo">
+                <img src="https://cdn.shopify.com/s/files/1/0924/3502/2169/files/mom2zmh42ymdvsbuns.svg?v=1754231825">
+                </div>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+
+    {% if section.settings.mobile_title != blank %}
+    <h2 class="mobile_title">{{section.settings.mobile_title}}</h2>
+    {% endif %}
+
+    <div class="swiper-container">
+
+    {% if section.blocks.size > 0 %}
+      <div class="swiper reviewsSwiper-{{ section.id }}">
+        <div class="swiper-wrapper">
+          {% for block in section.blocks %}
+            <div class="swiper-slide" {{ block.shopify_attributes }}>
+              <div class="review-card">
+                <div class="review-header">
+                  <div class="review-stars">
+                    <img src="https://cdn.shopify.com/s/files/1/0924/3502/2169/files/stars-5.svg?v=1754230874">
+                  </div>
+                  {% if block.settings.show_verified %}
+                    <div class="verified-badge">
+                      <img src="https://cdn.shopify.com/s/files/1/0924/3502/2169/files/check.svg?v=1754231746">
+                      <span>{{ block.settings.verified_text | default: 'Verified' }}</span>
+                    </div>
+                  {% endif %}
+                </div>
+                
+                {% if block.settings.review_title != blank %}
+                  <div class="review-title">{{ block.settings.review_title }}</div>
+                {% endif %}
+                
+                {% if block.settings.review_content != blank %}
+                  <div class="review-content">{{ block.settings.review_content }}</div>
+                {% endif %}
+                
+                <div class="review-footer">
+                  {% if block.settings.reviewer_name != blank %}
+                    <div class="reviewer-name">{{ block.settings.reviewer_name }},</div>
+                  {% endif %}
+                  {% if block.settings.review_date != blank %}
+                    <div class="review-time">{{ block.settings.review_date }}</div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+              {% if section.settings.show_navigation %}
+          <div class="swiper-button-prev swiper-button-prev-{{ section.id }}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15,18 9,12 15,6"></polyline>
+            </svg>
+          </div>
+          <div class="swiper-button-next swiper-button-next-{{ section.id }}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9,18 15,12 9,6"></polyline>
+            </svg>
+          </div>
+        {% endif %}
+
+      </div>
+      
+    {% endif %}
+
+    <div class="tp-footer">
+
+        <div>
+            <span><b>Rated {{section.settings.score_count}} / 5 | Excellent</b></span>
+             {% if section.settings.show_review_count %}
+            <u>{{section.settings.review_count}} reviews</u>
+             {% endif %}
+            </div>
+        <img src="https://cdn.shopify.com/s/files/1/0924/3502/2169/files/mom2zmh42ymdvsbuns.svg?v=1754231825">
+    </div>
+  </div>
+</div>
+
+
+<script>
+    const swiper{{ section.id | replace: '-', '_' }} = new Swiper('.reviewsSwiper-{{ section.id }}', {
+      slidesPerView: 1,
+      spaceBetween: 30,
+      navigation: {
+        nextEl: '.swiper-button-next-{{ section.id }}',
+        prevEl: '.swiper-button-prev-{{ section.id }}',
+      },
+      breakpoints: {
+        640: {
+          slidesPerView: 1,
+          spaceBetween: 30,
+        },
+        768: {
+          slidesPerView: 2,
+          spaceBetween: 30,
+        },
+        1024: {
+          slidesPerView: 3,
+          spaceBetween: 30,
+        },
+                1300: {
+          slidesPerView: 4,
+          spaceBetween: 30,
+        },
+      },
+      loop: {{ section.settings.enable_loop }},
+      autoplay: {% if section.settings.enable_autoplay %}{
+        delay: {{ section.settings.autoplay_delay | times: 1000 }},
+        disableOnInteraction: false,
+      }{% else %}false{% endif %},
+      grabCursor: true,
+    });
+</script>
+
+{% schema %}
+{
+  "name": "Trustpilot Reviews",
+  "tag": "section",
+  "class": "section-trustpilot-reviews",
+  "settings": [
+        {
+      "type": "text",
+      "id": "mobile_title",
+      "label": "Mobile title",
+      "default": "Legends Love"
+    },
+    {
+      "type": "header",
+      "content": "General Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_header",
+      "label": "Show header section",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "rating_text",
+      "label": "Rating text",
+      "default": "Excellent"
+    },
+    {
+      "type": "range",
+      "id": "rating",
+      "label": "Overall rating",
+      "min": 1,
+      "max": 5,
+      "step": 0.5,
+      "default": 4.5
+    },
+    {
+      "type": "checkbox",
+      "id": "show_review_count",
+      "label": "Show review count",
+      "default": true
+    },
+        {
+      "type": "text",
+      "id": "score_count",
+      "label": "Score",
+      "default": "4.4"
+    },
+    {
+      "type": "number",
+      "id": "review_count",
+      "label": "Number of reviews",
+      "default": 5826
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trustpilot_logo",
+      "label": "Show platform logo",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Platform name",
+      "default": "Trustpilot"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section background",
+      "default": "#f9f9f9"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Container background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "review_card_background",
+      "label": "Review card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star color",
+      "default": "#00b67a"
+    },
+    {
+      "type": "color",
+      "id": "header_text_color",
+      "label": "Header text color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "subtext_color",
+      "label": "Subtext color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "logo_color",
+      "label": "Logo text color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "verified_badge_color",
+      "label": "Verified badge color",
+      "default": "#00b67a"
+    },
+    {
+      "type": "color",
+      "id": "verified_text_color",
+      "label": "Verified text color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "review_title_color",
+      "label": "Review title color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "review_content_color",
+      "label": "Review content color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "review_footer_color",
+      "label": "Review footer color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card border color",
+      "default": "#e0e0e0"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "font_picker",
+      "id": "font_family",
+      "label": "Font family",
+      "default": "assistant_n4"
+    },
+    {
+      "type": "range",
+      "id": "header_font_size",
+      "label": "Header font size",
+      "min": 20,
+      "max": 48,
+      "step": 2,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "subtext_font_size",
+      "label": "Subtext font size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "logo_font_size",
+      "label": "Logo font size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "review_title_size",
+      "label": "Review title size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "review_content_size",
+      "label": "Review content size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "review_footer_size",
+      "label": "Review footer size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "Container max width",
+      "min": 800,
+      "max": 1600,
+      "step": 50,
+      "default": 1200,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Desktop padding top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Desktop padding bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Mobile padding top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Mobile padding bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Container border radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "label": "Card border radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "star_size",
+      "label": "Header star size",
+      "min": 16,
+      "max": 32,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shadow",
+      "label": "Show container shadow",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "card_hover_effect",
+      "label": "Enable card hover effect",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Carousel Settings"
+    },
+    {
+      "type": "range",
+      "id": "slides_mobile",
+      "label": "Slides per view (mobile)",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "slides_tablet",
+      "label": "Slides per view (tablet)",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "slides_desktop",
+      "label": "Slides per view (desktop)",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "slide_spacing",
+      "label": "Space between slides",
+      "min": 10,
+      "max": 40,
+      "step": 5,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_loop",
+      "label": "Enable infinite loop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay",
+      "label": "Enable autoplay",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_delay",
+      "label": "Autoplay delay",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 5,
+      "unit": "s"
+    },
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_navigation",
+      "label": "Show navigation",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "navigation_text",
+      "label": "Navigation text",
+      "default": "Showing our 5 star reviews"
+    },
+    {
+      "type": "range",
+      "id": "navigation_text_size",
+      "label": "Navigation text size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "navigation_text_color",
+      "label": "Navigation text color",
+      "default": "#666666"
+    },
+    {
+      "type": "range",
+      "id": "nav_button_size",
+      "label": "Navigation button size",
+      "min": 28,
+      "max": 48,
+      "step": 2,
+      "default": 36,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "nav_button_background",
+      "label": "Nav button background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "nav_button_hover_bg",
+      "label": "Nav button hover background",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "color",
+      "id": "nav_button_color",
+      "label": "Nav button color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "nav_button_border",
+      "label": "Nav button border",
+      "default": "#dddddd"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "range",
+          "id": "star_rating",
+          "label": "Star rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "review_title",
+          "label": "Review title",
+          "default": "Great product!"
+        },
+        {
+          "type": "textarea",
+          "id": "review_content",
+          "label": "Review content",
+          "default": "I love this product! It exceeded my expectations."
+        },
+        {
+          "type": "text",
+          "id": "reviewer_name",
+          "label": "Reviewer name",
+          "default": "John Doe"
+        },
+        {
+          "type": "text",
+          "id": "review_date",
+          "label": "Review date",
+          "default": "2 days ago",
+          "info": "You can use relative dates like '2 days ago' or specific dates"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_verified",
+          "label": "Show verified badge",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "verified_text",
+          "label": "Verified badge text",
+          "default": "Verified"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trustpilot Reviews",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "review_title": "Love my striped pajamas the...",
+            "review_content": "Love my striped pajamas! They are lightweight and very comfortable!",
+            "reviewer_name": "Donna DiBernardo",
+            "review_date": "11 hours ago"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "review_title": "silky",
+            "review_content": "silky, comfortable, less bacteria , I Hope, very pretty",
+            "reviewer_name": "Cris",
+            "review_date": "17 hours ago"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "review_title": "Great Products & Service",
+            "review_content": "Great Products - I love my mask and the pajama - outstanding",
+            "reviewer_name": "Mirjam",
+            "review_date": "19 hours ago"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "review_title": "I have only grl have only grea...",
+            "review_content": "I have only great things to say about this brand - I loved my Aura sleep",
+            "reviewer_name": "Adriana Beach",
+            "review_date": "20 hours ago"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

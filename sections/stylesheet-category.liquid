@@ -1,0 +1,306 @@
+<style>
+  .prev{{ section.id }} {
+    display: flex!important;
+  }
+
+    .section-slider-stylesheet {
+      padding-top: {{ section.settings.padding-top }}px!important;
+      padding-bottom: {{ section.settings.padding-bottom }}px!important;
+    }
+
+    .swiper-button-next:after, .swiper-button-prev:after {
+      color: #ffffff!important;
+      font-size: 30px!important;
+  }
+
+    .swiper-button-next {
+      background-image: none!important;
+      display: flex !important;
+    }
+
+    .swiper-button-prev {
+      background-image: none!important;
+          display: flex !important;
+    }
+
+    .next{{ section.id }} {
+    display: flex!important;
+  }
+
+  .section-slider-stylesheet .w-layout-grid {
+    grid-row-gap: 16px;
+    grid-column-gap: 16px;
+    grid-template-rows: auto auto;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-columns: 1fr;
+    display: grid;
+  }
+
+  .section-slider-stylesheet .section-slider {
+    padding-top: 100px;
+    padding-bottom: 100px;
+  }
+
+  .section-slider-stylesheet .grid {
+    grid-column-gap: 0px;
+    grid-row-gap: 0px;
+    grid-template-rows: auto;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+
+  .section-slider-stylesheet .collection-card {
+    color: #fff;
+    text-align: center;
+    position: relative;
+    display: flex;
+  }
+
+  .section-slider-stylesheet .card-img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .section-slider-stylesheet .link-block {
+    z-index: 2;
+    grid-column-gap: 10px;
+    grid-row-gap: 10px;
+    color: #fff;
+    text-align: center;
+    flex-flow: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 25px;
+    text-decoration: none;
+    display: flex;
+    position: absolute;
+    inset: 0%;
+  }
+
+  .section-slider-stylesheet .card-heading {
+      text-transform: uppercase;
+      margin-top: 0;
+      font-size: 24px;
+      line-height: 1.1;
+      text-decoration: none;
+      font-weight: 900;
+      color: white;
+      letter-spacing: 0;
+      margin-bottom: 5px;
+  }
+
+  .section-slider-stylesheet .card-button {
+      color: #000;
+      background-color: #fff;
+      border-radius: 20px;
+      padding: 10px 15px;
+      font-size: 12px;
+      line-height: 1;
+      font-weight: 600;
+  }
+    .section-slider-stylesheet .title {
+      font-weight: bold!important
+    }
+
+  @media screen and (max-width:767px){
+    .swiper-button-next:after, .swiper-button-prev:after {
+      color: #ffffff!important;
+      font-size: 21px!important;
+  }
+
+  .section-slider-stylesheet .card-heading {
+      text-transform: uppercase;
+      margin-top: 0;
+      font-size: 19px;
+      line-height: 1.1;
+      text-decoration: none;
+      font-weight: 900;
+      color: white;
+      letter-spacing: 0;
+      margin-bottom: 3px;
+  }
+
+    .section-slider-stylesheet .card-button {
+      color: #000;
+      background-color: #fff;
+      border-radius: 20px;
+      padding: 10px 15px;
+      font-size: 11px;
+      line-height: 1;
+  }
+
+    .section-slider-stylesheet .page-width {
+      padding: 0px!important;
+    }
+
+    .section-slider-stylesheet {
+      padding-top: {{ section.settings.padding-top-mobile }}px!important;
+      padding-bottom: {{ section.settings.padding-bottom-mobile }}px!important;
+    }
+
+  }
+</style>
+
+<section class="section--padding section-slider section-slider-stylesheet">
+  <div class="page-width">
+    {% unless section.settings.heading == blank %}
+      <h2 class="title h1">{{ section.settings.heading }}</h2>
+    {% endunless %}
+    <div class="slider-wrap">
+      <div class="swiper CardSlider{{ section.id }}">
+        <div class="swiper-wrapper">
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'card' %}
+                <!-- Section: Editable Collection Card -->
+                <div id="w-node-_35512848-1ab5-1ebb-aafd-e01f0b22c988-81dd8c02" class="swiper-slide collection-card">
+                  <img
+                    src="{% if block.settings.image %}{{ block.settings.image | img_url: '2000x2000' }}{% else %}https://www.legendlondon.co/cdn/shop/files/1_112_copy1.jpg?v=1728915379&width=1100{% endif %}"
+                    loading="lazy"
+                    alt="{{ block.settings.image_alt }}"
+                    class="card-img"
+                  >
+                  <a href="{{ block.settings.link }}" class="link-block w-inline-block">
+                    <h1 class="card-heading">{{ block.settings.heading }}</h1>
+                    <div class="card-button">{{ block.settings.button_text }}</div>
+                  </a>
+                </div>
+            {% endcase %}
+          {% endfor %}
+        </div>
+
+        <div class="swiper-button-prev prev{{ section.id }}"></div>
+        <div class="swiper-button-next next{{ section.id }}"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  var CardSlider = new Swiper(".CardSlider{{ section.id }}", {
+  slidesPerView: 3.5,
+  centeredSlidesBounds: true,
+  spaceBetween: 2,
+  breakpoints: {
+  1: {
+  slidesPerView: 1.5,
+  centeredSlidesBounds: true,
+  },
+  767: {
+  slidesPerView: 2.25,
+  centeredSlidesBounds: true,
+  },
+  1000: {
+  slidesPerView: 3.5,
+  },
+  },
+  pagination: {
+  el: ".swiper-pagination_ReviewSlider",
+  },
+  navigation: {
+  nextEl: ".next{{ section.id }}",
+  prevEl: ".prev{{ section.id }}",
+  },
+  scrollbar: {
+  el: '.scroll{{ section.id }}',
+  draggable: true,
+  },
+  });
+</script>
+
+{% schema %}
+{
+"name": "Subcategories slider",
+"settings": [
+      {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "COLLECTIONS"
+    },
+{
+"type": "header",
+"content": "Spacing"
+},
+{
+"type": "range",
+"id": "padding-top",
+"min": 0,
+"max": 200,
+"step": 5,
+"unit": "px",
+"label": "Padding top",
+"default": 100
+},
+{
+"type": "range",
+"id": "padding-bottom",
+"min": 0,
+"max": 200,
+"step": 5,
+"unit": "px",
+"label": "Padding bottom",
+"default": 100
+},
+{
+"type": "range",
+"id": "padding-top-mobile",
+"min": 0,
+"max": 200,
+"step": 5,
+"unit": "px",
+"label": "Padding top (mobile)",
+"default": 100
+},
+{
+"type": "range",
+"id": "padding-bottom-mobile",
+"min": 0,
+"max": 200,
+"step": 5,
+"unit": "px",
+"label": "Padding bottom (mobile)",
+"default": 100
+}
+],
+"blocks": [
+{
+"type": "card",
+"name": "Card",
+"settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Card Image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image Alt Text"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Card Heading",
+      "default": "Heading"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link URL"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "SHOP NOW"
+    }
+]
+},
+],
+"presets": [
+{
+"name": "Subcategories slider"
+}
+]
+}
+{% endschema %}

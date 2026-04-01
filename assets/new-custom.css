@@ -1,0 +1,276 @@
+.black-friday-banner_text{
+    margin: 0;
+    color: #FFF;
+        font-family: LegendHeading, Helvetica, sans-serif !important;
+    font-size: 44px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    letter-spacing: 0.45px;
+    text-align: center;
+    text-transform: uppercase;
+}
+.black-friday-banner_text strong{
+    margin: 0;
+    /* color: #C8040E; */
+    color: #fff;
+        font-family: LegendHeading, Helvetica, sans-serif !important;
+    font-size: 44px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    letter-spacing: 0.45px;
+}
+.black-friday-banner{
+    border-radius: 11.25px 0;
+    /* background: #250108; */
+    background: linear-gradient(90deg, #B41A1E 0%, #8D1215 100%);
+    padding: 18px 0 22px 0;
+    margin: 24px 0;
+     display:none; 
+}
+@media (max-width: 768px){
+    .black-friday-banner_text{
+            font-size: 24px;
+        line-height: 31px;
+        max-width: 270px;
+        margin: 0 auto;
+}
+.black-friday-banner_text strong{
+    font-size: 24px;
+    line-height: normal;
+}
+.black-friday-banner{
+    padding: 11px 0;
+    margin: 15px 0 16px 0;
+}
+}
+/* ----------------------------------------------------------- */
+.product-breadcrumb{
+    color: #1a1b18;
+    padding: 15px 0 6px 15px;
+}
+.product-breadcrumb a{
+    color: #1a1b18;
+     text-decoration: none;
+}
+.cs_product_gellery_img{
+    position: relative;
+}
+.cs_prodct_img_text{
+    background-color: hsla(0, 0%, 100%, .75);
+    border-radius: 2px;
+    color: #333;
+    font-size: 10px;
+    font-family: var(--font-body-family);
+    padding: 2px 4px;
+    pointer-events: none;
+    position: absolute !important;
+    bottom: 8px;
+    right: 8px;
+    z-index: 1;
+        height: max-content !important;
+}
+.cs_popup_main_class .product-popup-modal__content-info{
+    max-height: 100vh;
+    padding-bottom: 100px;
+}
+
+ /* Drawer-style popup (using your theme modal) */
+    .product-popup-modal.drawer-style {
+      justify-content: flex-end; /* push to right side */
+      align-items: stretch;
+    }
+
+    .product-popup-modal.drawer-style .product-popup-modal__content {
+      height: 100vh;
+      width: 721px;
+      max-width: 90%;
+      margin: 0;
+      border-radius: 0;
+      background: #fff;
+      transform: translateX(100%);
+      transition: transform 0.3s ease-in-out;
+      box-shadow: -2px 0 10px rgba(0,0,0,0.2);
+    }
+
+    /* When active/open */
+    .product-popup-modal.drawer-style[open] .product-popup-modal__content {
+      transform: translateX(0);
+    }
+    .cs_main_popup_button_size{
+        font-size: 16px;
+    }
+    .cs_variant_main_parent{
+        position: relative;
+    }
+    .cs_main_popup_parent_class{
+        position: absolute;
+        margin: 0;
+        top: 0;
+        right: 0;
+        width: 100%;
+        text-align: end;
+        margin: 0 !important;
+    }
+    .cs_popup_main_class .product-popup-modal__toggle{
+        position: unset;
+        width: 100%;
+        background: transparent;
+        box-shadow: none;
+        justify-content: end;
+        padding-right: 20px;
+        color: #000;
+        opacity: 1;
+    }
+    .cs_popup_size_title{
+        font-size: 12px;
+        line-height: 15px;
+        margin-bottom: 16px !important;
+        font-weight: 300;
+        color: #495057;
+        font-family: var(--font-body-family) !important;
+    }
+    .cs_popup_pro_title{
+        font-size: 23px;
+        line-height: 27px;
+        margin-bottom: 36px !important;
+        font-weight: 300;
+        color: #495057;
+        font-family: var(--font-body-family) !important;
+    }
+    .cs_bo_title{
+        margin: 0;
+        padding-bottom: 7px; 
+         font-size: 12px;
+        line-height: 15px;
+        font-weight: 300;
+        color: #495057;
+        font-family: var(--font-body-family) !important;
+    }
+     .cs_bo_sub_title{
+        margin: 0;
+         font-size: 12px;
+        line-height: 15px;
+        font-weight: 300;
+        color: #495057;
+       font-family: var(--font-body-family) !important;
+    }
+    .cs_bo_table th{
+        border: 1px solid #eee;
+        padding: 12px 7px;
+    }
+    .cs_bo_table td{
+        border: 1px solid #eee;
+        padding: 12px 7px;
+        font-size: 16px;
+        text-align: center;
+        color: #7f878e;
+    }
+    .cs_bo_table_main{
+        margin-top: 16px;
+    }
+    .cs_bo_table{
+            border-collapse: collapse;
+    }
+    .cs_bo_table td:first-child{
+        color: #212429;
+    }
+    .cs_img_tab_main p{
+        margin: 0;
+        padding-bottom: 8px;
+        line-height: 16px;
+    }
+    .cs_img_tab_main{
+        padding-bottom: 16px;
+    }
+    .cs_con_image_div{
+        display: block;
+        object-fit: cover;
+        width: 100%;
+        max-width: 333px !important;
+        border-radius: 5px;
+    }
+    /* ------------tabs-csss-------------------- */
+    .size-chart-tabs {
+  font-family: inherit;
+}
+
+/* Buttons */
+.tabs-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.tab-btn {
+  border: 1px solid #000;
+  background: transparent;
+  padding: 8px 16px;
+  cursor: pointer;
+  border-radius: 5px;
+  /* transition: all 0.3s ease; */
+}
+
+.tab-btn.active {
+  background: #000;
+  color: #fff;
+}
+
+/* Content */
+.tab-content {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 768px){
+    .product-popup-modal__toggle{
+        margin: 0 !important;
+    }
+.product-popup-modal.drawer-style .product-popup-modal__content {
+    width: 100%;
+    max-width: 100%;
+}
+.cs_popup_pro_title {
+    font-size: 20px;
+    line-height: 26px;
+    margin-bottom: 30px !important;
+}
+.tabs-buttons .tab-btn{
+    font-size: 12px;
+    padding: 10px 9px;
+}
+.cs_bo_table th{
+    width: 87px;
+}
+.cs_bo_table td {
+    padding: 12px 7px;
+    font-size: 14px;
+}
+.cs_popup_main_class .product-popup-modal__content-info {
+    padding-bottom: 70px;
+}
+.product-breadcrumb{
+        padding: 7px 0 7px 0px;
+}
+.cs_pro_stiky_add_button .sticky-cart__content{
+    display: none;
+}
+.cs_pro_stiky_add_button .sticky-cart__form{
+    width: 100%;
+}
+.cs_pro_stiky_add_button .sticky-cart__form form{
+    width: 100%;
+}
+.cs_pro_stiky_add_button .product-form__buttons{
+    width: 100%;
+}
+}

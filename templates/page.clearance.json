@@ -1,0 +1,339 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "narrow": true,
+        "padding_top": 60,
+        "padding_bottom": 72
+      }
+    },
+    "custom_banner_dVCWep": {
+      "type": "custom_banner",
+      "disabled": true,
+      "name": "Custom Banner",
+      "settings": {
+        "friday_text": "🔥black firday",
+        "heading": "OUR BIGGEST BLACK FRIDAY EVER",
+        "sub_heading": "Up-to 70% OFF Sitewide",
+        "butt_text": "Shop the sale",
+        "butt_url": "",
+        "offer_text": "Limited time offer",
+        "image": "shopify://shop_images/Legend_Lookbook_V1-7825_1_jpg.png",
+        "image_mbl": "shopify://shop_images/Legend_Lookbook_V1-7797_2_jpg.png",
+        "back_color": "",
+        "desktop-padding-top": 0,
+        "desktop-padding-bottom": 30,
+        "padding-top-mbl": 0,
+        "padding-bottom-mbl": 20
+      }
+    },
+    "new_coll_catagares_MYeFNd": {
+      "type": "new-coll-catagares",
+      "blocks": {
+        "best_sellers_inQDCN": {
+          "type": "best-sellers",
+          "settings": {
+            "coll_url": "",
+            "image": "shopify://shop_images/shoe_categ_2_2000x2000_jpg.png",
+            "cs_left": 24,
+            "cs_bottom": 64,
+            "mbl_cs_left": 16,
+            "mbl_cs_bottom": 46,
+            "side_text": "black firday sale",
+            "friday_text": "",
+            "heading": "<p>OUR<br/>lowest<br/>Price Ever</p>",
+            "sub_heading": "",
+            "only_text": "",
+            "bott_text": "",
+            "link": ""
+          }
+        },
+        "best_sellers_YcWYXr": {
+          "type": "best-sellers",
+          "settings": {
+            "coll_url": "",
+            "image": "shopify://shop_images/Untitled-2_0005_Generative_Fill_5_2000x2000_jpg.png",
+            "cs_left": 80,
+            "cs_bottom": 98,
+            "mbl_cs_left": 54,
+            "mbl_cs_bottom": 76,
+            "side_text": "BLACK FRIDAY SALE",
+            "friday_text": "",
+            "heading": "",
+            "sub_heading": "<p><strong>Up-to</strong><br/>70%<br/>off</p>",
+            "only_text": "",
+            "bott_text": "",
+            "link": ""
+          }
+        },
+        "best_sellers_dnyPCF": {
+          "type": "best-sellers",
+          "settings": {
+            "coll_url": "",
+            "image": "shopify://shop_images/2_1_FREE.png",
+            "cs_left": 60,
+            "cs_bottom": 124,
+            "mbl_cs_left": 46,
+            "mbl_cs_bottom": 70,
+            "side_text": "from",
+            "friday_text": "black firday sale",
+            "heading": "",
+            "sub_heading": "<p>£25</p>",
+            "only_text": "/only",
+            "bott_text": "Trousers",
+            "link": ""
+          }
+        },
+        "best_sellers_kwYhXb": {
+          "type": "best-sellers",
+          "settings": {
+            "coll_url": "",
+            "image": "shopify://shop_images/Untitled-2_0001_Generative_Fill_2000x2000_jpg.png",
+            "cs_left": 140,
+            "cs_bottom": 124,
+            "mbl_cs_left": 80,
+            "mbl_cs_bottom": 76,
+            "side_text": "",
+            "friday_text": "",
+            "heading": "",
+            "sub_heading": "<p><strong>Up-to</strong><br/>70%<br/>off</p>",
+            "only_text": "",
+            "bott_text": "MARKDOWNS​",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "best_sellers_inQDCN",
+        "best_sellers_YcWYXr",
+        "best_sellers_dnyPCF",
+        "best_sellers_kwYhXb"
+      ],
+      "disabled": true,
+      "name": "Promo Black Friday Card",
+      "settings": {
+        "back_color": "",
+        "desktop-padding-top": 16,
+        "desktop-padding-bottom": 16,
+        "padding-top-mbl": 16,
+        "padding-bottom-mbl": 16
+      }
+    },
+    "custom_collection_tab_iKqpzJ": {
+      "type": "custom_collection_tab",
+      "blocks": {
+        "best_sellers_T4Ppnp": {
+          "type": "best-sellers",
+          "settings": {
+            "button-tab": "first",
+            "collection": "black-friday-2025",
+            "title": "Bestsellers",
+            "image": "shopify://shop_images/Legend_London_ecom_wo_43_of_926.jpg",
+            "image_ratio": "adapt",
+            "enable_image_fill": true,
+            "show_secondary_image": true,
+            "show_vendor": false,
+            "horizontal_scroll": true,
+            "show_rating": false,
+            "show_quick_buy": true,
+            "enable_quick_view": true,
+            "enable_color_swatches": true,
+            "enable_countdown": true
+          }
+        },
+        "best_sellers_DkMV3U": {
+          "type": "best-sellers",
+          "settings": {
+            "button-tab": "",
+            "collection": "mens-jeans",
+            "title": "Jeans",
+            "image": "shopify://shop_images/Legend_London_ecom_wo_47_of_926.jpg",
+            "image_ratio": "adapt",
+            "enable_image_fill": true,
+            "show_secondary_image": false,
+            "show_vendor": false,
+            "horizontal_scroll": true,
+            "show_rating": false,
+            "show_quick_buy": true,
+            "enable_quick_view": true,
+            "enable_color_swatches": true,
+            "enable_countdown": true
+          }
+        },
+        "best_sellers_mAkHN8": {
+          "type": "best-sellers",
+          "settings": {
+            "button-tab": "Trousers",
+            "collection": "trousers",
+            "title": "Trousers",
+            "image": "shopify://shop_images/legend-london-trousers-hybrid-hybrid-trouser-dark-grey-1205198909.jpg",
+            "image_ratio": "adapt",
+            "enable_image_fill": true,
+            "show_secondary_image": false,
+            "show_vendor": false,
+            "horizontal_scroll": false,
+            "show_rating": false,
+            "show_quick_buy": true,
+            "enable_quick_view": true,
+            "enable_color_swatches": true,
+            "enable_countdown": true
+          }
+        },
+        "best_sellers_UhLYwq": {
+          "type": "best-sellers",
+          "settings": {
+            "button-tab": "second",
+            "collection": "fw25",
+            "title": "New Arrivals",
+            "image": "shopify://shop_images/Web_optimised_229_of_264.jpg",
+            "image_ratio": "adapt",
+            "enable_image_fill": true,
+            "show_secondary_image": false,
+            "show_vendor": false,
+            "horizontal_scroll": true,
+            "show_rating": false,
+            "show_quick_buy": true,
+            "enable_quick_view": true,
+            "enable_color_swatches": true,
+            "enable_countdown": true
+          }
+        },
+        "best_sellers_VEjebx": {
+          "type": "best-sellers",
+          "settings": {
+            "button-tab": "",
+            "collection": "tshirt",
+            "title": "T-Shirts",
+            "image": "shopify://shop_images/Legend_London_ecom_wo_194_of_926_7e52a094-093b-4f00-8696-f19bb3647f83.jpg",
+            "image_ratio": "adapt",
+            "enable_image_fill": true,
+            "show_secondary_image": false,
+            "show_vendor": false,
+            "horizontal_scroll": true,
+            "show_rating": false,
+            "show_quick_buy": true,
+            "enable_quick_view": true,
+            "enable_color_swatches": true,
+            "enable_countdown": true
+          }
+        },
+        "best_sellers_UzTemH": {
+          "type": "best-sellers",
+          "settings": {
+            "button-tab": "",
+            "collection": "everyday",
+            "title": "Everyday Sets",
+            "image": "shopify://shop_images/Web_optimised_123_of_264.jpg",
+            "image_ratio": "adapt",
+            "enable_image_fill": true,
+            "show_secondary_image": false,
+            "show_vendor": false,
+            "horizontal_scroll": true,
+            "show_rating": false,
+            "show_quick_buy": true,
+            "enable_quick_view": true,
+            "enable_color_swatches": true,
+            "enable_countdown": true
+          }
+        },
+        "best_sellers_xjReMk": {
+          "type": "best-sellers",
+          "settings": {
+            "button-tab": "",
+            "collection": "jackets",
+            "title": "Overshirts",
+            "image": "shopify://shop_images/Legend_London_ecom_wo_407_of_926.jpg",
+            "image_ratio": "adapt",
+            "enable_image_fill": true,
+            "show_secondary_image": false,
+            "show_vendor": false,
+            "horizontal_scroll": true,
+            "show_rating": false,
+            "show_quick_buy": true,
+            "enable_quick_view": true,
+            "enable_color_swatches": true,
+            "enable_countdown": true
+          }
+        },
+        "best_sellers_tD6MJJ": {
+          "type": "best-sellers",
+          "settings": {
+            "button-tab": "",
+            "collection": "footwear-1",
+            "title": "Footwear",
+            "image": "shopify://shop_images/Legend_Shoes_Matador-9501.jpg",
+            "image_ratio": "adapt",
+            "enable_image_fill": true,
+            "show_secondary_image": false,
+            "show_vendor": false,
+            "horizontal_scroll": true,
+            "show_rating": false,
+            "show_quick_buy": true,
+            "enable_quick_view": true,
+            "enable_color_swatches": true,
+            "enable_countdown": true
+          }
+        },
+        "best_sellers_6aQ7qX": {
+          "type": "best-sellers",
+          "settings": {
+            "button-tab": "",
+            "collection": "knitwear",
+            "title": "Knitwear",
+            "image": "shopify://shop_images/Legend_Ecomm_010925-9732_top_crops.jpg",
+            "image_ratio": "adapt",
+            "enable_image_fill": true,
+            "show_secondary_image": false,
+            "show_vendor": false,
+            "horizontal_scroll": true,
+            "show_rating": false,
+            "show_quick_buy": true,
+            "enable_quick_view": true,
+            "enable_color_swatches": true,
+            "enable_countdown": true
+          }
+        }
+      },
+      "block_order": [
+        "best_sellers_T4Ppnp",
+        "best_sellers_DkMV3U",
+        "best_sellers_mAkHN8",
+        "best_sellers_UhLYwq",
+        "best_sellers_VEjebx",
+        "best_sellers_UzTemH",
+        "best_sellers_xjReMk",
+        "best_sellers_tD6MJJ",
+        "best_sellers_6aQ7qX"
+      ],
+      "name": "Custom Collection Tabs",
+      "settings": {
+        "collection": "shop-by-fit-skinny-fit-jeans",
+        "heading": "<p>Shop Collections</p>",
+        "back_color": "",
+        "products_per_page": 50,
+        "desktop-padding-top": 0,
+        "desktop-padding-bottom": 16,
+        "padding-top-mbl": 0,
+        "padding-bottom-mbl": 16,
+        "pagination": "infinite"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "custom_banner_dVCWep",
+    "new_coll_catagares_MYeFNd",
+    "custom_collection_tab_iKqpzJ"
+  ]
+}

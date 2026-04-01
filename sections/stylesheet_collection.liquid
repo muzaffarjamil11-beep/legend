@@ -1,0 +1,81 @@
+{% if template contains "collection" %}
+<style>
+  .collection-title {
+    margin: 0px!important;    margin-top: -5px !important;
+  }
+  .collection-tag {
+        color: #c84847;
+    font-weight: 600;
+  }
+  .number {
+        font-size: 16px;
+    position: absolute;
+    color: #8a8a84;margin-left: 3px;
+  }
+
+
+  @media screen and (max-width: 480px) {
+      .number {
+    font-size: 14px;
+    position: absolute;
+    color: #8a8a84;
+    margin-left: 3px;
+    letter-spacing: 0;
+}
+  }
+</style>
+
+<div class="collection-header">
+ <div class="page-width">
+   <div class="wrapper">
+     
+     <div class="left">
+     {% if collection.metafields.custom.collection_title_tag_ != blank %}<span class="collection-tag">{{ collection.metafields.custom.collection_title_tag_ }}</span>{% endif %}
+     <h1 class="collection-title">{{ collection.title }}
+     <span class="number">{{ collection.all_products_count }}</span>
+     </h1>
+     </div>
+     
+     <div class="right">
+       
+     </div>
+   </div>
+ </div>
+</div>
+{% endif %}
+
+</script>
+
+{% schema %}
+{
+  "name": "Collection header",
+  "settings": [
+
+  ],
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "block",
+      "name": "Block",
+      "settings": [
+
+        {
+  "type": "text",
+  "id": "title",
+  "label": "Title",
+  "default": "Tailored Fit All Body Types"
+},{
+  "type": "image_picker",
+  "id": "image",
+  "label": "Image"
+}
+      ]
+    } 
+  ],
+  "presets": [
+    {
+      "name": "Collection header"
+    }
+  ]
+}
+{% endschema %}

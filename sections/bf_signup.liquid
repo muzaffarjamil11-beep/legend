@@ -1,0 +1,714 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --section-padding-top: {{ section.settings.padding_top }}px;
+    --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --bg-color: {{ section.settings.background_color.red }}, {{ section.settings.background_color.green }}, {{ section.settings.background_color.blue }};
+    --text-color: {{ section.settings.text_color.red }}, {{ section.settings.text_color.green }}, {{ section.settings.text_color.blue }};
+    --subtext-color: {{ section.settings.subtext_color.red }}, {{ section.settings.subtext_color.green }}, {{ section.settings.subtext_color.blue }};
+    --input-bg-color: {{ section.settings.input_bg_color.red }}, {{ section.settings.input_bg_color.green }}, {{ section.settings.input_bg_color.blue }};
+    --input-text-color: {{ section.settings.input_text_color.red }}, {{ section.settings.input_text_color.green }}, {{ section.settings.input_text_color.blue }};
+    --button-bg-color: {{ section.settings.button_bg_color.red }}, {{ section.settings.button_bg_color.green }}, {{ section.settings.button_bg_color.blue }};
+    --button-text-color: {{ section.settings.button_text_color.red }}, {{ section.settings.button_text_color.green }}, {{ section.settings.button_text_color.blue }};
+  }
+
+  .legend-insider-signup {
+    background-color: rgb(var(--bg-color));
+    padding-top: var(--section-padding-top);
+    padding-bottom: var(--section-padding-bottom);
+  }
+
+  .legend-insider-signup__container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 20px;
+    text-align: center;
+  }
+
+  .legend-insider-signup__heading {
+    color: rgb(var(--text-color));
+    font-size: 32px;
+    margin: 0 0 15px;
+  }
+
+  .legend-insider-signup__subheading {
+    color: rgb(var(--subtext-color));
+    margin: 0 0 35px;
+  }
+
+  .legend-insider-form {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .legend-insider-form__field {
+    margin-bottom: 16px;
+  }
+
+  /* Phone field wrapper */
+  .legend-insider-form__phone-wrapper {
+    display: flex;
+    gap: 12px;
+  }
+
+  .legend-insider-form__country-code {
+    flex: 0 0 120px;
+    padding: 18px 12px;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    color: #000000;
+    font-size: 16px;
+    border-radius: 0;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .legend-insider-form__country-code:focus {
+    outline: none;
+    border-color: #999999;
+    background-color: #f5f5f5;
+  }
+
+  .legend-insider-form__phone-input {
+    flex: 1;
+  }
+
+  .legend-insider-form__input,
+  .legend-insider-form__phone-input {
+    width: 100%;
+    padding: 18px 24px;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    color: #000000;
+    font-size: 16px;
+    border-radius: 0;
+    transition: all 0.3s ease;
+  }
+
+  .legend-insider-form__input:focus,
+  .legend-insider-form__phone-input:focus {
+    outline: none;
+    border-color: #999999;
+    background-color: #f5f5f5;
+  }
+
+  .legend-insider-form__input::placeholder,
+  .legend-insider-form__phone-input::placeholder {
+    color: #999999;
+  }
+
+  .legend-insider-form__button {
+    width: 100%;
+    padding: 20px 32px;
+    background-color: rgb(var(--button-bg-color));
+    color: rgb(var(--button-text-color));
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+  }
+
+  .legend-insider-form__button:hover {
+    background-color: rgb(var(--button-bg-color));
+    color: rgb(var(--button-text-color));
+  }
+
+  .legend-insider-form__button:disabled {
+    background-color: rgba(var(--button-bg-color), 0.5);
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .legend-insider-form__disclaimer {
+    color: rgb(var(--subtext-color));
+    margin-top: 24px;
+    line-height: 1.5;
+  }
+
+  .legend-insider-form__disclaimer a {
+    color: rgb(var(--subtext-color));
+    text-decoration: underline;
+  }
+
+  .legend-insider-form__success {
+    display: none;
+    padding: 24px;
+    background-color: rgb(5 255 0 / 26%);
+    border-radius: 4px;
+    color: green;
+    line-height: 1.4;
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .legend-insider-form__error {
+    display: none;
+    color: #c62828;
+    padding: 12px;
+    background-color: #ffebee;
+    border: 1px solid #f44336;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+
+  .legend-insider-form__error.show {
+    display: block;
+  }
+
+  .legend-insider-form--success .legend-insider-form__fields {
+    display: none;
+  }
+
+  .legend-insider-form--success .legend-insider-form__success {
+    display: block;
+  }
+
+  @media screen and (max-width: 749px) {
+    .legend-insider-form__country-code {
+      flex: 0 0 90px;
+      padding: 16px 8px;
+      font-size: 14px;
+    }
+
+    .legend-insider-form__input,
+    .legend-insider-form__phone-input {
+      padding: 16px 20px;
+      font-size: 14px;
+    }
+    
+    .legend-insider-form__button {
+      font-size: 12px;
+      margin-top: 10px;
+    }
+    
+    .legend-insider-signup__heading {
+      font-size: 24px;
+      margin: 0 0 13px;
+    }
+    
+    .legend-insider-signup__subheading {
+      margin: 0px 0 30px;
+      line-height: 1.4;
+    }
+
+    .legend-insider-signup {
+       padding-top: 50px;
+    padding-bottom: 50px;
+    }
+  }
+{%- endstyle -%}
+
+<section id="signup_page" class="legend-insider-signup section--padding{% if section.settings.show_divider %} section--divider{% endif %}">
+  <div class="legend-insider-signup__container">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="legend-insider-signup__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    
+    {%- if section.settings.subheading != blank -%}
+      <p class="legend-insider-signup__subheading">{{ section.settings.subheading }}</p>
+    {%- endif -%}
+
+    <form class="legend-insider-form" id="legendInsiderForm" data-newsletter-form>
+      <div class="legend-insider-form__error" id="errorMessage"></div>
+      
+      <div class="legend-insider-form__fields">
+        {%- if section.settings.show_first_name -%}
+          <div class="legend-insider-form__field">
+            <input 
+              type="text" 
+              name="first_name" 
+              id="firstName"
+              class="legend-insider-form__input required" 
+              placeholder="{{ section.settings.first_name_placeholder }}"
+              {% if section.settings.first_name_required %}required{% endif %}>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.show_phone -%}
+          <div class="legend-insider-form__field">
+            <div class="legend-insider-form__phone-wrapper">
+              <select 
+                name="country_code" 
+                id="countryCode"
+                class="legend-insider-form__country-code">
+                <option value="+44">🇬🇧 +44</option>
+                <option value="+1">🇺🇸 +1</option>
+                <option value="+61">🇦🇺 +61</option>
+                <option value="+64">🇳🇿 +64</option>
+                <option value="+353">🇮🇪 +353</option>
+                <option value="+33">🇫🇷 +33</option>
+                <option value="+49">🇩🇪 +49</option>
+                <option value="+39">🇮🇹 +39</option>
+                <option value="+34">🇪🇸 +34</option>
+                <option value="+31">🇳🇱 +31</option>
+                <option value="+32">🇧🇪 +32</option>
+                <option value="+41">🇨🇭 +41</option>
+                <option value="+43">🇦🇹 +43</option>
+                <option value="+45">🇩🇰 +45</option>
+                <option value="+46">🇸🇪 +46</option>
+                <option value="+47">🇳🇴 +47</option>
+                <option value="+358">🇫🇮 +358</option>
+                <option value="+351">🇵🇹 +351</option>
+                <option value="+30">🇬🇷 +30</option>
+                <option value="+48">🇵🇱 +48</option>
+                <option value="+420">🇨🇿 +420</option>
+                <option value="+36">🇭🇺 +36</option>
+                <option value="+40">🇷🇴 +40</option>
+                <option value="+7">🇷🇺 +7</option>
+                <option value="+81">🇯🇵 +81</option>
+                <option value="+82">🇰🇷 +82</option>
+                <option value="+86">🇨🇳 +86</option>
+                <option value="+91">🇮🇳 +91</option>
+                <option value="+65">🇸🇬 +65</option>
+                <option value="+60">🇲🇾 +60</option>
+                <option value="+66">🇹🇭 +66</option>
+                <option value="+63">🇵🇭 +63</option>
+                <option value="+84">🇻🇳 +84</option>
+                <option value="+62">🇮🇩 +62</option>
+                <option value="+852">🇭🇰 +852</option>
+                <option value="+886">🇹🇼 +886</option>
+                <option value="+971">🇦🇪 +971</option>
+                <option value="+966">🇸🇦 +966</option>
+                <option value="+972">🇮🇱 +972</option>
+                <option value="+27">🇿🇦 +27</option>
+                <option value="+52">🇲🇽 +52</option>
+                <option value="+55">🇧🇷 +55</option>
+                <option value="+54">🇦🇷 +54</option>
+                <option value="+56">🇨🇱 +56</option>
+                <option value="+57">🇨🇴 +57</option>
+              </select>
+              <input 
+                type="tel" 
+                name="phone" 
+                id="phone"
+                class="legend-insider-form__phone-input" 
+                placeholder="{{ section.settings.phone_placeholder }}"
+                pattern="[0-9]*"
+                inputmode="numeric"
+                {% if section.settings.phone_required %}required{% endif %}>
+            </div>
+          </div>
+        {%- endif -%}
+        
+        <div class="legend-insider-form__field">
+          <input 
+            type="email" 
+            name="email" 
+            id="email"
+            class="legend-insider-form__input required" 
+            placeholder="{{ section.settings.email_placeholder }}"
+            required>
+          <!-- Hidden field for Klaviyo -->
+          <input name="$email" type="hidden" value="" style="display: none;">
+        </div>
+        
+        
+        <button type="submit" class="legend-insider-form__button button" id="submitBtn">
+          {{ section.settings.button_label }}
+        </button>
+        
+        {%- if section.settings.disclaimer_text != blank -%}
+          <p class="legend-insider-form__disclaimer">
+            {{ section.settings.disclaimer_text }}
+          </p>
+        {%- endif -%}
+      </div>
+      
+      <div class="legend-insider-form__success">
+        {{ section.settings.success_message }}
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Klaviyo configuration
+    const KLAVIYO_SUBSCRIBE_URL = 'https://manage.kmail-lists.com/subscriptions/subscribe';
+    const KLAVIYO_PARAMS = {
+      a: 'PzeGnB',
+      g: 'UhFrqE'
+    };
+
+    const form = document.getElementById('legendInsiderForm');
+    if (!form) return;
+
+    // Format phone number to E.164 format for Klaviyo
+    function formatPhoneNumberE164(countryCode, phoneNumber) {
+      if (!phoneNumber) return '';
+      
+      // Remove all non-numeric characters from phone number
+      const cleanPhone = phoneNumber.replace(/\D/g, '');
+      
+      // Ensure country code starts with +
+      const cleanCountryCode = countryCode.startsWith('+') ? countryCode : '+' + countryCode;
+      
+      // Return in E.164 format: +[country code][phone number]
+      return cleanCountryCode + cleanPhone;
+    }
+
+    // Phone input validation - only allow numbers
+    const phoneInput = document.getElementById('phone');
+    if (phoneInput) {
+      phoneInput.addEventListener('input', function(e) {
+        // Remove any non-numeric characters
+        this.value = this.value.replace(/\D/g, '');
+      });
+    }
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById('submitBtn');
+      const errorMsg = document.getElementById('errorMessage');
+      const originalBtnText = submitBtn.textContent;
+      
+      // Clear previous error messages
+      errorMsg.classList.remove('show');
+      errorMsg.textContent = '';
+      
+      // Get form values
+      const email = form.email.value;
+      const firstName = form.first_name ? form.first_name.value : '';
+      
+      // Get and format phone number in E.164 format
+      let formattedPhone = '';
+      if (form.phone && form.phone.value) {
+        const countryCode = form.country_code ? form.country_code.value : '+1';
+        formattedPhone = formatPhoneNumberE164(countryCode, form.phone.value);
+        
+        // Validate phone number format
+        if (formattedPhone && !formattedPhone.match(/^\+[1-9]\d{1,14}$/)) {
+          errorMsg.textContent = 'Please enter a valid phone number';
+          errorMsg.classList.add('show');
+          return;
+        }
+      }
+      
+      // Update hidden email field for Klaviyo
+      const hiddenEmailField = form.querySelector('input[name="$email"]');
+      if (hiddenEmailField) {
+        hiddenEmailField.value = email;
+      }
+      
+      // Disable submit button
+      submitBtn.disabled = true;
+      submitBtn.textContent = '{{ section.settings.button_loading_text | default: "SUBSCRIBING..." }}';
+      
+      try {
+        // Method 1: Try AJAX submission first
+        const formData = new FormData();
+        formData.append('email', email);
+        formData.append('$email', email);
+        formData.append('a', KLAVIYO_PARAMS.a);
+        formData.append('g', KLAVIYO_PARAMS.g);
+        
+        // Add optional fields if they exist
+        if (firstName) {
+          formData.append('first_name', firstName);
+          formData.append('$first_name', firstName);
+        }
+        
+        // Add formatted phone in E.164 format
+        if (formattedPhone) {
+          formData.append('phone_number', formattedPhone);
+          formData.append('$phone_number', formattedPhone);
+        }
+        
+        // Try to submit to Klaviyo
+        // Note: Due to CORS, we use no-cors mode which means we can't read the response
+        const response = await fetch(KLAVIYO_SUBSCRIBE_URL, {
+          method: 'POST',
+          body: formData,
+          mode: 'no-cors'
+        });
+        
+        // Since we can't read the response, assume success
+        handleSuccessfulSubmission();
+        
+      } catch (error) {
+        console.error('Subscription error:', error);
+        
+        // Fallback: Create and submit a form directly
+        fallbackFormSubmission(email, firstName, formattedPhone);
+      }
+    });
+
+    function handleSuccessfulSubmission() {
+      const form = document.getElementById('legendInsiderForm');
+      const submitBtn = document.getElementById('submitBtn');
+      
+      // Show success state
+      form.classList.add('legend-insider-form--success');
+      
+      // Track success event if applicable
+      if (typeof window.Shopify !== 'undefined' && window.Shopify.analytics) {
+        window.Shopify.analytics.publish('newsletter_signup', {
+          email: form.email.value
+        });
+      }
+      
+      // Reset form after delay
+      setTimeout(() => {
+        form.reset();
+        form.classList.remove('legend-insider-form--success');
+        submitBtn.disabled = false;
+        submitBtn.textContent = '{{ section.settings.button_label }}';
+      }, 5000);
+    }
+
+    function fallbackFormSubmission(email, firstName, formattedPhone) {
+      // Create a hidden form for direct submission
+      const fallbackForm = document.createElement('form');
+      fallbackForm.method = 'POST';
+      fallbackForm.action = KLAVIYO_SUBSCRIBE_URL;
+      fallbackForm.style.display = 'none';
+      
+      const fields = {
+        'email': email,
+        '$email': email,
+        'a': KLAVIYO_PARAMS.a,
+        'g': KLAVIYO_PARAMS.g
+      };
+      
+      if (firstName) {
+        fields['first_name'] = firstName;
+        fields['$first_name'] = firstName;
+      }
+      
+      // Add formatted phone in E.164 format
+      if (formattedPhone) {
+        fields['phone_number'] = formattedPhone;
+        fields['$phone_number'] = formattedPhone;
+      }
+      
+      // Create hidden inputs
+      for (const [key, value] of Object.entries(fields)) {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = key;
+        input.value = value;
+        fallbackForm.appendChild(input);
+      }
+      
+      // Create iframe target to prevent page navigation
+      const iframe = document.createElement('iframe');
+      iframe.name = 'klaviyo_submit_frame';
+      iframe.style.display = 'none';
+      document.body.appendChild(iframe);
+      
+      fallbackForm.target = 'klaviyo_submit_frame';
+      
+      // Add form to body and submit
+      document.body.appendChild(fallbackForm);
+      fallbackForm.submit();
+      
+      // Clean up
+      setTimeout(() => {
+        document.body.removeChild(fallbackForm);
+        document.body.removeChild(iframe);
+      }, 100);
+      
+      // Show success
+      handleSuccessfulSubmission();
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Legend Insider Signup",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Klaviyo Integration"
+    },
+    {
+      "type": "text",
+      "id": "klaviyo_account_id",
+      "label": "Klaviyo Account ID",
+      "default": "TJhxDs",
+      "info": "Your Klaviyo account ID (parameter 'a')"
+    },
+    {
+      "type": "text",
+      "id": "klaviyo_list_id",
+      "label": "Klaviyo List ID",
+      "default": "XsYX59",
+      "info": "Your Klaviyo list ID (parameter 'g')"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Become a Legend Insider"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Join 100,000+ men for exclusive access, drops, and discounts you won't find anywhere else."
+    },
+    {
+      "type": "header",
+      "content": "Form Fields"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_first_name",
+      "label": "Show first name field",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "first_name_required",
+      "label": "First name required",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "first_name_placeholder",
+      "label": "First name placeholder",
+      "default": "First Name"
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email placeholder",
+      "default": "Email Address"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_phone",
+      "label": "Show phone field",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "phone_required",
+      "label": "Phone required",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "phone_placeholder",
+      "label": "Phone placeholder",
+      "default": "Phone Number"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "UNLOCK EARLY ACCESS"
+    },
+    {
+      "type": "text",
+      "id": "button_loading_text",
+      "label": "Button loading text",
+      "default": "SUBSCRIBING..."
+    },
+    {
+      "type": "textarea",
+      "id": "disclaimer_text",
+      "label": "Disclaimer text",
+      "default": "By signing up, you agree to receive emails from Legend London. Unsubscribe anytime. We respect your privacy."
+    },
+    {
+      "type": "textarea",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Welcome to the Legend Insider community! Check your email for your exclusive access link."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#0d0d0d"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "subtext_color",
+      "label": "Subtext color",
+      "default": "#999999"
+    },
+    {
+      "type": "color",
+      "id": "input_bg_color",
+      "label": "Input background color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "input_text_color",
+      "label": "Input text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Section Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_divider",
+      "default": false,
+      "label": "Show section divider"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 80
+    }
+  ],
+  "presets": [
+    {
+      "name": "Legend Insider Signup"
+    }
+  ]
+}
+{% endschema %}

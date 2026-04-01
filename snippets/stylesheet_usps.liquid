@@ -1,0 +1,70 @@
+
+<div id="stylesheet_usps">
+<div id="green_usp" class="green_usp">
+<div class="green_usp_wrapper">
+<span class="green-dot"></span>
+<span class="green-text">In stock ready to ship</span>
+</div>
+</div>
+
+<div class="paylater_usp">
+<img class="iconpaylater" src="https://cdn.shopify.com/s/files/1/2707/0176/files/0x0_ebdf7474-ea3c-4621-9bb8-4080f44e2cec.png?v=1634042367">
+<span>Buy now, pay later</span>
+</div>
+
+{% if localization.country.name contains "United States" 
+or localization.country.name contains "Verenigde Staten"
+or localization.country.name contains "Vereinigte Staaten"
+or localization.country.name contains "Estados Unidos"
+or localization.country.name contains "États-Unis"
+or localization.country.name contains "USA" %}
+<div class="paylater_usp">
+<img class="iconpaylater" src="https://cdn.shopify.com/s/files/1/1534/4437/files/united-states-of-america.svg?v=1761837665">
+{% comment %} <span>All duties & taxes to US included — no hidden, or surprise fees, ever.</span> {% endcomment %}
+<span>Fast US Delivery - All taxes included — No surprises. No customs. No additional fees.
+</span>
+</div>
+{% elsif localization.country.name contains "Belgium"
+   or localization.country.name contains "Austria"
+   or localization.country.name contains "Bulgaria"
+   or localization.country.name contains "Croatia"
+   or localization.country.name contains "Cyprus"
+   or localization.country.name contains "Czechia"
+   or localization.country.name contains "Denmark"
+   or localization.country.name contains "Estonia"
+   or localization.country.name contains "Finland"
+   or localization.country.name contains "France"
+   or localization.country.name contains "Germany"
+   or localization.country.name contains "Greece"
+   or localization.country.name contains "Hungary"
+   or localization.country.name contains "Ireland"
+   or localization.country.name contains "Italy"
+   or localization.country.name contains "Latvia"
+   or localization.country.name contains "Lithuania"
+   or localization.country.name contains "Luxembourg"
+   or localization.country.name contains "Malta"
+   or localization.country.name contains "Poland"
+   or localization.country.name contains "Portugal"
+   or localization.country.name contains "Romania"
+   or localization.country.name contains "Slovakia"
+   or localization.country.name contains "Slovenia"
+   or localization.country.name contains "Spain"
+   or localization.country.name contains "Sweden"
+   or localization.country.name contains "Verenigde Staten"
+
+ %}
+<div class="paylater_usp">
+<img class="iconpaylater" src="https://cdn.shopify.com/s/files/1/1534/4437/files/eu_1.svg?v=1763368137">
+
+<span>All taxes included, zero customs fees on orders up to €170 - Fast EU Shipping.</span>
+</div>
+{% elsif localization.country.name contains "Australia" %}
+<div class="paylater_usp">
+<img class="iconpaylater" src="https://cdn.shopify.com/s/files/1/1534/4437/files/Flag_of_Australia.png?v=1763367867">
+
+<span>Fast affordable Shipping to Australia.</span>
+</div>
+{% endif %}
+
+
+</div>

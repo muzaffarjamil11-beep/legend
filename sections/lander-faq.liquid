@@ -1,0 +1,646 @@
+<section class="faq-accordion-{{ section.id }} faq-accordion-wrapper-{{ section.id }} section-{{ section.id }}" data-section-id="{{ section.id }}">
+  <div class="page-width faq-container-{{ section.id }}">
+    <!-- Section Header -->
+    {% if section.settings.label != blank or section.settings.title != blank %}
+      <div class="section-header-{{ section.id }}">
+        {% if section.settings.label != blank %}
+          <p class="section-label-{{ section.id }}">{{ section.settings.label }}</p>
+        {% endif %}
+        
+        {% if section.settings.title != blank %}
+          <h2 class="section-title-{{ section.id }} h1">{{ section.settings.title }}</h2>
+        {% endif %}
+      </div>
+    {% endif %}
+    
+    <!-- FAQ Grid -->
+    <div class="faq-grid-{{ section.id }} faq-grid-{{ section.id }}--columns-{{ section.settings.columns }}">
+      {% assign columns = section.settings.columns | times: 1 %}
+      {% assign items_per_column = section.blocks.size | divided_by: columns | ceil %}
+      
+      {% for i in (1..columns) %}
+        {% assign start_index = i | minus: 1 | times: items_per_column %}
+        {% assign end_index = start_index | plus: items_per_column | minus: 1 %}
+        
+        <div class="faq-column-{{ section.id }}">
+          {% if i == 1 and section.settings.column_1_title != blank %}
+            <h3 class="column-title-{{ section.id }}">{{ section.settings.column_1_title }}</h3>
+          {% elsif i == 2 and section.settings.column_2_title != blank %}
+            <h3 class="column-title-{{ section.id }}">{{ section.settings.column_2_title }}</h3>
+          {% endif %}
+          
+          <div class="faq-items-{{ section.id }}">
+            {% for block in section.blocks limit: items_per_column offset: start_index %}
+              <div class="faq-item-{{ section.id }}" {{ block.shopify_attributes }} data-faq-item>
+                <button class="faq-question-{{ section.id }}" aria-expanded="false" aria-controls="faq-answer-{{ block.id }}">
+                  <span class="question-text-{{ section.id }}">{{ block.settings.question }}</span>
+                  <span class="toggle-icon-{{ section.id }}" aria-hidden="true">
+                    <span class="icon-horizontal-{{ section.id }}"></span>
+                    <span class="icon-vertical-{{ section.id }}"></span>
+                  </span>
+                </button>
+                <div class="faq-answer-{{ section.id }}" id="faq-answer-{{ block.id }}" aria-hidden="true">
+                  <div class="answer-content-{{ section.id }}">
+                    <div class="answer-text-{{ section.id }} rte">{{ block.settings.answer }}</div>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<script>
+  (function() {
+    'use strict';
+    
+    const sectionId = '{{ section.id }}';
+    const sectionSelector = '[data-section-id="' + sectionId + '"]';
+    
+    function initFAQSection() {
+      const section = document.querySelector(sectionSelector);
+      if (!section) return;
+      
+      const faqItems = section.querySelectorAll('[data-faq-item]');
+      const animationDuration = 300; // Match CSS transition duration
+      
+      faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question-' + sectionId);
+        const answer = item.querySelector('.faq-answer-' + sectionId);
+        const answerContent = answer.querySelector('.answer-content-' + sectionId);
+        
+        // Set initial state
+        answer.style.height = '0';
+        
+        question.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          const isActive = item.classList.contains('active');
+          const column = item.closest('.faq-column-' + sectionId);
+          const sameColumnItems = column.querySelectorAll('[data-faq-item]');
+          
+          // Close all items in the same column
+          sameColumnItems.forEach(columnItem => {
+            if (columnItem !== item && columnItem.classList.contains('active')) {
+              closeItem(columnItem);
+            }
+          });
+          
+          // Toggle current item
+          if (isActive) {
+            closeItem(item);
+          } else {
+            openItem(item);
+          }
+        });
+      });
+      
+      function openItem(item) {
+        const question = item.querySelector('.faq-question-' + sectionId);
+        const answer = item.querySelector('.faq-answer-' + sectionId);
+        const answerContent = answer.querySelector('.answer-content-' + sectionId);
+        
+        // Get the height of the content
+        const contentHeight = answerContent.scrollHeight;
+        
+        // Set height for animation
+        answer.style.height = contentHeight + 'px';
+        
+        // Update states
+        item.classList.add('active');
+        question.setAttribute('aria-expanded', 'true');
+        answer.setAttribute('aria-hidden', 'false');
+        
+        // Remove inline height after animation completes
+        setTimeout(() => {
+          if (item.classList.contains('active')) {
+            answer.style.height = 'auto';
+          }
+        }, animationDuration);
+      }
+      
+      function closeItem(item) {
+        const question = item.querySelector('.faq-question-' + sectionId);
+        const answer = item.querySelector('.faq-answer-' + sectionId);
+        
+        // Get current height for animation start point
+        const currentHeight = answer.scrollHeight;
+        answer.style.height = currentHeight + 'px';
+        
+        // Force reflow
+        answer.offsetHeight;
+        
+        // Animate to closed
+        answer.style.height = '0';
+        
+        // Update states
+        item.classList.remove('active');
+        question.setAttribute('aria-expanded', 'false');
+        answer.setAttribute('aria-hidden', 'true');
+      }
+      
+      // Handle window resize
+      let resizeTimer;
+      window.addEventListener('resize', function() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function() {
+          const section = document.querySelector(sectionSelector);
+          if (!section) return;
+          
+          const activeItems = section.querySelectorAll('.faq-item-' + sectionId + '.active');
+          activeItems.forEach(item => {
+            const answer = item.querySelector('.faq-answer-' + sectionId);
+            answer.style.height = 'auto';
+          });
+        }, 250);
+      });
+    }
+    
+    // Initialize on DOM ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initFAQSection);
+    } else {
+      initFAQSection();
+    }
+    
+    // Reinitialize on theme editor section load
+    document.addEventListener('shopify:section:load', function(event) {
+      if (event.detail.sectionId === sectionId) {
+        initFAQSection();
+      }
+    });
+  })();
+</script>
+
+<style>
+/* CSS Reset and Isolation for FAQ Section */
+.faq-accordion-wrapper-{{ section.id }} {
+  /* Reset any theme overrides */
+  all: initial;
+  font-family: inherit;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Main section styles with higher specificity */
+section.faq-accordion-{{ section.id }},
+.faq-accordion-{{ section.id }}.faq-accordion-wrapper-{{ section.id }} {
+  padding: 100px 0 !important;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #1A1A1A !important;
+  position: relative;
+  overflow: visible;
+  display: block !important;
+  width: 100% !important;
+}
+
+/* Ensure container inherits proper styling */
+.faq-accordion-{{ section.id }} .faq-container-{{ section.id }} {
+  background: transparent !important;
+  color: inherit !important;
+}
+
+/* Section Header with stronger specificity */
+.faq-accordion-{{ section.id }} .section-header-{{ section.id }} {
+  text-align: center;
+  margin-bottom: 40px;
+  background: transparent !important;
+}
+
+.faq-accordion-{{ section.id }} .section-label-{{ section.id }} {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  color: #666666 !important;
+  margin-bottom: 10px;
+  background: transparent !important;
+}
+
+.faq-accordion-{{ section.id }} .section-title-{{ section.id }} {
+  font-size: 38px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  margin: 0px !important;
+  color: #1A1A1A !important;
+  background: transparent !important;
+}
+
+/* FAQ Grid with isolation */
+.faq-accordion-{{ section.id }} .faq-grid-{{ section.id }} {
+  display: grid;
+  gap: 80px;
+  background: transparent !important;
+}
+
+.faq-accordion-{{ section.id }} .faq-grid-{{ section.id }}--columns-1 {
+  grid-template-columns: 1fr;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq-accordion-{{ section.id }} .faq-grid-{{ section.id }}--columns-2 {
+  grid-template-columns: 1fr 1fr;max-width: 900px;
+    margin: 0 auto;
+}
+
+.faq-accordion-{{ section.id }} .faq-column-{{ section.id }} {
+  background: transparent !important;
+}
+
+.faq-accordion-{{ section.id }} .column-title-{{ section.id }} {
+  font-size: 20px !important;
+  font-weight: 600 !important;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+  border-bottom: 1px solid #eeeeee !important;
+  color: #1A1A1A !important;
+  background: transparent !important;
+}
+
+/* FAQ Items with stronger specificity */
+.faq-accordion-{{ section.id }} .faq-items-{{ section.id }} {
+  background: transparent !important;
+}
+
+.faq-accordion-{{ section.id }} .faq-item-{{ section.id }} {
+  border-bottom: 1px solid #eeeeee !important;
+  position: relative;
+  background: transparent !important;
+}
+
+.faq-accordion-{{ section.id }} .faq-question-{{ section.id }} {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  width: 100%;
+  padding: 24px 0;
+  background: transparent !important;
+  border: none !important;
+  text-align: left;
+  transition: opacity 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  color: inherit !important;
+}
+
+.faq-accordion-{{ section.id }} .faq-question-{{ section.id }}:hover {
+  opacity: 0.7;
+  background: transparent !important;
+}
+
+.faq-accordion-{{ section.id }} .faq-question-{{ section.id }}:focus {
+  outline: none;
+}
+
+.faq-accordion-{{ section.id }} .faq-question-{{ section.id }}:focus-visible {
+  outline: 2px solid #000000 !important;
+  outline-offset: 2px;
+}
+
+.faq-accordion-{{ section.id }} .question-text-{{ section.id }} {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+  flex: 1;
+  padding-right: 24px;
+  color: #1A1A1A !important;
+  background: transparent !important;
+}
+
+/* Toggle Icon Animation with specificity */
+.faq-accordion-{{ section.id }} .toggle-icon-{{ section.id }} {
+  width: 18px;
+  height: 18px;
+  position: relative;
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: transparent !important;
+}
+
+.faq-accordion-{{ section.id }} .icon-horizontal-{{ section.id }},
+.faq-accordion-{{ section.id }} .icon-vertical-{{ section.id }} {
+  position: absolute;
+  background: #000000 !important;
+  background-color: #000000 !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.faq-accordion-{{ section.id }} .icon-horizontal-{{ section.id }} {
+  width: 100%;
+  height: 2px;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.faq-accordion-{{ section.id }} .icon-vertical-{{ section.id }} {
+  width: 2px;
+  height: 100%;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Active state animation */
+.faq-accordion-{{ section.id }} .faq-item-{{ section.id }}.active .toggle-icon-{{ section.id }} {
+  transform: rotate(45deg);
+}
+
+/* Answer Animation with isolation */
+.faq-accordion-{{ section.id }} .faq-answer-{{ section.id }} {
+  overflow: hidden;
+  transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: height;
+  background: transparent !important;
+}
+
+.faq-accordion-{{ section.id }} .answer-content-{{ section.id }} {
+  padding: 0 0 24px 0;
+  background: transparent !important;
+}
+
+.faq-accordion-{{ section.id }} .answer-text-{{ section.id }} {
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+  color: #666666 !important;
+  background: transparent !important;
+}
+
+.faq-accordion-{{ section.id }} .answer-text-{{ section.id }} p {
+  margin: 0 !important;
+  color: #666666 !important;
+  background: transparent !important;
+}
+
+.faq-accordion-{{ section.id }} .answer-text-{{ section.id }} p + p {
+  margin-top: 12px !important;
+}
+
+/* Performance optimizations */
+.faq-accordion-{{ section.id }} .faq-item-{{ section.id }} {
+  contain: layout style;
+}
+
+.faq-accordion-{{ section.id }} .faq-answer-{{ section.id }} {
+  contain: layout;
+}
+
+/* Hover state for entire FAQ item */
+@media (hover: hover) {
+  .faq-accordion-{{ section.id }} .faq-item-{{ section.id }}:hover .question-text-{{ section.id }} {
+    /* Add hover effects if needed */
+  }
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .faq-accordion-{{ section.id }} .faq-grid-{{ section.id }}--columns-2 {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  
+  .faq-accordion-{{ section.id }} .faq-column-{{ section.id }} {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  section.faq-accordion-{{ section.id }},
+  .faq-accordion-{{ section.id }}.faq-accordion-wrapper-{{ section.id }} {
+    padding: 80px 0 !important;
+  }
+  
+  .faq-accordion-{{ section.id }} .section-header-{{ section.id }} {
+    margin-bottom: 25px;
+  }
+  
+  .faq-accordion-{{ section.id }} .section-title-{{ section.id }} {
+    font-size: 40px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  section.faq-accordion-{{ section.id }},
+  .faq-accordion-{{ section.id }}.faq-accordion-wrapper-{{ section.id }} {
+    padding: 60px 0 !important;
+  }
+  
+  .faq-accordion-{{ section.id }} .section-title-{{ section.id }} {
+    font-size: 28px !important;
+  }
+  
+  .faq-accordion-{{ section.id }} .column-title-{{ section.id }} {
+    font-size: 18px !important;
+    margin-bottom: 5px;
+  }
+  
+  .faq-accordion-{{ section.id }} .faq-question-{{ section.id }} {
+    padding: 20px 0;
+  }
+  
+  .faq-accordion-{{ section.id }} .question-text-{{ section.id }} {
+    font-size: 15px !important;
+    padding-right: 20px;
+  }
+  
+  .faq-accordion-{{ section.id }} .toggle-icon-{{ section.id }} {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .faq-accordion-{{ section.id }} .answer-content-{{ section.id }} {
+    padding-bottom: 20px;
+  }
+  
+  .faq-accordion-{{ section.id }} .answer-text-{{ section.id }} {
+    font-size: 14px !important;
+  }
+}
+
+/* Reduce motion support */
+@media (prefers-reduced-motion: reduce) {
+  .faq-accordion-{{ section.id }} .toggle-icon-{{ section.id }},
+  .faq-accordion-{{ section.id }} .icon-horizontal-{{ section.id }},
+  .faq-accordion-{{ section.id }} .icon-vertical-{{ section.id }},
+  .faq-accordion-{{ section.id }} .faq-answer-{{ section.id }} {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Remove dark mode since it's causing issues - can be re-added with proper controls */
+/* If you need dark mode, add a setting to control it explicitly */
+
+/* Section-specific resets with higher specificity */
+.faq-accordion-{{ section.id }} *,
+.faq-accordion-{{ section.id }} *::before,
+.faq-accordion-{{ section.id }} *::after {
+  box-sizing: border-box;
+}
+
+.faq-accordion-{{ section.id }} button {
+  font-family: inherit;
+}
+
+.faq-accordion-{{ section.id }} .faq-items-{{ section.id }} {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Additional overrides for common theme classes that might interfere */
+.faq-accordion-{{ section.id }}.section,
+.faq-accordion-{{ section.id }}.shopify-section {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+}
+
+/* Force white background on all nested elements */
+.faq-accordion-{{ section.id }} > *,
+.faq-accordion-{{ section.id }} .page-width,
+.faq-accordion-{{ section.id }} .container {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+</style>
+
+{% schema %}
+{
+  "name": "FAQ Accordion",
+  "tag": "section",
+  "class": "section-faq",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Got Questions?"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "We've Got Answers"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Number of columns",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 column"
+        },
+        {
+          "value": "2",
+          "label": "2 columns"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "header",
+      "content": "Column Titles"
+    },
+    {
+      "type": "text",
+      "id": "column_1_title",
+      "label": "Column 1 title",
+      "default": "BOGO Offer & Ordering"
+    },
+    {
+      "type": "text",
+      "id": "column_2_title",
+      "label": "Column 2 title",
+      "default": "Shipping, Sizing & Returns",
+      "info": "Only used when 2 columns selected"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Frequently asked question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Provide a detailed answer to the question above.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ Accordion",
+      "blocks": [
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How does the BOGO offer work?",
+            "answer": "<p>Simply add any two jeans to your cart and the discount is automatically applied at checkout. No code needed. You pay full price for one and get the second absolutely free.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Can I choose different sizes?",
+            "answer": "<p>Yes! You can select any combination of sizes and colors. Perfect if you're between sizes or want to grab a pair for a friend.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "When does this offer end?",
+            "answer": "<p>This is a limited-time offer. The countdown timer shows exactly how long you have left. Once it's gone, it's gone - so don't wait!</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Is there a limit per customer?",
+            "answer": "<p>You can order up to 3 BOGO deals per customer (that's 6 jeans total). Stock is limited, especially in popular sizes.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "What's your return policy?",
+            "answer": "<p>We offer free 30-day returns on all orders. If they don't fit perfectly, send them back for a full refund or exchange. No questions asked.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How do I find my size?",
+            "answer": "<p>Our jeans run true to size with a tailored fit. Check our size guide for exact measurements. If you're between sizes, we recommend sizing up for comfort.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How fast is delivery?",
+            "answer": "<p>Free shipping on all BOGO orders! UK delivery takes 2-3 business days. EU delivery is 3-5 business days. Express options available at checkout.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "What makes your fit special?",
+            "answer": "<p>Our jeans are engineered using the Golden Ratio for the perfect masculine silhouette. Premium 4-way stretch ensures comfort while maintaining shape all day.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

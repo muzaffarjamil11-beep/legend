@@ -1,0 +1,695 @@
+<script type="text/javascript" src="https://www.klaviyo.com/media/js/public/klaviyo_subscribe.js"></script>
+ {{ 'webflow.css' | asset_url | stylesheet_tag: preload: true }}
+
+    <style>
+
+     #form-klaviyo   .wrap {
+            display: flex;
+    align-items: start;
+    max-width: 400px;
+    flex-direction: column;
+    margin: 0 auto;
+    text-align: center;
+}
+
+      #form-klaviyo     .section-padding {
+        background: #f2f2f2;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+      #form-klaviyo     .content {
+            padding: 25px;
+            text-align: center;
+        }
+
+       #form-klaviyo    .paragraph {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        #form-klaviyo   .form-container {
+            position: relative;
+                  margin-top: 20px;
+    width: 100%;
+        }
+
+        #form-klaviyo   .email-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+       #form-klaviyo    .input-wrapper {
+            position: relative;
+        }
+
+       #form-klaviyo    .email-input {
+            width: 100%;
+            padding: 18px 24px;
+            font-size: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            background: #fff;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            outline: none;
+        }
+
+       #form-klaviyo    .phone-input {
+            width: 100%;
+            padding: 18px 24px;
+            font-size: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            background: #fff;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            outline: none;
+        }
+
+
+       #form-klaviyo    .heading {
+        margin-top: 0px!important;
+    }
+
+        #form-klaviyo   .email-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        #form-klaviyo   .phone-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        #form-klaviyo   .email-input::placeholder {
+            color: #9ca3af;
+        }
+
+        #form-klaviyo   .phone-input::placeholder {
+            color: #9ca3af;
+        }
+
+        #form-klaviyo   .submit-button {
+            background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
+            color: white;
+            border: none;
+            padding: 18px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+       #form-klaviyo    .submit-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+        }
+
+      #form-klaviyo     .submit-button:active {
+            transform: translateY(0);
+        }
+
+        #form-klaviyo   .submit-button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #form-klaviyo   .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+       #form-klaviyo    .form-message {
+            margin-top: 0px;
+            padding: 0px;
+            opacity: 0;
+            height: 0;
+            overflow: visible;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+
+  #form-klaviyo   .form-message.show {
+            margin-top: 20px;
+            padding: 13px;
+        }
+
+
+
+       #form-klaviyo    .form-message.show {
+            opacity: 1;
+            height: auto;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+      #form-klaviyo    .form-message.success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+       #form-klaviyo    .form-message.error {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
+
+       #form-klaviyo    .discount-code {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1px 10px;
+            font-weight: bold;
+            margin-left: 2px;
+            line-height: 1;
+            border-radius: 0px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        #form-klaviyo .discount-code:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        #form-klaviyo .discount-code:active {
+            transform: scale(0.95);
+        }
+
+        /* Tooltip for copy feedback */
+        #form-klaviyo .discount-code::after {
+            content: 'Click to copy';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: normal;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            margin-bottom: 5px;
+        }
+
+        #form-klaviyo .discount-code:hover::after {
+            opacity: 1;
+        }
+
+        #form-klaviyo .discount-code.copied::after {
+            content: 'Copied!';
+            background: #10b981;
+        }
+
+        @media (max-width: 768px) {
+
+            #form-klaviyo {
+    padding: 0px 13px!important;
+}
+
+    #form-klaviyo   .button {
+        width: 100% !important;
+        max-width: none!important;
+    }
+
+        #form-klaviyo   .heading {
+        font-size: 27px!important;
+    }
+        }
+
+        /* Validation styles */
+        #form-klaviyo   .email-input.invalid {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+        }
+
+        #form-klaviyo   .phone-input.invalid {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+        }
+
+        #form-klaviyo   .email-input.valid {
+            border-color: #10b981;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+
+        #form-klaviyo   .phone-input.valid {
+            border-color: #10b981;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+
+       #form-klaviyo    .title-wrapper.center {
+        margin-bottom: 0px!important;
+            width: 100%;
+    }
+
+    .title-wrapper p {
+    margin-bottom: 0px!important;
+}
+.phone-wrapper {
+        display: flex;
+}
+.country-select {
+       width: 45px;
+    border-radius: 0;
+    background: #f3f3f3;
+    border: 1px solid #d2d5d9;
+    border-right: 0;
+}
+    </style>
+
+
+    <section id="form-klaviyo" class="">
+        <div class="wrap">
+            <div class=" title-wrapper center">
+                <span>STEP 1 OF 3</span>
+                <h2 class="title h2">Unlock Your Offer</h2>
+                <p>
+                   Enter your details to get your exclusive code instantly.
+                </p>
+            </div>
+            
+            <div class="form-container">
+                <form id="email-form" class="email-form">
+                    <div class="input-wrapper">
+                        <input 
+                            type="email" 
+                            class="search__input field__input" 
+                            name="email" 
+                            placeholder="Enter your email address" 
+                            id="email" 
+                            required
+                        >
+                    </div>
+                    <div class="input-wrapper">
+                        <div class="phone-wrapper">
+                            <select class="country-select" id="country-code" name="country">
+                                <option value="+32" data-country="BE">🇧🇪</option>
+                                <option value="+1" data-country="US">🇺🇸</option>
+                                <option value="+44" data-country="GB">🇬🇧</option>
+                                <option value="+33" data-country="FR">🇫🇷</option>
+                                <option value="+49" data-country="DE">🇩🇪</option>
+                                <option value="+31" data-country="NL">🇳🇱</option>
+                                <option value="+41" data-country="CH">🇨🇭</option>
+                                <option value="+43" data-country="AT">🇦🇹</option>
+                                <option value="+39" data-country="IT">🇮🇹</option>
+                                <option value="+34" data-country="ES">🇪🇸</option>
+                                <option value="+46" data-country="SE">🇸🇪</option>
+                                <option value="+47" data-country="NO">🇳🇴</option>
+                                <option value="+45" data-country="DK">🇩🇰</option>
+                                <option value="+358" data-country="FI">🇫🇮</option>
+                                <option value="+351" data-country="PT">🇵🇹</option>
+                                <option value="+353" data-country="IE">🇮🇪</option>
+                                <option value="+420" data-country="CZ">🇨🇿</option>
+                                <option value="+48" data-country="PL">🇵🇱</option>
+                                <option value="+36" data-country="HU">🇭🇺</option>
+                                <option value="+61" data-country="AU">🇦🇺</option>
+                                <option value="+64" data-country="NZ">🇳🇿</option>
+                                <option value="+81" data-country="JP">🇯🇵</option>
+                                <option value="+82" data-country="KR">🇰🇷</option>
+                                <option value="+65" data-country="SG">🇸🇬</option>
+                                <option value="+852" data-country="HK">🇭🇰</option>
+                                <option value="+91" data-country="IN">🇮🇳</option>
+                                <option value="+86" data-country="CN">🇨🇳</option>
+                                <option value="+55" data-country="BR">🇧🇷</option>
+                                <option value="+52" data-country="MX">🇲🇽</option>
+                                <option value="+54" data-country="AR">🇦🇷</option>
+                                <option value="+56" data-country="CL">🇨🇱</option>
+                                <option value="+57" data-country="CO">🇨🇴</option>
+                                <option value="+27" data-country="ZA">🇿🇦</option>
+                                <option value="+971" data-country="AE">🇦🇪</option>
+                                <option value="+966" data-country="SA">🇸🇦</option>
+                                <option value="+90" data-country="TR">🇹🇷</option>
+                                <option value="+7" data-country="RU">🇷🇺</option>
+                            </select>
+                            <input 
+                                type="tel" 
+                                class="search__input field__input" 
+                                name="phone" 
+                                placeholder="Phone number" 
+                                id="phone" 
+                                required
+                            >
+                        </div>
+                    </div>
+                    <button type="submit" class="button button--medium" id="submit-btn">
+                        <span class="loading-spinner" id="loading-spinner"></span>
+                        <span id="button-text">Get My Code</span>
+                    </button>
+                </form>
+                
+                <!-- Success/Error Messages -->
+                <div id="success-message" class="form-message success">
+                    Your Code is Ready: <span class="discount-code" id="discount-code">SAVE15</span>
+                </div>
+                <div id="error-message" class="form-message error">
+                    Something went wrong. Please check your details and try again.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Email validation function
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Phone validation function with country code
+        function isValidPhone(phone, countryCode) {
+            const cleanPhone = phone.replace(/\D/g, '');
+            
+            // Country-specific validation rules
+            const validationRules = {
+                '+32': { min: 8, max: 9 },    // Belgium
+                '+1': { min: 10, max: 10 },   // US/Canada
+                '+44': { min: 10, max: 11 },  // UK
+                '+33': { min: 9, max: 10 },   // France
+                '+49': { min: 10, max: 12 },  // Germany
+                '+31': { min: 9, max: 9 },    // Netherlands
+                'default': { min: 7, max: 15 } // Generic international
+            };
+            
+            const rule = validationRules[countryCode] || validationRules['default'];
+            return cleanPhone.length >= rule.min && cleanPhone.length <= rule.max;
+        }
+
+        // Phone formatting function (optional visual formatting)
+        function formatPhoneForDisplay(phone, countryCode) {
+            const cleanPhone = phone.replace(/\D/g, '');
+            
+            // Format based on country
+            switch(countryCode) {
+                case '+32': // Belgium: XX XXX XX XX
+                    if (cleanPhone.length >= 8) {
+                        return cleanPhone.replace(/(\d{1,2})(\d{3})(\d{2})(\d{2})/, '$1 $2 $3 $4');
+                    }
+                    break;
+                case '+1': // US: (XXX) XXX-XXXX
+                    if (cleanPhone.length === 10) {
+                        return cleanPhone.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3');
+                    }
+                    break;
+                case '+44': // UK: XXXX XXX XXXX
+                    if (cleanPhone.length >= 10) {
+                        return cleanPhone.replace(/(\d{4})(\d{3})(\d{4})/, '$1 $2 $3');
+                    }
+                    break;
+                default:
+                    // Just add spaces every 3 digits for other countries
+                    return cleanPhone.replace(/(\d{3})/g, '$1 ').trim();
+            }
+            
+            return cleanPhone;
+        }
+
+        // Clipboard copy function
+        function copyToClipboard(text) {
+            // Modern browsers
+            if (navigator.clipboard && window.isSecureContext) {
+                return navigator.clipboard.writeText(text);
+            } else {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-9999px';
+                textArea.style.top = '-9999px';
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                
+                return new Promise((resolve, reject) => {
+                    try {
+                        document.execCommand('copy') ? resolve() : reject();
+                        textArea.remove();
+                    } catch (error) {
+                        textArea.remove();
+                        reject(error);
+                    }
+                });
+            }
+        }
+
+        // Set up discount code click handler
+        function setupDiscountCodeCopy() {
+            const discountCodeElement = document.getElementById('discount-code');
+            
+            discountCodeElement.addEventListener('click', function() {
+                const code = this.textContent.trim();
+                
+                copyToClipboard(code)
+                    .then(() => {
+                        // Show success feedback
+                        this.classList.add('copied');
+                        
+                        // Reset the feedback after 2 seconds
+                        setTimeout(() => {
+                            this.classList.remove('copied');
+                        }, 2000);
+                    })
+                    .catch((error) => {
+                        console.error('Failed to copy to clipboard:', error);
+                        // Fallback: show a temporary message
+                        const originalText = this.textContent;
+                        this.textContent = 'Copy failed';
+                        setTimeout(() => {
+                            this.textContent = originalText;
+                        }, 1500);
+                    });
+            });
+        }
+
+        // Add real-time validation for email
+        const emailInput = document.getElementById('email');
+        emailInput.addEventListener('input', function() {
+            const email = this.value.trim();
+            
+            if (email === '') {
+                this.classList.remove('valid', 'invalid');
+            } else if (isValidEmail(email)) {
+                this.classList.remove('invalid');
+                this.classList.add('valid');
+            } else {
+                this.classList.remove('valid');
+                this.classList.add('invalid');
+            }
+        });
+
+        // Add real-time validation and formatting for phone
+        const phoneInput = document.getElementById('phone');
+        const countrySelect = document.getElementById('country-code');
+        
+        phoneInput.addEventListener('input', function() {
+            const phone = this.value.trim();
+            const countryCode = countrySelect.value;
+            
+            if (phone === '') {
+                this.classList.remove('valid', 'invalid');
+            } else if (isValidPhone(phone, countryCode)) {
+                this.classList.remove('invalid');
+                this.classList.add('valid');
+                // Optional: format as user types
+                // this.value = formatPhoneForDisplay(phone, countryCode);
+            } else {
+                this.classList.remove('valid');
+                this.classList.add('invalid');
+            }
+        });
+
+        // Update validation when country changes
+        countrySelect.addEventListener('change', function() {
+            const phone = phoneInput.value.trim();
+            if (phone) {
+                // Re-validate with new country code
+                phoneInput.dispatchEvent(new Event('input'));
+            }
+        });
+
+        // Form submission handler
+        document.getElementById('email-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const form = this;
+            const emailInput = document.getElementById('email');
+            const phoneInput = document.getElementById('phone');
+            const countrySelect = document.getElementById('country-code');
+            const submitBtn = document.getElementById('submit-btn');
+            const buttonText = document.getElementById('button-text');
+            const loadingSpinner = document.getElementById('loading-spinner');
+            const successMessage = document.getElementById('success-message');
+            const errorMessage = document.getElementById('error-message');
+            
+            const email = emailInput.value.trim();
+            const phone = phoneInput.value.trim();
+            const countryCode = countrySelect.value;
+            
+            // Validate both fields before submission
+            let isValid = true;
+            
+            if (!isValidEmail(email)) {
+                emailInput.classList.add('invalid');
+                isValid = false;
+            }
+            
+            if (!isValidPhone(phone, countryCode)) {
+                phoneInput.classList.add('invalid');
+                isValid = false;
+            }
+            
+            if (!isValid) {
+                showMessage(errorMessage, 'Please enter valid email and phone number.');
+                return;
+            }
+            
+            // Hide any existing messages
+            hideMessage(successMessage);
+            hideMessage(errorMessage);
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            loadingSpinner.style.display = 'inline-block';
+            buttonText.textContent = 'Signing Up...';
+            
+            // Submit to Klaviyo
+            signupToKlaviyo(email, phone, countryCode)
+                .then(() => {
+                    showMessage(successMessage);
+                    emailInput.value = '';
+                    phoneInput.value = '';
+                    emailInput.classList.remove('valid', 'invalid');
+                    phoneInput.classList.remove('valid', 'invalid');
+                    
+                    // Optional: Track successful signup
+                    if (typeof gtag !== 'undefined') {
+                        gtag('event', 'signup', { method: 'email_phone' });
+                    }
+                })
+                .catch((error) => {
+                    console.error('Signup error:', error);
+                    showMessage(errorMessage);
+                })
+                .finally(() => {
+                    // Reset button state
+                    submitBtn.disabled = false;
+                    loadingSpinner.style.display = 'none';
+                    buttonText.textContent = 'Get My Code';
+                });
+        });
+
+        // Klaviyo integration function
+        function signupToKlaviyo(email, phone, countryCode) {
+            return new Promise((resolve, reject) => {
+                // Clean and format phone number properly
+                const cleanPhone = phone.replace(/\D/g, '');
+                const fullPhoneNumber = `${countryCode}${cleanPhone}`;
+                
+                console.log('Submitting to Klaviyo:', {
+                    email: email,
+                    phone: fullPhoneNumber,
+                    country: countryCode
+                });
+                
+                const formData = new FormData();
+                formData.append('g', 'SDXRJX'); // Your Klaviyo list ID - UPDATE THIS
+                formData.append('$email', email);
+                formData.append('$phone_number', fullPhoneNumber);
+                formData.append('phone_number', fullPhoneNumber);
+                formData.append('$country_code', countryCode);
+                formData.append('country_code', countryCode.replace('+', ''));
+                formData.append('$source', 'website_signup');
+                
+                fetch('https://manage.kmail-lists.com/subscriptions/subscribe', {
+                    method: 'POST',
+                    body: formData,
+                    mode: 'no-cors'
+                })
+                .then(() => {
+                    setTimeout(() => {
+                        resolve();
+                    }, 1000);
+                })
+                .catch((error) => {
+                    console.error('Klaviyo signup error:', error);
+                    reject(error);
+                });
+            });
+        }
+
+        // Alternative: If you want to simulate the signup for testing
+        function simulateSignup(email, phone, countryCode) {
+            return new Promise((resolve, reject) => {
+                const fullPhone = `${countryCode}${phone.replace(/\D/g, '')}`;
+                console.log('Simulating signup for:', { email, phone: fullPhone, country: countryCode });
+                // Simulate network delay
+                setTimeout(() => {
+                    // Simulate random success/failure for demo
+                    if (Math.random() > 0.1) { // 90% success rate
+                        resolve();
+                    } else {
+                        reject(new Error('Network error'));
+                    }
+                }, 1500);
+            });
+        }
+
+        // Message display functions
+        function showMessage(messageElement, customText = null) {
+            if (customText) {
+                messageElement.innerHTML = customText;
+            }
+            messageElement.classList.add('show');
+        }
+
+        function hideMessage(messageElement) {
+            messageElement.classList.remove('show');
+        }
+
+        // Initialize everything when the page loads
+        window.addEventListener('load', function() {
+            // Set up discount code copy functionality
+            setupDiscountCodeCopy();
+            
+            // Add entrance animation
+            if (document.querySelector('.content')) {
+                document.querySelector('.content').style.opacity = '0';
+                document.querySelector('.content').style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    document.querySelector('.content').style.transition = 'all 0.6s ease';
+                    document.querySelector('.content').style.opacity = '1';
+                    document.querySelector('.content').style.transform = 'translateY(0)';
+                }, 100);
+            }
+        });
+    </script>

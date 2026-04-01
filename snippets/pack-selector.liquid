@@ -1,0 +1,453 @@
+<!-- Fixed Liquid Template: pack-selector.liquid -->
+{% comment %}
+  Renders pack selector (Single, 2-pack, 3-pack, 4-pack, 5-pack, 6-pack) with direct links
+  
+  Accepts:
+  - product: {Object} product object
+  - block: {Object} block object
+  - section: {Object} section object
+  
+  Usage:
+  {% render 'pack-selector', product: product, block: block, section: section %}
+{% endcomment %}
+
+{%- liquid
+  # Get pack configuration from product metafields using .value for product references
+  assign single_product = product.metafields.custom.single_product.value
+  assign two_pack_product = product.metafields.custom.two_pack_product.value
+  assign three_pack_product = product.metafields.custom.three_pack_product.value
+  assign four_pack_product = product.metafields.custom.four_pack_product.value
+  assign five_pack_product = product.metafields.custom.five_pack_product.value
+  assign six_pack_product = product.metafields.custom.six_pack_product.value
+  
+  # Get pack pricing information from metafield products
+  assign single_price = single_product.price
+  assign two_pack_price = two_pack_product.price
+  assign three_pack_price = three_pack_product.price
+  assign four_pack_price = four_pack_product.price
+  assign five_pack_price = five_pack_product.price
+  assign six_pack_price = six_pack_product.price
+  
+  # Calculate per-item pricing from metafield products
+  if two_pack_price != blank
+    assign two_pack_per_item = two_pack_price | divided_by: 2.0
+  endif
+  if three_pack_price != blank
+    assign three_pack_per_item = three_pack_price | divided_by: 3.0
+  endif
+  if four_pack_price != blank
+    assign four_pack_per_item = four_pack_price | divided_by: 4.0
+  endif
+  if five_pack_price != blank
+    assign five_pack_per_item = five_pack_price | divided_by: 5.0
+  endif
+  if six_pack_price != blank
+    assign six_pack_per_item = six_pack_price | divided_by: 6.0
+  endif
+  
+  # Count total pack options available
+  assign total_packs = 0
+  if single_product != blank
+    assign total_packs = total_packs | plus: 1
+  endif
+  if two_pack_product != blank
+    assign total_packs = total_packs | plus: 1
+  endif
+  if three_pack_product != blank
+    assign total_packs = total_packs | plus: 1
+  endif
+  if four_pack_product != blank
+    assign total_packs = total_packs | plus: 1
+  endif
+  if five_pack_product != blank
+    assign total_packs = total_packs | plus: 1
+  endif
+  if six_pack_product != blank
+    assign total_packs = total_packs | plus: 1
+  endif
+  
+  # Calculate middle position (for bestseller badge)
+  assign middle_position = total_packs | divided_by: 2.0 | ceil
+  
+  # Determine current active pack based on current product
+  assign current_pack = 'single'
+  if two_pack_product and product.id == two_pack_product.id
+    assign current_pack = 'two'
+  elsif three_pack_product and product.id == three_pack_product.id
+    assign current_pack = 'three'
+  elsif four_pack_product and product.id == four_pack_product.id
+    assign current_pack = 'four'
+  elsif five_pack_product and product.id == five_pack_product.id
+    assign current_pack = 'five'
+  elsif six_pack_product and product.id == six_pack_product.id
+    assign current_pack = 'six'
+  endif
+-%}
+
+<pack-selector class="pack-selector" data-section="{{ section.id }}">
+  <div class="product__pack-options">
+    <div class="form__label">
+      <div class="form_label">
+        Pack Size:
+      </div>
+      <span data-selected-pack-value>
+        {% case current_pack %}
+          {% when 'two' %}2-Pack
+          {% when 'three' %}3-Pack
+          {% when 'four' %}4-Pack
+          {% when 'five' %}5-Pack
+          {% when 'six' %}6-Pack
+          {% else %}Single
+        {% endcase %}
+      </span>
+    </div>
+    
+    <div class="pack-options">
+      {%- assign current_position = 0 -%}
+      
+      {%- comment -%} Single Pack Option {%- endcomment -%}
+      {% if single_product != blank and single_product != null %}
+        {%- assign current_position = current_position | plus: 1 -%}
+        <div class="pack-option {% if current_pack == 'single' %}pack-option--active{% endif %}" data-pack-type="single">
+          <a href="{{ single_product.url }}" class="pack-option__link" data-pack="single">
+            <div class="pack-option__content">
+              <div class="pack-option__title">
+                Single
+                {% if current_position == middle_position %}
+                  <span class="pack-option__badge pack-option__badge--best-value">BEST DEAL</span>
+                {% elsif current_position == total_packs %}
+                {% endif %}
+              </div>
+              <div class="pack-option__per-item">{{ single_price | money }}/item</div>
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      
+      {%- comment -%} 2-Pack Option {%- endcomment -%}
+      {% if two_pack_product != blank and two_pack_product != null %}
+        {%- assign current_position = current_position | plus: 1 -%}
+        <div class="pack-option {% if current_pack == 'two' %}pack-option--active{% endif %}" data-pack-type="two">
+          <a href="{{ two_pack_product.url }}" class="pack-option__link" data-pack="two">
+            <div class="pack-option__content">
+              <div class="pack-option__title">
+                2-Pack
+                {% if current_position == middle_position %}
+                  <span class="pack-option__badge pack-option__badge--best-value">BEST DEAL</span>
+                {% elsif current_position == total_packs %}
+                {% endif %}
+              </div>
+              <div class="pack-option__per-item">{{ two_pack_per_item | money }}/item</div>
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      
+      {%- comment -%} 3-Pack Option {%- endcomment -%}
+      {% if three_pack_product != blank and three_pack_product != null %}
+        {%- assign current_position = current_position | plus: 1 -%}
+        <div class="pack-option {% if current_pack == 'three' %}pack-option--active{% endif %}" data-pack-type="three">
+          <a href="{{ three_pack_product.url }}" class="pack-option__link" data-pack="three">
+            <div class="pack-option__content">
+              <div class="pack-option__title">
+                3-Pack
+                {% if current_position == middle_position %}
+                  <span class="pack-option__badge pack-option__badge--best-value">BEST DEAL</span>
+                {% elsif current_position == total_packs %}
+                {% endif %}
+              </div>
+              <div class="pack-option__per-item">{{ three_pack_per_item | money }}/item</div>
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      
+      {%- comment -%} 4-Pack Option {%- endcomment -%}
+      {% if four_pack_product != blank and four_pack_product != null %}
+        {%- assign current_position = current_position | plus: 1 -%}
+        <div class="pack-option {% if current_pack == 'four' %}pack-option--active{% endif %}" data-pack-type="four">
+          <a href="{{ four_pack_product.url }}" class="pack-option__link" data-pack="four">
+            <div class="pack-option__content">
+              <div class="pack-option__title">
+                4-Pack
+                {% if current_position == middle_position %}
+                  <span class="pack-option__badge pack-option__badge--best-value">BEST DEAL</span>
+                {% elsif current_position == total_packs %}
+                {% endif %}
+              </div>
+              <div class="pack-option__per-item">{{ four_pack_per_item | money }}/item</div>
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      
+      {%- comment -%} 5-Pack Option {%- endcomment -%}
+      {% if five_pack_product != blank and five_pack_product != null %}
+        {%- assign current_position = current_position | plus: 1 -%}
+        <div class="pack-option {% if current_pack == 'five' %}pack-option--active{% endif %}" data-pack-type="five">
+          <a href="{{ five_pack_product.url }}" class="pack-option__link" data-pack="five">
+            <div class="pack-option__content">
+              <div class="pack-option__title">
+                5-Pack
+                {% if current_position == middle_position %}
+                  <span class="pack-option__badge pack-option__badge--best-value">BEST DEAL</span>
+                {% elsif current_position == total_packs %}
+                {% endif %}
+              </div>
+              <div class="pack-option__per-item">{{ five_pack_per_item | money }}/item</div>
+            </div>
+          </a>
+        </div>
+      {% endif %}
+      
+      {%- comment -%} 6-Pack Option {%- endcomment -%}
+      {% if six_pack_product != blank and six_pack_product != null %}
+        {%- assign current_position = current_position | plus: 1 -%}
+        <div class="pack-option {% if current_pack == 'six' %}pack-option--active{% endif %}" data-pack-type="six">
+          <a href="{{ six_pack_product.url }}" class="pack-option__link" data-pack="six">
+            <div class="pack-option__content">
+              <div class="pack-option__title">
+                6-Pack
+                {% if current_position == middle_position %}
+                  <span class="pack-option__badge pack-option__badge--best-value">BEST DEAL</span>
+                {% elsif current_position == total_packs %}
+                {% endif %}
+              </div>
+              <div class="pack-option__per-item">{{ six_pack_per_item | money }}/item</div>
+            </div>
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  
+  <!-- Debug Output (Remove in production) -->
+  {% comment %}
+  <div style="display: none;" class="debug-info">
+    <p>Single Product ID: {{ single_product.id | default: 'Not set' }}</p>
+    <p>Single Price: {{ single_price | money }}</p>
+    <p>Two Pack Product ID: {{ two_pack_product.id | default: 'Not set' }}</p>
+    <p>Two Pack Price: {{ two_pack_price | money }}</p>
+    <p>Three Pack Product ID: {{ three_pack_product.id | default: 'Not set' }}</p>
+    <p>Three Pack Price: {{ three_pack_price | money }}</p>
+    <p>Four Pack Product ID: {{ four_pack_product.id | default: 'Not set' }}</p>
+    <p>Four Pack Price: {{ four_pack_price | money }}</p>
+    <p>Five Pack Product ID: {{ five_pack_product.id | default: 'Not set' }}</p>
+    <p>Five Pack Price: {{ five_pack_price | money }}</p>
+    <p>Six Pack Product ID: {{ six_pack_product.id | default: 'Not set' }}</p>
+    <p>Six Pack Price: {{ six_pack_price | money }}</p>
+    <p>Current Product ID: {{ product.id }}</p>
+    <p>Current Pack: {{ current_pack }}</p>
+    <p>Total Packs: {{ total_packs }}</p>
+    <p>Middle Position: {{ middle_position }}</p>
+  </div>
+  {% endcomment %}
+</pack-selector>
+
+<style>
+/* Pack Selector Styles - 3x3 Grid Layout */
+.pack-selector {
+  margin-bottom: 1.5rem;
+}
+
+.form_label {
+  letter-spacing: 0;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.pack-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.product__pack-options {
+  padding: 0;
+  border: none;
+  margin: 0;
+}
+
+.form__label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-bottom: var(--spacing-2, 0.5rem);
+}
+
+.pack-option {
+  min-width: 0; /* Allow grid items to shrink */
+}
+
+.pack-option__link {
+  display: block;
+  padding: 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #ffffff;
+  text-align: center;
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+      padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+/* Active state for current pack */
+.pack-option--active .pack-option__link {
+  border-color: #000000;
+  background: #efefef;
+  pointer-events: none; /* Prevent clicking on current pack */
+}
+
+.pack-option__content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  line-height: 1;
+}
+
+.pack-option__title {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  justify-content: center;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.pack-option__price {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.pack-option__per-item {
+  font-size: 13px;
+}
+
+.pack-option__badge {
+  display: inline-block;
+padding: 4px 7px;
+    border-radius: 9999px;
+    font-size: 8px;
+    font-weight: 600;
+    text-transform: uppercase;
+    position: absolute;
+    top: -11px;
+    letter-spacing: 0;
+}
+
+.pack-option__badge--bestseller {
+  background: #000000;
+  color: #ffffff;
+}
+
+.pack-option__badge--best-value {
+  background: #45851f;
+  color: #ffffff;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .pack-options {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .pack-options {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Hover effects */
+@media (hover: hover) {
+  .pack-option:not(.pack-option--active) .pack-option__link:hover {
+    border-color: #9ca3af;
+    background: #f3f4f6;
+  }
+}
+
+/* Debug styles - Remove in production */
+.debug-info {
+  background: #f0f0f0;
+  padding: 10px;
+  margin-top: 20px;
+  border: 1px solid #ccc;
+  font-size: 12px;
+}
+
+.main-product__media--grid-item:nth-child(2),
+.main-product__media--grid-item:nth-child(3) {
+  display: none;
+}
+</style>
+
+<!-- Simplified working solution based on the first script -->
+<script>
+  // Function to update visibility based on selected combo
+  function updateGridItemsVisibility() {
+    // Get the checked color input
+    const colorInputs = document.querySelectorAll('input[name*="Color"]');
+    
+    colorInputs.forEach(input => {
+      if (input.checked) {
+        // Get all grid items
+        const gridItems = document.querySelectorAll('.main-product__media--grid-item');
+        
+        // First, show all items
+        gridItems.forEach(item => {
+          item.style.display = '';
+        });
+        
+        // Then hide based on selected combo
+        if (input.value === 'Combo 1') {
+          // Hide items at index 1 and 2 (2nd and 3rd items)
+          if (gridItems[1]) gridItems[1].style.setProperty('display', 'none', 'important');
+          if (gridItems[2]) gridItems[2].style.setProperty('display', 'none', 'important');
+        } 
+        else if (input.value === 'Combo 2') {
+          // Hide items at index 0 and 2 (1st and 3rd items)
+          if (gridItems[0]) gridItems[0].style.setProperty('display', 'none', 'important');
+          if (gridItems[2]) gridItems[2].style.setProperty('display', 'none', 'important');
+        }
+        else if (input.value === 'Combo 3') {
+          // Hide items at index 0 and 1 (1st and 2nd items)
+          if (gridItems[0]) gridItems[0].style.setProperty('display', 'none', 'important');
+          if (gridItems[1]) gridItems[1].style.setProperty('display', 'none', 'important');
+        }
+      }
+    });
+  }
+  
+  // Initial check on page load
+  updateGridItemsVisibility();
+  
+  // Listen for changes to color selection
+  document.addEventListener('change', function(e) {
+    if (e.target.matches('input[name*="Color"]')) {
+      // Run update immediately and after small delays to catch refreshes
+      updateGridItemsVisibility();
+      setTimeout(updateGridItemsVisibility, 100);
+      setTimeout(updateGridItemsVisibility, 300);
+      setTimeout(updateGridItemsVisibility, 500);
+    }
+  });
+  
+  // Also check periodically to catch any delayed updates
+  setInterval(updateGridItemsVisibility, 1000);
+  
+  // Listen for clicks on labels as backup
+  document.addEventListener('click', function(e) {
+    if (e.target.closest('label[for*="template"]')) {
+      setTimeout(updateGridItemsVisibility, 100);
+      setTimeout(updateGridItemsVisibility, 300);
+    }
+  });
+</script>

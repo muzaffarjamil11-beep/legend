@@ -1,0 +1,231 @@
+<style>
+.promo-container {
+    width: 100%;
+    line-height: 1;
+    margin-top: 25px !important;
+    margin-bottom: 25px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+}
+
+.wrapit {
+    padding: 20px;
+    background: #efefef;
+    border-radius: 5px;
+}
+
+.wrapnew {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.deals-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    max-width: 500px;
+    margin: 0 auto;
+    padding-bottom: 20px;
+}
+
+.deal-item {
+    flex: 1;
+    padding: 0 15px;
+}
+
+.deal-item:not(:last-child) {
+    border-right: 2px solid #ddd;
+}
+
+.buy-text {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.get-text {
+    font-size: 16px;
+
+    color: {
+            {
+            color
+        }
+    }
+
+    ;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.get-text .free {
+    font-style: italic;
+
+    color: {
+            {
+            color
+        }
+    }
+
+    ;
+}
+
+.cart-text {
+    font-weight: 400;
+}
+
+.disclaimer {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.timer-section {
+    position: relative;
+    text-align: left;
+}
+
+.clock-icon {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #333;
+    border-radius: 50%;
+    position: relative;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.clock-icon::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 20%;
+    width: 1px;
+    height: 6px;
+    background: #333;
+    transform: translateX(-50%);
+}
+
+.clock-icon::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1px;
+    height: 4px;
+    background: #333;
+    transform: translateX(-50%) translateY(-50%);
+}
+
+.ending-text {
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.sale-info {
+    color: {
+            {
+            color
+        }
+    }
+
+    ;
+    font-weight: 600;
+}
+
+.countdown {
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .deals-section {
+        flex-direction: row;
+
+        padding-bottom: 15px;
+        gap: 0;
+    }
+
+    .deal-item {
+        flex: 1;
+        padding: 0px 10px;
+    }
+
+    .get-text {
+        font-size: 14px;
+        color: #981d1c;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .deal-item:not(:last-child) {}
+}
+
+</style>
+
+  
+    <div class="promo-container">
+        <div class="wrapit">
+            <div class="deals-section">
+                <div class="deal-item">
+                    <div class="buy-text">Buy 2</div>
+                    <div class="get-text">Get 1 <span class="free">Free</span></div>
+                    <div class="cart-text">(add 3 to cart)</div>
+                </div>
+                <div class="deal-item">
+                    <div class="buy-text">Buy 4</div>
+                    <div class="get-text">Get 2 <span class="free">Free</span></div>
+                    <div class="cart-text">(add 6 to cart)</div>
+                </div>
+            </div>
+            
+            <div class="disclaimer">
+                <em>FREE</em> promo applies to bundled items equal or lesser value.
+            </div>
+        </div>
+        
+        <div class="timer-section">
+            <div class="wrapnew">
+                <span class="clock-icon"></span>
+                
+                <div class="ending-wrap">
+                    <div class="ending-text">
+                        ENDING TONIGHT!
+                    </div>
+                    <div class="sale-info">
+                        August Flash Sale ends in <span class="countdown" id="countdown">00:00:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateCountdown() {
+            const now = new Date();
+            const tomorrow = new Date(now);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            tomorrow.setHours(0, 0, 0, 0);
+            
+            const timeLeft = tomorrow - now;
+            
+            const hours = Math.floor(timeLeft / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+            
+            const formattedTime = 
+                String(hours).padStart(2, '0') + ':' +
+                String(minutes).padStart(2, '0') + ':' +
+                String(seconds).padStart(2, '0');
+            
+            document.getElementById('countdown').textContent = formattedTime;
+        }
+        
+        // Update countdown immediately
+        updateCountdown();
+        
+        // Update every second
+        setInterval(updateCountdown, 1000);
+    </script>

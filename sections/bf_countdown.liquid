@@ -1,0 +1,322 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --section-padding-top: {{ section.settings.padding_top }}px;
+    --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --bg-color: {{ section.settings.background_color.red }}, {{ section.settings.background_color.green }}, {{ section.settings.background_color.blue }};
+    --text-color: {{ section.settings.text_color.red }}, {{ section.settings.text_color.green }}, {{ section.settings.text_color.blue }};
+    --subtext-color: {{ section.settings.subtext_color.red }}, {{ section.settings.subtext_color.green }}, {{ section.settings.subtext_color.blue }};
+    --timer-text-color: {{ section.settings.timer_text_color.red }}, {{ section.settings.timer_text_color.green }}, {{ section.settings.timer_text_color.blue }};
+  }
+
+  .countdown-section {
+    background-color: rgb(var(--bg-color));
+    padding-top: var(--section-padding-top);
+    padding-bottom: var(--section-padding-bottom);
+    text-align: center;
+  
+  }
+
+  .countdown-section__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .countdown-section__heading {
+    color: rgb(var(--text-color));
+    font-size: 32px;
+    margin: 0 0 30px;
+  }
+
+  .countdown-section__timer {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 0 0 30px;
+  }
+
+  .countdown-unit {
+    text-align: center;
+  }
+
+  .countdown-unit__value {
+    color: rgb(var(--timer-text-color));
+    font-size: 32px;
+    line-height: 1;
+    display: block;
+        font-weight: 600;
+  }
+
+  .countdown-unit__label {
+color: #666666;
+    font-size: 12px;
+    text-transform: uppercase;
+    margin-top: 12px;
+  }
+
+  .countdown-section__subtext {
+color: rgb(var(--subtext-color));
+    margin: 0;
+  }
+
+  .countdown-section--expired {
+    display: none;
+  }
+
+  .countdown-section__expired-message {
+    color: rgb(var(--text-color));
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 600;
+    display: none;
+  }
+
+  .countdown-section--expired .countdown-section__expired-message {
+    display: block;
+  }
+
+  .countdown-section--expired .countdown-section__timer,
+  .countdown-section--expired .countdown-section__subtext {
+    display: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    .countdown-section__timer {
+      gap: 16px;
+    }
+.countdown-unit__label {
+    color: #666666;
+    font-size: 11px;
+    text-transform: uppercase;
+    margin-top: 12px;
+}
+    .countdown-section__heading {
+    color: rgb(var(--text-color));
+    font-size: 24px;
+    margin: 0 0 30px;
+}.title-wrapper .title {
+    margin: 0;
+    font-size: 24px;
+}
+    .countdown-section {
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+ .countdown-unit__value {
+        font-size: 22px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="countdown-section section--padding{% if section.settings.show_divider %} section--divider{% endif %}" data-countdown-section>
+  <div class="countdown-section__container">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="countdown-section__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    <div class="countdown-section__timer" 
+         data-countdown-timer 
+         data-end-date="{{ section.settings.countdown_date }}"
+         data-end-time="{{ section.settings.countdown_time }}">
+      <div class="countdown-unit">
+        <span class="countdown-unit__value" data-days>00</span>
+        <span class="countdown-unit__label">{{ section.settings.days_label }}</span>
+      </div>
+      <div class="countdown-unit">
+        <span class="countdown-unit__value" data-hours>00</span>
+        <span class="countdown-unit__label">{{ section.settings.hours_label }}</span>
+      </div>
+      <div class="countdown-unit">
+        <span class="countdown-unit__value" data-minutes>00</span>
+        <span class="countdown-unit__label">{{ section.settings.minutes_label }}</span>
+      </div>
+      <div class="countdown-unit">
+        <span class="countdown-unit__value" data-seconds>00</span>
+        <span class="countdown-unit__label">{{ section.settings.seconds_label }}</span>
+      </div>
+    </div>
+
+    {%- if section.settings.subtext != blank -%}
+      <p class="countdown-section__subtext">{{ section.settings.subtext }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.expired_message != blank -%}
+      <p class="countdown-section__expired-message">{{ section.settings.expired_message }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const section = document.querySelector('[data-countdown-section]');
+    const timer = section.querySelector('[data-countdown-timer]');
+    if (!timer) return;
+
+    const endDate = timer.dataset.endDate;
+    const endTime = timer.dataset.endTime || '00:00:00';
+    const endDateTime = new Date(endDate + ' ' + endTime).getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = endDateTime - now;
+
+      if (distance < 0) {
+        section.classList.add('countdown-section--expired');
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      timer.querySelector('[data-days]').textContent = String(days).padStart(2, '0');
+      timer.querySelector('[data-hours]').textContent = String(hours).padStart(2, '0');
+      timer.querySelector('[data-minutes]').textContent = String(minutes).padStart(2, '0');
+      timer.querySelector('[data-seconds]').textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Countdown Timer",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Timer Settings"
+    },
+    {
+      "type": "text",
+      "id": "countdown_date",
+      "label": "Countdown end date",
+      "default": "2025-11-16"
+    },
+    {
+      "type": "text",
+      "id": "countdown_time",
+      "label": "Countdown end time",
+      "default": "09:00:00",
+      "info": "24-hour format (HH:MM:SS)"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Early Access Opens In"
+    },
+    {
+      "type": "text",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "Be first through the doors — 9am UK Time, November 16"
+    },
+    {
+      "type": "text",
+      "id": "expired_message",
+      "label": "Expired message",
+      "default": "Early Access is now OPEN!",
+      "info": "Message shown when countdown ends"
+    },
+    {
+      "type": "header",
+      "content": "Labels"
+    },
+    {
+      "type": "text",
+      "id": "days_label",
+      "label": "Days label",
+      "default": "DAYS"
+    },
+    {
+      "type": "text",
+      "id": "hours_label",
+      "label": "Hours label",
+      "default": "HOURS"
+    },
+    {
+      "type": "text",
+      "id": "minutes_label",
+      "label": "Minutes label",
+      "default": "MINUTES"
+    },
+    {
+      "type": "text",
+      "id": "seconds_label",
+      "label": "Seconds label",
+      "default": "SECONDS"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Heading color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "timer_text_color",
+      "label": "Timer numbers color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "subtext_color",
+      "label": "Subtext color",
+      "default": "#999999"
+    },
+    {
+      "type": "header",
+      "content": "Section Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_divider",
+      "default": false,
+      "label": "Show section divider"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 80
+    }
+  ],
+  "presets": [
+    {
+      "name": "Countdown Timer"
+    }
+  ]
+}
+{% endschema %}
